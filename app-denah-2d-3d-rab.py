@@ -1,56 +1,13 @@
 
-import streamlit as st, streamlit.components.v1 as comp, math
+import streamlit as st, streamlit.components.v1 as comp
 st.set_page_config(page_title="Denah 2D - 3D + RAB - Pabrik Batik 20x100", layout="wide")
 st.title("Denah 2D - 3D + RAB - Pabrik Batik 20x100 = 2000 m2")
 st.caption("Fullscreen - Bisa diedit - 2D langsung jadi 3D - RAB tinggal isi, harga bisa dikoreksi - Desain grafis, mudah dipahami - Middle Skill")
 st.markdown("**Gate 6M 6+8+6 | GSB 10M | Taman 10M | VOID 3x5 tetap di posisinya, tidak dirubah | Artefak = master edit, GitHub + Streamlit = demo yang sama**")
 try:
     with open("index.html","r",encoding="utf-8") as f: html=f.read()
-    comp.html(html, height=1300, scrolling=True)
+    comp.html(html, height=1400, scrolling=True)
 except FileNotFoundError:
     st.warning("Upload index.html yang sama dengan GitHub Pages ke repo ini, dengan nama persis index.html, maka Streamlit tampil SAMA persis.")
 st.markdown("---")
-st.subheader("Kalkulator RAB - Streamlit - Harga Bisa Kamu Koreksi (sama dengan di GitHub)")
-c1,c2 = st.columns(2)
-with c1:
-    pj = st.number_input("Panjang dinding (m)", value=20.0, key="pj")
-    tg = st.number_input("Tinggi dinding (m)", value=4.0, key="tg")
-    jb = st.selectbox("Jenis Bata", ["Hebel 7cm - 60x20cm","Hebel 10cm - 60x20cm","Bata Merah 8cm - 18x5cm","Bata Merah 10cm - 20x4cm","Batako"], key="jb")
-    hb = st.number_input("Harga Bata per pcs (Rp) - bisa dikoreksi", value=12000, key="hb")
-    pb = st.number_input("Panjang besi (m)", value=100.0, key="pb")
-    ub = st.selectbox("Ukuran Besi", ["8mm","10mm","12mm","13mm Ulir","13mm Biasa","16mm Ulir","16mm Biasa"], key="ub")
-    jbesi = st.selectbox("Jenis Besi", ["Standar 12m (JKS / Krakatau Steel)","Banci 11,5m - 11,7m"], key="jbesi")
-    hbesi = st.number_input("Harga Besi per batang (Rp)", value=85000, key="hbesi")
-    ph = st.number_input("Panjang Hollow (m)", value=60.0, key="ph")
-    th = st.selectbox("Tipe Hollow", ["Hollow C","Hollow H","Hollow Bim Keras"], key="th")
-    uh = st.selectbox("Ukuran Hollow", ["5 cm","6 cm","8 cm","10 cm"], key="uh")
-    tebalH = st.selectbox("Tebal Plat", ["5 mm","6 mm","8 mm"], key="tebalH")
-    hhol = st.number_input("Harga Hollow per batang 6m (Rp)", value=95000, key="hhol")
-with c2:
-    jp = st.number_input("Jumlah Pintu", value=5, key="jp")
-    jenisPintu = st.selectbox("Jenis Pintu - Daun 90cm, Kusen 4/5cm, Total 98/99/100cm, Tinggi 2/2,4/2,5m", ["Kusen Kayu","Kusen Aluminium"], key="jenisPintu")
-    hpintu = st.number_input("Harga Pintu per unit (Rp)", value=1500000, key="hpintu")
-    jj = st.number_input("Jumlah Jendela - Boven 40x60, Pintu Boven 40x90, Aluminium + Kaca", value=8, key="jj")
-    hjend = st.number_input("Harga Jendela per unit (Rp)", value=750000, key="hjend")
-    ll = st.number_input("Luas Lantai Keramik (m2)", value=100.0, key="ll")
-    hker = st.number_input("Harga Keramik per dus 1,44m2 (Rp)", value=85000, key="hker")
-    lp = st.number_input("Luas Plafon (m2)", value=100.0, key="lp")
-    warna = st.selectbox("Warna Cat Plafon", ["Putih","Krem","Abu","Biru Muda","Hijau Muda"], key="warna")
-    hcat = st.number_input("Harga Cat per liter (Rp) - 1 liter = 10 m2", value=65000, key="hcat")
-    la = st.number_input("Luas Atap (m2) - Baja Ringan + Reng + Genteng + Triplek + Terpal", value=200.0, key="la")
-    hatap = st.number_input("Harga Atap per m2 (Rp)", value=350000, key="hatap")
-    jwc = st.number_input("Jumlah WC - Septic + Filterisasi + Drain Ø110", value=2, key="jwc")
-    hwc = st.number_input("Harga per WC (Rp)", value=3500000, key="hwc")
-    hmeja = st.number_input("Harga Meja Celup per meja - 3 pasang = 6 meja (Rp)", value=750000, key="hmeja")
-    pjB = st.number_input("Panjang Bangunan untuk 5 Juta / meter (m)", value=100.0, key="pjB")
-    hbangun = st.number_input("Harga Bangun per meter (Rp)", value=5000000, key="hbangun")
-    krancang = st.number_input("Komisi Perancang per meter (Rp)", value=200000, key="krancang")
-    kpel = st.number_input("Komisi Pelaksana per meter (Rp)", value=200000, key="kpel")
-luas = pj*tg
-bata = math.ceil(luas/0.12*1.05) if "Hebel" in jb else math.ceil(luas*70) if "Bata Merah" in jb else math.ceil(luas*12.5)
-std = 12.0 if "12m" in jbesi else 11.5
-batang = math.ceil(pb/std); bh = math.ceil(ph/6); dus = math.ceil(ll/1.44); liter = lp/10
-total = bata*hb + batang*hbesi + bh*hhol + jp*hpintu + jj*hjend + dus*hker + liter*hcat + la*hatap + jwc*hwc + 6*hmeja + pjB*hbangun + pjB*krancang + pjB*kpel
-st.success(f"Luas: {luas:.1f} m2 - {jb}: {bata} pcs = Rp {bata*hb:,.0f} | Besi {ub}: {batang} batang = Rp {batang*hbesi:,.0f} | Hollow {th} {uh} {tebalH}: {bh} batang = Rp {bh*hhol:,.0f} | Pintu {jenisPintu}: {jp} = Rp {jp*hpintu:,.0f} | Jendela: {jj} = Rp {jj*hjend:,.0f} | Keramik: {dus} dus = Rp {dus*hker:,.0f} | Plafon {warna}: {liter:.1f} liter = Rp {liter*hcat:,.0f} | Atap: Rp {la*hatap:,.0f} | Septic: Rp {jwc*hwc:,.0f} | Meja Celup 6 meja: Rp {6*hmeja:,.0f} | Bangun: Rp {pjB*hbangun:,.0f} | Rancang: Rp {pjB*krancang:,.0f} | Pelaksana: Rp {pjB*kpel:,.0f}")
-st.markdown(f"### TOTAL RAB: Rp {total:,.0f}")
 st.caption("Meja Celup: 3 pasang = 6 meja, 1 meja 1,5 m, 1 pasang 3 m, ukuran 3 m x 1,5 m s/d 1,8 m, gang 1,2 m s/d 2 m, samping Jambangan. VOID 3x5 tetap di situ.")
