@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --paper:#ffffff;
+  --surface:#f3f7fb;
+  --surface-2:#e8eff7;
+  --ink:#0d1b2a;
+  --muted:#526271;
+  --line:#1e4a8a;
+  --line-soft:#9db8d8;
+  --blue:#1d4f9a;
+  --blue-deep:#0b1a2e;
+  --accent:#d97706;
+  --good:#16794a;
+  --card:#ffffff;
+  --safe-area-inset-top: var(--safe-area-inset-top, 0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0d1622;
+    --surface:#12202f;
+    --surface-2:#1a2c41;
+    --ink:#eef4fa;
+    --muted:#b8c7d6;
+    --line:#7fb0e8;
+    --line-soft:#3a5a7f;
+    --blue:#7fb0e8;
+    --blue-deep:#071120;
+    --card:#12202f;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.blueprint-grid{
+  background-image:linear-gradient(rgba(30,74,138,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(30,74,138,.08) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.zone-label{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.01em}
+.small-mono{font-family:"IBM Plex Mono",monospace}
+table{border-collapse:collapse}
+::-webkit-scrollbar{height:8px;width:8px}
+::-webkit-scrollbar-thumb{background:#b9c9dc;border-radius:99px}
