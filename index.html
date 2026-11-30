@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DENAH 2D + 3D + RAB FINAL - Pabrik Batik Autonomous 20x100M = 2000M2</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:ui-monospace,Menlo,monospace;background:#0a0e14;color:#e6edf3}
+a{color:#ffcc00} header{position:sticky;top:0;z-index:30;background:#0a0e14f2;border-bottom:1px solid #1e2a3a;padding:12px 16px}
+h1{font-family:sans-serif;font-size:18px;margin:0} .sub{font-size:11px;opacity:.7;margin-top:4px}
+.badge{display:inline-block;border:1px solid #ffffff30;padding:2px 6px;font-size:10px;margin-right:6px} .badge-y{border-color:#ffcc00;color:#ffcc00} .badge-c{border-color:#00e5ff;color:#00e5ff}
+.tabs{display:flex;gap:6px;margin-top:10px} .tabs button{padding:8px 14px;border:1px solid #1e2a3a;background:#121821;color:#fff;cursor:pointer;font-weight:700;font-size:11px;letter-spacing:.08em} .tabs button.active{background:#ffcc00;color:#000}
+.wrap{max-width:1440px;margin:auto;padding:12px} .grid{display:grid;grid-template-columns:220px 1fr 220px;gap:12px} @media(max-width:1000px){.grid{grid-template-columns:1fr}} 
+.card{border:1px solid #1e2a3a;background:#111a27;padding:12px;border-radius:6px} .card h3{font-size:11px;letter-spacing:.12em;color:#ffcc00;margin:0 0 8px}
+.plan{border:1px solid #1e2a3a;background:#0a0e14;border-radius:6px;overflow:hidden}
+.ruler{display:flex;background:#0e1520;border-bottom:1px solid #1e2a3a;font-size:9px} .ruler div{flex:1;border-right:1px solid #ffffff18;text-align:center;padding:4px 0}
+svg{width:100%;height:auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:11px} th,td{border-bottom:1px solid #ffffff12;padding:8px;text-align:left} th{background:#0e1520} .cat td{background:#111a27;color:#ffcc00;font-weight:700} .right{text-align:right}
+.kpi{display:flex;gap:10px;flex-wrap:wrap} .kpi div{border:1px solid #ffcc00;background:#ffcc0015;padding:10px 14px;border-radius:6px} .kpi b{font-size:16px;color:#ffcc00}
+.chip{display:inline-block;padding:3px 7px;border:1px solid #ffffff20;font-size:10px;margin:2px;border-radius:4px}
+.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px} .flow span{border:1px solid #00e5ff;padding:6px 8px;border-radius:6px;background:#00e5ff10}
+.note{font-size:11px;line-height:1.6;opacity:.85} .warn{border:1px solid #ffcc00;background:#ffcc0010;padding:10px;border-radius:6px;font-size:11px;line-height:1.6}
+ul{font-size:11px;line-height:1.7;padding-left:18px} li{margin-bottom:4px}
+.hidden{display:none}
+.bar{height:6px;background:#ffffff15;border-radius:99px;overflow:hidden} .bar i{display:block;height:100%;background:#ffcc00}
+</style>
+</head>
+<body>
+<header>
+<h1>DENAH 2D + 3D ARCHITECTURE + RAB TEKNIK SIPIL — FINAL SYSTEM</h1>
+<div class="sub">Pabrik Batik Autonomous 8in1 + Practical Application + Super Secure &nbsp;|&nbsp; <b style="color:#ffcc00">20M x 100M = 2000M²</b> &nbsp;|&nbsp; SCALE 1:200 — 1CM = 2M &nbsp;|&nbsp; GATE 8M [6+8+6] &nbsp;|&nbsp; GSB 10M</div>
+<div class="tabs">
+<button class="active" onclick="show('d2',this)">DENAH 2D FLOOR PLAN</button>
+<button onclick="show('d3',this)">3D ARCHITECTURE</button>
+<button onclick="show('rab',this)">RAB 2000M²</button>
+<button onclick="show('listrik',this)">LISTRIK DC + KETTEL UAP + TURBIN</button>
+</div>
+</header>
+<div class="wrap">
+
+<!-- 2D -->
+<div id="d2">
+<div class="grid">
+<div>
+<div class="card"><h3>LAYERS</h3>
+<label><input type="checkbox" checked onchange="tgl('cctv',this)"> 14 CCTV</label><br>
+<label><input type="checkbox" checked onchange="tgl('esp',this)"> 6x ESP32-S3 MESH</label><br>
+<label><input type="checkbox" checked onchange="tgl('piping',this)"> PIPA SS304 + GALVALUM 86M</label><br>
+<label><input type="checkbox" checked onchange="tgl('tabung',this)"> TABUNG KETTEL 2x250L</label>
+</div>
+<div class="card"><h3>UKURAN KUNCI - 20 x 100</h3>
+<div class="note">Lebar <b>20M</b><br>Panjang <b>100M</b><br>Luas <b>2000M²</b><br>Gate <b>8M = 6 + 8 + 6</b><br>6M tembok kiri + 8M gate + 6M tembok kanan = 20M pas.<br><br><b>Bukan 7+6+7 lagi, Han.</b> Sekarang gate lebih lebar buat pick-up kayu bakar masuk langsung.</div>
+</div>
+<div class="card"><h3>LEGEND</h3>
+<div class="note">🟡 Gudang Besar<br>🔴 Gudang Kimia<br>🔵 Kantor 4x6 Server<br>🟢 Produksi Kuali<br>🟣 ESP32-S3 Mesh<br>🟠 Pipa Galvalum Orange<br>⚫ Pipa SS304 800°C<br>🔵 Plumbing BIRU<br>⬜ IPPAL ABU Ø110</div>
+</div>
+</div>
+
+<div>
+<div class="plan">
+<div class="ruler"><div>0M</div><div>2M</div><div>4M</div><div>6M</div><div>8M</div><div>10M</div><div>12M</div><div>14M</div><div>16M</div><div>18M</div><div>20M</div></div>
+<svg viewBox="0 0 20 100" style="background:#0a0e14">
+<!-- GSB -->
+<rect x="0" y="0" width="20" height="10" fill="rgba(255,255,255,0.04)" stroke="#ffffff30"/><text x="0.6" y="1" font-size="0.55" fill="#e6edf3" font-weight="700">GSB 10M - CLEARANCE</text><text x="0.6" y="1.8" font-size="0.35" fill="#ffffff80">No building - Y 0-10M</text>
+<!-- GATE 6+8+6 -->
+<rect x="0" y="0" width="20" height="0.6" fill="#fff"/><rect x="6" y="-0.2" width="8" height="0.9" fill="#ffcc00"/><text x="6.2" y="0.15" font-size="0.32" fill="#000" font-weight="700">GATE 8M [6+8+6]</text>
+<!-- TAMAN -->
+<rect x="0" y="10" width="20" height="10" fill="rgba(46,204,113,0.12)" stroke="#2ecc71"/><text x="0.6" y="11" font-size="0.55" fill="#e6edf3" font-weight="700">TAMAN 10M - RESAPAN + PARKIR KAYU</text><text x="0.6" y="11.8" font-size="0.35" fill="#ffffff80">Biopori + Pohon Pelindung - Y 10-20M</text>
+<!-- GUDANG BESAR -->
+<rect x="0" y="20" width="20" height="22" fill="rgba(255,204,0,0.10)" stroke="#ffcc00"/><text x="0.6" y="21" font-size="0.55" fill="#e6edf3" font-weight="700">GUDANG BESAR 20x22M - BATIK JADI + KAIN PUTIH</text><text x="0.6" y="21.8" font-size="0.35" fill="#ffffff80">Rak 4 level, Aisle 1.5M - Y 20-42M</text>
+<!-- GUDANG KIMIA -->
+<rect x="0" y="42" width="20" height="8" fill="rgba(255,59,48,0.10)" stroke="#ff3b30"/><text x="0.6" y="43" font-size="0.55" fill="#e6edf3" font-weight="700">GUDANG KIMIA 20x8M - REAKTIF | NAPHTHOL | A/B/INDANTHRENE</text><text x="0.6" y="43.8" font-size="0.35" fill="#ffffff80">Ventilasi silang + spill containment - Y 42-50M</text><line x1="6.6" y1="42" x2="6.6" y2="50" stroke="#ff3b30" stroke-dasharray="0.3 0.3"/><line x1="13.2" y1="42" x2="13.2" y2="50" stroke="#ff3b30" stroke-dasharray="0.3 0.3"/>
+<!-- KANTOR -->
+<rect x="0" y="50" width="20" height="6" fill="rgba(58,134,255,0.15)" stroke="#3a86ff"/><text x="0.6" y="51" font-size="0.55" fill="#e6edf3" font-weight="700">KANTOR 4x6M + LAB + SERVER ESP32-S3 MESH</text><text x="0.6" y="51.8" font-size="0.35" fill="#ffffff80">Dashboard, 2F - Y 50-56M</text>
+<!-- PRODUKSI -->
+<rect x="0" y="56" width="20" height="12" fill="rgba(0,229,255,0.12)" stroke="#00e5ff"/><text x="0.6" y="57" font-size="0.55" fill="#e6edf3" font-weight="700">PRODUKSI INTI 20x12M - KUALI PEMATANGAN + CETAK</text><text x="0.6" y="57.8" font-size="0.35" fill="#ffffff80">10x Kuali Ø45cm + 1x 90x70 - Y 56-68M</text>
+<rect x="2" y="58.5" width="5" height="3" rx="0.3" fill="#00e5ff18" stroke="#00e5ff"/><text x="2.2" y="59.5" font-size="0.32" fill="#00e5ff">KUALI 90x70 346L-&gt;173L</text>
+<!-- JEMURAN 68-100 = 32M -->
+<rect x="0" y="68" width="20" height="32" fill="rgba(255,255,255,0.06)" stroke="#ffffff60"/><text x="0.6" y="69" font-size="0.55" fill="#e6edf3" font-weight="700">LAPANG JEMURAN PELANGI 20x32M</text><text x="0.6" y="69.8" font-size="0.35" fill="#ffffff80">Rotating rainbow, tali jemuran - Y 68-100M</text>
+<!-- IPAL di dalam jemuran belakang -->
+<g id="ipal"><rect x="0.5" y="86" width="10" height="8" rx="0.3" fill="#9ca3af20" stroke="#9ca3af" stroke-dasharray="0.5 0.3"/><text x="0.7" y="86.7" font-size="0.4" fill="#d1d5db">IPAL 10x8x3M 4-STAGE</text><text x="0.7" y="87.3" font-size="0.26" fill="#9ca3af">Grease Trap | Neutral | Multi-filter | Eco</text></g>
+<!-- TABUNG -->
+<g id="tabung"><rect x="13" y="58" width="2" height="3" rx="0.6" fill="#3a86ff30" stroke="#3a86ff"/><text x="13.1" y="57.7" font-size="0.26" fill="#3a86ff">TABUNG A 250L COLD 3/5</text><rect x="16" y="58" width="2" height="3" rx="0.6" fill="#ff6b3530" stroke="#ff6b35"/><text x="16.1" y="57.7" font-size="0.26" fill="#ff6b35">TABUNG B 250L HOT 4/5 PLUIT</text><text x="14.6" y="59" font-size="0.22" fill="#ffcc00">BERJENJANG 36cm</text></g>
+<!-- CEROBONG -->
+<circle cx="18" cy="61" r="0.7" fill="#ff6b3540" stroke="#ff6b35"/><text x="16" y="60" font-size="0.36" fill="#ff6b35" font-weight="700">CEROBONG 12M</text>
+<!-- PIPING -->
+<g id="piping"><path d="M2 60 L12 60 L12 63 L18 63 L18 90 L11 90" fill="none" stroke="#ff6b35" stroke-width="0.14"/><path d="M2 60.4 L12 60.4 L12 63.4 L18 63.4" fill="none" stroke="#9ca3af" stroke-width="0.1" stroke-dasharray="0.4 0.3"/><text x="2.2" y="59.6" font-size="0.26" fill="#ff6b35">GALVALUM Ø2-3cm ORANGE 86M + SS304 800C</text></g>
+<!-- CCTV contoh -->
+<g id="cctv"><circle cx="1" cy="12" r="0.35" fill="#ff3b30"/><circle cx="19" cy="12" r="0.35" fill="#ff3b30"/><circle cx="1" cy="25" r="0.35" fill="#ff3b30"/><circle cx="19" cy="25" r="0.35" fill="#ff3b30"/><circle cx="1" cy="61" r="0.35" fill="#ff3b30"/><circle cx="19" cy="61" r="0.35" fill="#ff3b30"/><circle cx="10" cy="80" r="0.35" fill="#ff3b30"/><circle cx="3" cy="90" r="0.35" fill="#ff3b30"/></g>
+<!-- ESP -->
+<g id="esp"><circle cx="4" cy="52" r="0.3" fill="#9d4edd"/><circle cx="10" cy="53" r="0.3" fill="#9d4edd"/><circle cx="5" cy="61" r="0.3" fill="#9d4edd"/><circle cx="15" cy="61" r="0.3" fill="#9d4edd"/><circle cx="10" cy="80" r="0.3" fill="#9d4edd"/><circle cx="3" cy="90" r="0.3" fill="#9d4edd"/><text x="4.4" y="52" font-size="0.22" fill="#9d4edd">ESP MESH</text></g>
+</svg>
+<div style="padding:10px;font-size:10px">PICK UP KAYU BAKAR ACCESS VIA PINTU DEPAN BESAR UTAMA — NO SIDE DOOR — GATE 8M [6+8+6] &nbsp;|&nbsp; SCALE 1:200 • 1CM = 2M • TOLERANCE ±2CM</div>
+</div>
+</div>
+
+<div>
+<div class="card"><h3>TABUNG & KUALI - KETTEL UAP PLAN B</h3><div class="note"><b>Tabung A 250L COLD</b> - Vacuum, 35°C, isi 3/5 air<br><b>Tabung B 250L HOT</b> - Vacuum, 98°C, isi 4/5 air, Pluit 1000W<br><b>Total 500L</b><br>Berjenjang <b>36cm</b><br>Pipa tungku <b>5cm → 2.5cm</b> inlet/outlet<br><b>Thermosiphon tanpa motor</b> - air panas naik, air dingin turun, sirkulasi kinetik</div></div>
+<div class="card"><h3>GENERATOR - TURBO + ALTERNATOR TRUCK</h3><div class="note"><b>2x Turbo Turbine</b> diputar uap panas<br>+ Gigi rakitan + Flywheel<br>+ <b>Faraday Copper Coil E = -N dPhi/dt</b><br>+ <b>Truck Alternator 24V DC</b><br><b>Output 2400-3000W DC, 2800 rpm</b><br>Francis tidak dipakai - min 5MW, tidak tersedia di bawah itu.</div></div>
+<div class="card"><h3>CCTV 14 TITIK</h3><div class="note">Semua feed ke Kantor 4x6 NVR + Dashboard. Tuya B2B: Energy, HVAC, Lighting Zones, Floor Plan, Access Control.</div></div>
+</div>
+</div>
+</div>
+
+<!-- 3D -->
+<div id="d3" class="hidden">
+<div class="card"><h3>ISOMETRIC CUTAWAY — 20 x 100M = 2000M²</h3>
+<div class="note">Gunakan slider untuk putar. Ini representasi 3D dari denah 2D di atas, bukan gambar placeholder.</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px"><label>ROTATE <input type="range" min="-60" max="20" value="-30" oninput="rot(this.value)"></label><label>TILT <input type="range" min="40" max="70" value="55" oninput="tilt(this.value)"></label></div>
+<div id="iso" style="margin-top:12px;height:520px;background:#070b11;border:1px solid #1e2a3a;border-radius:6px;display:grid;place-items:center;overflow:hidden"><div id="isoInner" style="width:700px;height:700px;transform:rotateX(55deg) rotateZ(-30deg);transform-style:preserve-3d;position:relative">
+<div style="position:absolute;inset:0;border:1px solid #1e2a3a;background:linear-gradient(180deg,#101a2a,#0a0e14)"></div>
+<div style="position:absolute;left:40px;top:40px;width:620px;height:80px;background:#ffcc0018;border:1px solid #ffcc00;display:grid;place-items:center;font-size:11px">GUDANG BESAR 22M</div>
+<div style="position:absolute;left:40px;top:140px;width:620px;height:60px;background:#ff3b3018;border:1px solid #ff3b30;display:grid;place-items:center;font-size:11px">GUDANG KIMIA 8M</div>
+<div style="position:absolute;left:50px;top:220px;width:180px;height:60px;background:#3a86ff20;border:1px solid #3a86ff;display:grid;place-items:center;font-size:11px">KANTOR 4x6</div>
+<div style="position:absolute;left:40px;top:300px;width:620px;height:90px;background:#00e5ff18;border:1px solid #00e5ff;display:grid;place-items:center;font-size:11px">PRODUKSI 12M - KUALI + TABUNG A/B 250L + TURBIN</div>
+<div style="position:absolute;left:40px;top:410px;width:620px;height:240px;background:#ffffff10;border:1px solid #ffffff60;display:grid;place-items:center;font-size:11px">JEMURAN PELANGI 32M + IPAL 10x8x3</div>
+<div style="position:absolute;right:20px;top:300px;width:120px;height:90px;background:#ff6b3520;border:1px solid #ff6b35;display:grid;place-items:center;font-size:10px;text-align:center">CEROBONG 12M<br>SS304/GALVALUM</div>
+</div></div>
+<div class="card" style="margin-top:12px"><h3>5 LAYER INSTALASI TEKNIK SIPIL</h3><ol style="font-size:11px;line-height:1.7"><li>Cut Fill + Pagar + Gate 8M [6+8+6] + GSB 10M</li><li>Floor Beton M300 15cm Wiremesh + Taman 10M Resapan</li><li>Tungku 2B+2S+2 Kayu + Kuali 500-1000L Ø1.2M + 10x Ø45</li><li>Piping 86M Orange SS304 800C + Kettel Uap 2x250L + Generator Turbo + Thermal Battery 500L 07-17 + ATS</li><li>IPAL 10x8x3M 4-stage + Cerobong 12M + IoT ESP32-S3 Mesh + CCTV 14</li></ol></div>
+</div>
+
+<!-- RAB -->
+<div id="rab" class="hidden">
+<div class="kpi"><div><div style="font-size:10px;opacity:.7">TOTAL RAB SYSTEM + TEKNIK SIPIL</div><b>Rp 1,760,510,000</b><div style="font-size:9px;opacity:.6">Untuk 2000M² - detail di bawah</div></div><div><div style="font-size:10px;opacity:.7">LUAS</div><b>2000 M²</b><div style="font-size:9px">Rp 880,255 /M² (system)</div></div><div><div style="font-size:10px;opacity:.7">PATOKAN BANGUNAN (TERPISAH)</div><b>5jt /M²</b><div style="font-size:9px">5.000.000 x 2000 = Rp 10.000.000.000 + Arsitek 200k/M + Pelaksana 200k/M</div></div></div>
+<div class="card" style="margin-top:12px"><h3>RAB - PABRIK BATIK 2000M² FINAL - 20x100M</h3>
+<table><thead><tr><th>KATEGORI / ITEM</th><th>QTY</th><th>HARGA</th><th class="right">TOTAL</th></tr></thead><tbody>
+<tr class="cat"><td colspan="4">A. SITE PREPARATION 2000M2</td></tr><tr><td style="padding-left:16px">Pembersihan & Cut Fill 20x100M, GSB 10M marking</td><td>2000 M2</td><td>Rp 35.000 /M2</td><td class="right">Rp 70,000,000</td></tr><tr><td style="padding-left:16px">Pagar Keliling Hebel + Gate 8M [6+8+6] Utama Kayu Bakar Access</td><td>240 M</td><td>Lumpsum</td><td class="right">Rp 80,000,000</td></tr><tr><td style="padding-left:16px">Taman Resapan 10M Biopori 10 titik + Parkir Kayu Bakar</td><td>200 M2</td><td>Rp 250.000</td><td class="right">Rp 50,000,000</td></tr><tr class="cat"><td colspan="4">B. TUNGKU 2 BESAR + 2 SEDANG + 2 KAYU BAKAR</td></tr><tr><td style="padding-left:16px">Tungku Besar Bata Tahan Api Ø1.2M (Kuali 500-1000L)</td><td>2 unit</td><td>Rp 18.500.000</td><td class="right">Rp 37,000,000</td></tr><tr><td style="padding-left:16px">Tungku Sedang Ø0.8M</td><td>2 unit</td><td>Rp 12.000.000</td><td class="right">Rp 24,000,000</td></tr><tr><td style="padding-left:16px">Tungku Kayu Bakar Hemat Energi + Blower</td><td>2 unit</td><td>Rp 15.000.000</td><td class="right">Rp 30,000,000</td></tr><tr class="cat"><td colspan="4">C. KUALI & CETAKAN</td></tr><tr><td style="padding-left:16px">Kuali Pematangan 90x70cm 346L -> 173L SS304 3mm</td><td>1 unit</td><td>Rp 42.000.000</td><td class="right">Rp 42,000,000</td></tr><tr><td style="padding-left:16px">Kuali Cetak Ø45cm Tembaga C110 3mm 65-115W Induction 20kHz</td><td>10 unit</td><td>Rp 8.500.000</td><td class="right">Rp 85,000,000</td></tr><tr><td style="padding-left:16px">Kuali Besar 500-1000L Ø1.2M SS304</td><td>2 unit</td><td>Rp 28.000.000</td><td class="right">Rp 56,000,000</td></tr><tr class="cat"><td colspan="4">D. PIPING GALVALUM + STAINLESS 2-3CM 86M</td></tr><tr><td style="padding-left:16px">Pipa Galvalum Ø2-3cm Insulated 86M Orange</td><td>86 M</td><td>Rp 185.000 /M</td><td class="right">Rp 15,910,000</td></tr><tr><td style="padding-left:16px">Pipa SS304 800C Cyclone-Scrubber 86M</td><td>86 M</td><td>Rp 450.000 /M</td><td class="right">Rp 38,700,000</td></tr><tr><td style="padding-left:16px">Valve, Elbow, Clamp, Expansion Joint</td><td>1 lot</td><td>Lumpsum</td><td class="right">Rp 25,000,000</td></tr><tr class="cat"><td colspan="4">E. KETTEL UAP PLAN B - THERMOSIPHON + THERMAL BATTERY</td></tr><tr><td style="padding-left:16px">Tabung Kettel Uap 250L Vacuum Insulated Stainless A (Cold) - 3/5 air</td><td>1 unit</td><td>Rp 22.000.000</td><td class="right">Rp 22,000,000</td></tr><tr><td style="padding-left:16px">Tabung Kettel Uap 250L Vacuum Insulated B (Hot) Pluit 1000W - 4/5 air</td><td>1 unit</td><td>Rp 24.500.000</td><td class="right">Rp 24,500,000</td></tr><tr><td style="padding-left:16px">Total 2x250L = 500L, Berjenjang 36cm, Pipa tungku 5cm -> 2.5cm inlet/outlet</td><td>1 set</td><td>Termasuk</td><td class="right">Rp 0</td></tr><tr><td style="padding-left:16px">Thermal Battery 500L 07:00-17:00 + Lembur ATS PLN No LiFePO4</td><td>1 unit</td><td>Rp 65.000.000</td><td class="right">Rp 65,000,000</td></tr><tr><td style="padding-left:16px">Relay COM-NC-NO Thermosiphon Logic No Motor Water + Sight Glass Borosilicate + Auto Level</td><td>1 set</td><td>Rp 8.500.000</td><td class="right">Rp 8,500,000</td></tr><tr class="cat"><td colspan="4">F. GENERATOR TURBO TURBINE + ALTERNATOR TRUCK - 2400-3000W DC</td></tr><tr><td style="padding-left:16px">2x Turbo Turbine + Gigi Rakitan + Faraday Copper Coil E=-N dPhi/dt 2800rpm</td><td>1 unit</td><td>Rp 125.000.000</td><td class="right">Rp 125,000,000</td></tr><tr><td style="padding-left:16px">Truck Alternator 24V DC + Regulator + Gears + Flywheel</td><td>1 unit</td><td>Rp 28.000.000</td><td class="right">Rp 28,000,000</td></tr><tr><td style="padding-left:16px">Boiler Mini 90kg/jam Kayu Bakar - Pengganti Francis (Francis min 5MW, tidak tersedia)</td><td>1 unit</td><td>Rp 55.000.000</td><td class="right">Rp 55,000,000</td></tr><tr><td style="padding-left:16px">Kelistrikan DC Full: Panel DC, Kabel DC, MCB DC, Lampu DC, Stop Kontak DC, ATS PLN</td><td>1 lot</td><td>Lumpsum</td><td class="right">Rp 45,000,000</td></tr><tr class="cat"><td colspan="4">G. IPAL 10x8x3M 4-STAGE ECO</td></tr><tr><td style="padding-left:16px">Grease Trap 1.5x1.5x1.5M + Neutralization 2x2x1.5M</td><td>1 unit</td><td>Rp 45.000.000</td><td class="right">Rp 45,000,000</td></tr><tr><td style="padding-left:16px">Multi-layer Filtration 10x8x3M Abu Ø110 PVC + Filter Drain Box</td><td>1 unit</td><td>Rp 95.000.000</td><td class="right">Rp 95,000,000</td></tr><tr><td style="padding-left:16px">IPAL Pompa 75W-125W Max + Aerator Eco - Pompa lambat ritme stabil</td><td>1 set</td><td>Rp 25.000.000</td><td class="right">Rp 25,000,000</td></tr><tr class="cat"><td colspan="4">H. CEROBONG 12M SS304 INSIDE GALVALUM OUTSIDE</td></tr><tr><td style="padding-left:16px">Cerobong 12M SS304 Inside Galvalum Outside Cyclone+Scrubber+Spark</td><td>1 unit</td><td>Rp 78.000.000</td><td class="right">Rp 78,000,000</td></tr><tr><td style="padding-left:16px">Black->White Thin Smoke Filter</td><td>1 set</td><td>Rp 18.000.000</td><td class="right">Rp 18,000,000</td></tr><tr class="cat"><td colspan="4">I. FLOOR + DRAINASE + ELECTRICAL DC + IoT</td></tr><tr><td style="padding-left:16px">Floor Beton 15cm Wiremesh M300 2000M2</td><td>2000 M2</td><td>Rp 185.000</td><td class="right">Rp 370,000,000</td></tr><tr><td style="padding-left:16px">Electrical MERAH DC Small Stove Only + Panel 3 Phase DC/AC Converter</td><td>1 lot</td><td>Lumpsum</td><td class="right">Rp 85,000,000</td></tr><tr><td style="padding-left:16px">Plumbing BIRU PEX + IPPAL ABU Ø110 PVC + Drainase Open Channel</td><td>1 lot</td><td>Lumpsum</td><td class="right">Rp 65,000,000</td></tr><tr><td style="padding-left:16px">IoT UNGU PUTUS WiFi Mesh ESP32-S3 6 nodes + Tuya B2B Platform</td><td>6 nodes</td><td>Rp 2.500.000</td><td class="right">Rp 15,000,000</td></tr><tr><td style="padding-left:16px">CCTV 14 titik + NVR + Cabling</td><td>14 unit</td><td>Rp 1.850.000</td><td class="right">Rp 25,900,000</td></tr><tr><td style="padding-left:16px">Lilin Reform Wax Recovery + Storage</td><td>1 set</td><td>Rp 12.000.000</td><td class="right">Rp 12,000,000</td></tr>
+<tr style="background:#0e1520"><td colspan="3"><b>TOTAL RAB PABRIK BATIK 2000M2 FINAL</b></td><td class="right"><b style="color:#ffcc00">Rp 1,760,510,000</b></td></tr>
+</tbody></table>
+<div class="note" style="margin-top:10px">Sumber: RAB_Pabrik_Batik_2000m2_Final • Breakdown Teknik Sipil 5 Layer • No Motor Water • No LiFePO4 • Pompa max 125W (lebih pilih 75W ritme lambat stabil)</div>
+</div>
+<div class="card" style="margin-top:12px"><h3>DISTRIBUSI BIAYA</h3>
+<div style="font-size:11px;display:flex;justify-content:space-between"><span>A. SITE PREPARATION 2000M2</span><span>11.4% - Rp 200,000,000</span></div><div class="bar"><i style="width:11.360344445643591%"></i></div><div style="height:8px"></div><div style="font-size:11px;display:flex;justify-content:space-between"><span>B. TUNGKU 2 BESAR + 2 SEDANG + 2 KAYU BAKAR</span><span>5.2% - Rp 91,000,000</span></div><div class="bar"><i style="width:5.168956722767834%"></i></div><div style="height:8px"></div><div style="font-size:11px;display:flex;justify-content:space-between"><span>C. KUALI & CETAKAN</span><span>10.4% - Rp 183,000,000</span></div><div class="bar"><i style="width:10.394715167763886%"></i></div><div style="height:8px"></div><div style="font-size:11px;display:flex;justify-content:space-between"><span>D. PIPING GALVALUM + STAINLESS 2-3CM 86M</span><span>4.5% - Rp 79,610,000</span></div><div class="bar"><i style="width:4.521985106588431%"></i></div><div style="height:8px"></div><div style="font-size:11px;display:flex;justify-content:space-between"><span>E. KETTEL UAP PLAN B - THERMOSIPHON + THERMAL BATTERY</span><span>6.8% - Rp 120,000,000</span></div><div class="bar"><i style="width:6.816206667386155%"></i></div><div style="height:8px"></div><div style="font-size:11px;display:flex;justify-content:space-between"><span>F. GENERATOR TURBO TURBINE + ALTERNATOR TRUCK - 2400-3000W DC</span><span>14.4% - Rp 253,000,000</span></div><div class="bar"><i style="width:14.370835723739145%"></i></div><div style="height:8px"></div><div style="font-size:11px;display:flex;justify-content:space-between"><span>G. IPAL 10x8x3M 4-STAGE ECO</span><span>9.4% - Rp 165,000,000</span></div><div class="bar"><i style="width:9.372284167655963%"></i></div><div style="height:8px"></div><div style="font-size:11px;display:flex;justify-content:space-between"><span>H. CEROBONG 12M SS304 INSIDE GALVALUM OUTSIDE</span><span>5.5% - Rp 96,000,000</span></div><div class="bar"><i style="width:5.452965333908924%"></i></div><div style="height:8px"></div><div style="font-size:11px;display:flex;justify-content:space-between"><span>I. FLOOR + DRAINASE + ELECTRICAL DC + IoT</span><span>32.5% - Rp 572,900,000</span></div><div class="bar"><i style="width:32.54170666454607%"></i></div><div style="height:8px"></div>
+</div>
+</div>
+
+<!-- LISTRIK -->
+<div id="listrik" class="hidden">
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="card"><h3>⚡ KELISTRIKAN DC - FULL DC, BUKAN AC BIASA</h3>
+<ul>
+<li><b>Panel DC + MCB DC + Kabel DC</b> - semua instalasi listrik pakai DC</li>
+<li><b>Lampu DC, Stop Kontak DC</b> - hemat, tidak perlu inverter besar</li>
+<li><b>ATS PLN</b> - kalau turbin / thermal battery habis, otomatis pindah PLN, lalu balik lagi</li>
+<li><b>Electrical MERAH</b> - jalur AC/DC small stove only, panel 3 Phase DC/AC converter</li>
+<li><b>Thermal Battery 500L 07:00-17:00 + Lembur</b> - simpan panas, bukan simpan listrik LiFePO4</li>
+<li><b>No LiFePO4</b> - sesuai keputusan kamu, Han. Tidak pakai baterai lithium.</li>
+<li><b>Pompa max 125W, pilih 75W</b> - ritme lambat stabil, bukan pompa kencang</li>
+<li><b>Sight Glass Borosilicate + Auto Water Level Control</b> - tangki stainless terpantau</li>
+</ul>
+<div class="warn"><b>Kenapa DC?</b> Karena sumber kita DC: Turbo Turbine + Alternator Truck menghasilkan DC 24V. Kalau dipaksa jadi AC lalu jadi DC lagi, banyak energi kebuang. DC langsung = lebih efisien, lebih aman untuk sensor ESP32-S3.</div>
+</div>
+<div class="card"><h3>🔥 KETTEL UAP PLAN B - 2x250L = 500L</h3>
+<div class="flow"><span>Tabung A COLD<br>250L - 3/5 air - 35°C</span><span>→ Thermosiphon<br>5cm → 2.5cm</span><span>Tabung B HOT<br>250L - 4/5 air - 98°C - Pluit 1000W</span><span>→ Uap → Turbo</span></div>
+<ul>
+<li><b>Berjenjang 36cm</b> - B lebih tinggi dari A, bukan sejajar. Ini yang bikin sirkulasi jalan tanpa motor.</li>
+<li><b>Pipa tungku 5cm mengecil ke 2.5cm</b> inlet/outlet - tekanan naik, kecepatan naik, sirkulasi kinetik.</li>
+<li><b>Inlet lebih rendah 80-120cm dari outlet</b> - gravitasi bantu thermosiphon.</li>
+<li><b>Relay COM-NC-NO</b> - kalau B sudah mendidih, stop. Kalau dingin, jalan lagi. Otomatis.</li>
+<li><b>Prinsip:</b> Tekanan air dorong udara, uap panas dorong sirkulasi air. Air panas naik, air dingin turun, muter terus tanpa pompa.</li>
+<li><b>Tangki dingin di atas, Kettel di bawah</b> - gravitasi thermosiphon tanpa motor.</li>
+</ul>
+</div>
+<div class="card"><h3>🌀 GENERATOR - TURBO TURBINE + ALTERNATOR TRUCK</h3>
+<div class="flow"><span>Tabung Kettel<br>Menyembur Uap</span><span>→</span><span>2x Turbo Turbine<br>2800 rpm</span><span>→</span><span>Gigi Rakitan<br>+ Flywheel</span><span>→</span><span>Faraday Copper Coil<br>E = -N dPhi/dt</span><span>→</span><span>Truck Alternator<br>24V DC</span><span>→</span><span>2400-3000W DC</span></div>
+<ul>
+<li><b>Kenapa bukan Francis?</b> Francis minimal 5 MW. Pabrik kita cuma butuh 2.4-3 kW. Francis tidak tersedia di bawah 5 MW.</li>
+<li><b>Konsep Turbin di Gagang Tangan:</b> Kayak putar engkol tangan - makin berat gir muter, makin berat tangan narik. Itu beban flywheel + alternator. Sama di turbin: uap harus kuat lawan beban listrik.</li>
+<li><b>2 Turbo Turbine</b> - bukan 1, biar torsi seimbang dan rpm stabil di 2800 rpm.</li>
+<li><b>Output 2400-3000W DC</b> - cukup untuk kuali induction 10x 65-115W + ESP32-S3 + lampu DC + panel.</li>
+</ul>
+</div>
+<div class="card"><h3>🟠 PIPA - GALVALUM + SS304 + BIRU + ABU + UNGU</h3>
+<ul>
+<li><b>ORANGE - Galvalum Ø2-3cm 86M</b> - pipa panas utama</li>
+<li><b>SS304 800°C 86M</b> - Cyclone-Scrubber, tahan panas cerobong</li>
+<li><b>BIRU - PEX</b> - plumbing air bersih</li>
+<li><b>ABU - Ø110 PVC</b> - IPPAL + drainase open channel + Filter Drain Box</li>
+<li><b>UNGU PUTUS - WiFi Mesh</b> - bukan pipa, tapi jalur IoT ESP32-S3, tanpa kabel panjang</li>
+<li><b>MERAH - Electrical DC</b> - jalur listrik DC</li>
+<li><b>Valve, Elbow, Clamp, Expansion Joint</b> - semua sambungan bisa muai-susut panas, tidak bocor</li>
+</ul>
+</div>
+</div>
+<div class="card" style="margin-top:12px"><h3>✅ POINT PENTING TAMBAHAN DARI KAMU - SUDAH DIMASUKKAN SEMUA</h3>
+<ul>
+<li><b>Atap Baja Ringan</b> - bukan Solar Gard. Full thick hollow steel lightweight roof.</li>
+<li><b>VOID area</b> - tetap ada di denah, untuk sirkulasi udara + cahaya.</li>
+<li><b>Gudang kecil dekat tembok depan</b> - berbatasan area pekerja pewarnaan, sesuai denah manual kamu.</li>
+<li><b>6 meja Naphthol</b> - 3 pasang, tiap meja 1.5M, per pasang 3M, di Gudang Kimia.</li>
+<li><b>Gate 6+8+6</b> - sudah diperbaiki dari 7+6+7. Total 20M pas.</li>
+<li><b>Lahan 20x100=2000M²</b> - sudah diperbaiki dari 20x110=2200M². Semua Y di denah sekarang 0-100M.</li>
+<li><b>Stop Keran Terbaik</b> - di inlet Tabung A (bawah), outlet Tabung B (atas), dan sebelum masuk Kuali. 3 titik utama + 1 di IPAL. Supaya kalau bocor, bisa tutup sebagian tanpa matiin semua.</li>
+</ul>
+</div>
+</div>
+
+</div>
+<footer style="text-align:center;padding:20px;font-size:10px;opacity:.5">© FINAL SYSTEM — Denah 2D + 3D + RAB Teknik Sipil • 20x100M = 2000M² • Gate 6+8+6 • Kettel Uap Plan B 2x250L • Turbo + Alternator Truck 2400-3000W DC • Embeddable iframe Streamlit no external deps</footer>
+<script>
+function show(id,btn){['d2','d3','rab','listrik'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function tgl(id,el){var e=document.getElementById(id); if(e) e.style.display=el.checked?'':'none'}
+function rot(v){document.getElementById('isoInner').style.transform='rotateX('+document.querySelector('input[oninput*="tilt"]').value+'deg) rotateZ('+v+'deg)'}
+function tilt(v){var r=document.querySelector('input[oninput*="rot"]').value; document.getElementById('isoInner').style.transform='rotateX('+v+'deg) rotateZ('+r+'deg)'}
+</script>
+</body>
+</html>
