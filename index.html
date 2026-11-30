@@ -3,275 +3,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DENAH 2D + 3D + RAB — Pabrik Batik Guard 20x100M = 2000M² — FINAL</title>
+<title>DENAH KERJA 20x100 - Bebas Bentuk Ruangan - index.html</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0a0e14;color:#e6edf3;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.4}
-a{color:#ffcc00}
-header{position:sticky;top:0;z-index:30;background:#0a0e14f2;border-bottom:1px solid #1e2a3a;backdrop-filter:blur(8px)}
-.wrap{max-width:1440px;margin:auto;padding:12px 16px}
-.hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.logo{width:36px;height:36px;display:grid;place-items:center;border:1px solid #ffcc00;background:#ffcc0015;color:#ffcc00;font-weight:800;font-size:10px;letter-spacing:.15em}
-h1{font-family:system-ui,sans-serif;font-size:18px;margin:0;letter-spacing:-.02em}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.badge{border:1px solid #ffffff30;padding:2px 6px;font-size:10px;opacity:.85}
-.badge.y{border-color:#ffcc00;color:#ffcc00}
-.tabs{display:flex;border:1px solid #1e2a3a;border-radius:4px;overflow:hidden;flex-wrap:wrap}
-.tabs button{border:0;background:#121821;color:#ffffff99;padding:10px 14px;font-weight:800;letter-spacing:.08em;cursor:pointer;font-size:11px}
-.tabs button.active{background:#ffcc00;color:#000}
-.ruler{height:22px;border-top:1px solid #1e2a3a;border-bottom:1px solid #1e2a3a;background:#0e1520;display:flex;align-items:center;padding:0 16px;font-size:10px;letter-spacing:.15em;opacity:.7}
-main{max-width:1440px;margin:auto;padding:12px}
-.grid{display:grid;grid-template-columns:220px 1fr 240px;gap:12px}
-@media(max-width:1024px){.grid{grid-template-columns:1fr}.side{order:2}}
-.card{border:1px solid #1e2a3a;background:#111a27;border-radius:4px;padding:12px}
-.card h3{font-size:11px;letter-spacing:.15em;color:#ffcc00;margin:0 0 10px}
-label.row{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:11px;cursor:pointer}
-.mini{font-size:10px;opacity:.7;line-height:1.35}
-.legend{display:flex;gap:8px;align-items:center;font-size:10px;padding:4px 0}
-.dot{width:12px;height:12px;border:1px solid #fff}
-.plan{border:1px solid #1e2a3a;background:#0a0e14;border-radius:4px;overflow:hidden}
-.plan-top{display:flex;border-bottom:1px solid #1e2a3a;background:#0e1520;font-size:9px}
-.plan-top div{flex:1;border-right:1px solid #ffffff18;text-align:center;padding:4px 0}
-.svgwrap{position:relative;background-image:linear-gradient(#1a2332 1px,transparent 1px),linear-gradient(90deg,#1a2332 1px,transparent 1px);background-size:20px 20px}
-svg{width:100%;height:auto;display:block}
-.zone{cursor:pointer}
-.zone:hover{opacity:.92}
-.note{border:1px solid #1e2a3a;background:#111a27;padding:10px;font-size:10px}
-.note b{color:#ffcc00}
-table{width:100%;border-collapse:collapse;font-size:11px}
-th,td{border-bottom:1px solid #ffffff12;padding:8px;text-align:left;vertical-align:top}
-th{background:#0e1520}
-.num{text-align:right;font-weight:700}
-.total{color:#ffcc00;font-weight:800}
-.btn{border:1px solid #ffcc00;background:#ffcc00;color:#000;font-weight:800;padding:8px 12px;cursor:pointer;border-radius:4px}
-.btn.ghost{background:transparent;color:#fff;border-color:#ffffff30}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit}
+.top{height:56px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #1e2a3a;background:#0a0e14;flex-wrap:wrap}
+.top b{font-size:15px}
+.badge{border:1px solid #ffffff30;padding:3px 7px;border-radius:99px;font-size:11px;white-space:nowrap}
+.badge.y{border-color:#ffcc00;color:#ffcc00;background:#ffcc0012}
+.badge.c{border-color:#00e5ff;color:#00e5ff}
+.btn{border:1px solid #ffcc00;background:#ffcc00;color:#000;font-weight:800;padding:7px 11px;border-radius:8px;cursor:pointer;font-size:12px}
+.btn.ghost{background:#121821;color:#fff;border-color:#2a3648}
+.btn.small{padding:5px 8px;font-size:11px}
+.btn.danger{background:#ff3b30;border-color:#ff3b30;color:#fff}
+.main{display:flex;height:calc(100vh - 56px)}
+.left{width:340px;min-width:300px;border-right:1px solid #1e2a3a;background:#0f1622;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+.left.hidden-panel{display:none}
+.left h3{font-size:11px;letter-spacing:.14em;color:#ffcc00;margin:0}
+.card{border:1px solid #1e2a3a;background:#111a27;border-radius:10px;padding:11px}
+label{font-size:11px;opacity:.8;display:block;margin:8px 0 3px}
+input,select,textarea{width:100%;background:#0a0e14;border:1px solid #2a3648;color:#fff;padding:8px 9px;border-radius:8px;outline:none}
+input:focus{border-color:#ffcc00}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{font-size:11px;line-height:1.5;opacity:.8}
+.warn{background:#ffcc0012;border:1px solid #ffcc00;padding:9px;border-radius:8px;font-size:11px;line-height:1.5}
+.roomrow{border:1px solid #1e2a3a;border-radius:8px;padding:8px;margin-top:7px;background:#0a0e14;cursor:pointer}
+.roomrow.sel{border-color:#ffcc00;background:#ffcc0010}
+.center{flex:1;display:flex;flex-direction:column;min-width:0;background:#070b11;position:relative}
+.toolbar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #1e2a3a;flex-wrap:wrap;background:#0e1520}
+.toolbar .sp{flex:1}
+.canvas{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:12px}
+.paper{background:#0a0e14;border:1px solid #1e2a3a;border-radius:10px;padding:10px;width:min(920px,100%)}
+svg{width:100%;height:auto;display:block;background-image:linear-gradient(#1a2332 1px,transparent 1px),linear-gradient(90deg,#1a2332 1px,transparent 1px);background-size:20px 20px;border-radius:6px;touch-action:none}
+.room{cursor:grab}
+.room:active{cursor:grabbing}
+.room rect.mainrect{stroke-width:.18}
+.room.sel rect.mainrect{stroke:#fff;stroke-width:.35}
+.handle{fill:#ffcc00;stroke:#000;stroke-width:.08;cursor:nwse-resize}
+.dim{font-size:.42px;fill:#fff;font-family:ui-monospace,monospace}
+.name{font-size:.52px;font-weight:800;fill:#fff;font-family:system-ui,sans-serif}
+.sub{font-size:.32px;fill:rgba(255,255,255,.75)}
+.right{width:300px;border-left:1px solid #1e2a3a;background:#0f1622;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+.right.hidden-panel{display:none}
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kpi div{border:1px solid #ffffff20;padding:8px;border-radius:4px}
-.kpi .v{font-size:16px;font-weight:800}
-.chip{display:inline-block;border:1px solid #ffffff30;padding:2px 6px;font-size:10px;margin:2px 2px 2px 0;border-radius:4px}
-.chip.y{border-color:#ffcc00;color:#ffcc00}.chip.c{border-color:#00e5ff;color:#00e5ff}.chip.g{border-color:#2ecc71;color:#2ecc71}.chip.o{border-color:#ff6b35;color:#ff6b35}.chip.r{border-color:#ff3b30;color:#ff3b30}
-.hidden{display:none}
-input[type=range]{accent-color:#ffcc00;width:140px}
-.timeline{border-left:2px solid #ffcc00;margin-left:8px;padding-left:14px}
-.tl{margin-bottom:16px;position:relative}
-.tl:before{content:"";position:absolute;left:-21px;top:4px;width:10px;height:10px;background:#ffcc00;border-radius:50%}
-.tl h4{margin:0 0 4px;color:#ffcc00;font-size:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:700px){.two{grid-template-columns:1fr}}
-.wiring{border:1px solid #00e5ff;background:#00e5ff08;padding:12px;border-radius:4px}
-.flow{background:#0a0e14;border:1px solid #ffffff20;padding:10px;border-radius:4px;font-size:11px;line-height:1.6}
-.ubah{background:#ffcc0010;border:1px solid #ffcc00;padding:12px;border-radius:4px}
-.ubah li{margin:6px 0}
-footer{border-top:1px solid #1e2a3a;padding:16px;font-size:10px;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.kpi div{border:1px solid #ffffff20;border-radius:8px;padding:9px;background:#0a0e14}
+.kpi .v{font-size:18px;font-weight:900;color:#ffcc00}
+@media(max-width:1100px){.right{display:none}.left{width:300px}}
+.foot{font-size:10px;opacity:.55;padding:8px 10px;border-top:1px solid #1e2a3a}
 </style>
 </head>
 <body>
-<header><div class="wrap hrow">
-<div style="display:flex;gap:12px;align-items:center"><div class="logo">PBRK</div><div><h1>DENAH 2D + 3D ARCHITECTURE + RAB TEKNIK SIPIL — FINAL SYSTEM</h1><div class="badges"><span class="badge">20M × 100M = 2000M²</span><span class="badge">SCALE 1:200 — 1CM = 2M</span><span class="badge y">GATE 8M [6+8+6] • GSB 10M</span><span class="badge y">NO MOTOR WATER • NO FRANCIS • NO LiFePO4</span></div></div></div>
-<div class="tabs" id="tabs"><button class="active" data-t="2d">DENAH 2D FLOOR PLAN</button><button data-t="3d">3D ARCHITECTURE</button><button data-t="rab">RAB 2000M²</button><button data-t="wiring">WIRING + TIMELINE</button></div>
-</div></header>
-<div class="ruler">↔ RULER EVERY SIDE • DRAGGABLE MEASUREMENT • SCALE 1:200 • 1CM = 2M • TOLERANCE ±2CM • KLIK ZONA UNTUK DETAIL</div>
-
-<main>
-<!-- ============ 2D ============ -->
-<section id="p-2d">
-<div class="grid">
-<div class="side"><div class="card"><h3>LAYERS — KLIK UNTUK ON/OFF</h3>
-<label class="row"><input type="checkbox" checked onchange="tgl('g-cctv',this.checked)"> 14 CCTV FEEDS</label>
-<label class="row"><input type="checkbox" checked onchange="tgl('g-esp',this.checked)"> 6× ESP32-S3 MESH</label>
-<label class="row"><input type="checkbox" checked onchange="tgl('g-pipe',this.checked)"> SS304 + GALVALUM 86M</label>
-<label class="row"><input type="checkbox" checked onchange="tgl('g-tab',this.checked)"> TABUNG A/B 2×250L + PLUIT</label>
-<label class="row"><input type="checkbox" checked onchange="tgl('g-dim',this.checked)"> DIM + RULER</label>
-<div class="mini" style="margin-top:10px">Drag garis <b style="color:#ffcc00">kuning (X)</b> &amp; <b style="color:#00e5ff">cyan (Y)</b> di denah. Klik zona GATE untuk aturan akses.</div>
+<div class="top">
+  <b>DENAH KERJA — 20 x 100 = 2000m2</b>
+  <span class="badge y">X = LEBAR 0-20m - akses jalan di depan</span>
+  <span class="badge c">Y = PANJANG 0-100m - depan ke belakang</span>
+  <span class="badge" id="countBadge">0 ruangan</span>
+  <span style="flex:1"></span>
+  <button class="btn ghost small" onclick="togglePanel('left')">Panel Kiri</button>
+  <button class="btn ghost small" onclick="togglePanel('right')">Detail</button>
+  <button class="btn ghost small" onclick="toggleMode()">2D / 3D</button>
+  <button class="btn small" onclick="goFullscreen()">FULLSCREEN</button>
 </div>
-<div class="card"><h3>SYSTEM • NO MOTOR WATER</h3>
-<div class="flow"><b style="color:#00e5ff">THERMOSIPHON FLOW</b><br>Tabung A cold 35°C → Tabung B hot 98°C sampai mendidih stop via Relay COM-NC-NO<br><span class="chip">A 35°C</span> → <span class="chip o">B 98°C</span> <span class="chip g">NO PUMP</span><br><br><b>Prinsip:</b> Tekanan air dorong udara, uap panas dorong sirkulasi air. Inlet 80-120cm di bawah outlet. Gravitasi + beda tinggi 36cm yang kerja, bukan pompa.</div>
+<div class="main">
+  <div class="left" id="leftPanel">
+    <div class="card">
+      <h3>1 - BUAT RUANGAN - TINGGAL KETIK</h3>
+      <p class="mini" style="margin:6px 0 0">Ingat sis: <b style="color:#ffcc00">Lebar lahan selalu 20</b>. Jadi X + Lebar tidak boleh lewat 20. Y + Panjang tidak boleh lewat 100.</p>
+      <label>Nama ruangan</label>
+      <input id="fNama" placeholder="Contoh: Ruang Canting" value="Ruang Baru">
+      <div class="grid2">
+        <div><label>X - mulai dari Lebar (m)</label><input id="fX" type="number" min="0" max="20" step="0.5" value="0"></div>
+        <div><label>Y - mulai dari Panjang (m)</label><input id="fY" type="number" min="0" max="100" step="0.5" value="10"></div>
+        <div><label>Lebar / L (m) - ke kanan</label><input id="fW" type="number" min="0.5" max="20" step="0.5" value="6"></div>
+        <div><label>Panjang / P (m) - ke belakang</label><input id="fH" type="number" min="0.5" max="100" step="0.5" value="10"></div>
+      </div>
+      <label>Warna</label>
+      <select id="fWarna">
+        <option value="#ffcc00">Kuning - Gudang</option>
+        <option value="#00e5ff" selected>Cyan - Produksi / Utilitas</option>
+        <option value="#3a86ff">Biru - Kantor</option>
+        <option value="#2ecc71">Hijau - Taman / Jemuran</option>
+        <option value="#ff3b30">Merah - Kimia / Bahaya</option>
+        <option value="#9d4edd">Ungu - Lab / IoT</option>
+        <option value="#ff6b35">Oranye - Tungku / Pipa</option>
+        <option value="#ffffff">Putih - Halaman</option>
+      </select>
+      <label>Keterangan / isi ruangan</label>
+      <textarea id="fKet" rows="2" placeholder="Contoh: 2x Kuali diameter 120cm, meja canting..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn" onclick="tambahRuangan()">+ TAMBAH RUANGAN</button>
+        <button class="btn ghost" onclick="updateRuangan()">UBAH YANG DIPILIH</button>
+      </div>
+      <div class="warn" style="margin-top:10px"><b>Cara pindah ruangan, sis:</b><br>1. Klik ruangan di denah - jadi kuning<br>2. Geser pakai mouse / jari<br>3. Atau ketik ulang X / Y di atas - klik UBAH<br>4. Tarik titik kuning di pojok kanan bawah untuk ubah ukuran</div>
+    </div>
+    <div class="card">
+      <h3>2 - DAFTAR RUANGAN</h3>
+      <input id="cari" placeholder="Cari ruangan..." oninput="renderList()">
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn ghost small" onclick="muatAwal()">Muat Denah Awal</button>
+        <button class="btn ghost small" onclick="kosongkan()">Kosongkan</button>
+        <button class="btn ghost small" onclick="exportCSV()">Export CSV</button>
+      </div>
+      <div id="list"></div>
+    </div>
+    <div class="card">
+      <h3>3 - SAVE - BIAR NGGAK HILANG</h3>
+      <p class="mini">Otomatis kesimpan di browser ini. Untuk pindah ke HP / laptop lain, pakai tombol di bawah.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn small" onclick="simpan()">SAVE</button>
+        <button class="btn ghost small" onclick="downloadJSON()">Download JSON</button>
+        <button class="btn ghost small" onclick="copySheets()">Copy untuk Google Sheets</button>
+      </div>
+      <p class="mini" id="saveInfo" style="margin-top:8px">Belum di-save.</p>
+      <label>Import JSON (paste lalu klik Import)</label>
+      <textarea id="importBox" rows="3" placeholder='[{"nama":"...","x":0,"y":0,"w":6,"h":10}]'></textarea>
+      <button class="btn ghost small" style="margin-top:6px" onclick="importJSON()">Import JSON</button>
+    </div>
+  </div>
+  <div class="center" id="workspace">
+    <div class="toolbar">
+      <span style="font-size:12px"><b id="modeLabel">MODE: 2D TOP VIEW</b> - Skala 1:200 - 1cm = 2m - Klik ruangan untuk pilih</span>
+      <span class="sp"></span>
+      <span class="badge" id="totalBadge">Total: 0 m2</span>
+      <span class="badge" id="overlapBadge">Cek overlap: -</span>
+      <button class="btn ghost small" onclick="zoom(1.15)">Zoom +</button>
+      <button class="btn ghost small" onclick="zoom(0.85)">Zoom -</button>
+      <button class="btn ghost small" onclick="resetZoom()">Reset</button>
+    </div>
+    <div class="canvas" id="canvas">
+      <div class="paper" id="paper">
+        <div style="display:flex;justify-content:space-between;font-size:11px;opacity:.8;margin-bottom:6px"><span>LEBAR 0m - X</span><span>GATE 8M [6+8+6] - JALAN DI SINI</span><span>LEBAR 20m - X</span></div>
+        <svg id="svg" viewBox="-1 -2 22 104" preserveAspectRatio="xMidYMin meet"></svg>
+        <div style="display:flex;justify-content:space-between;font-size:11px;opacity:.8;margin-top:6px"><span>PANJANG 0m - Depan (Jalan)</span><span>20m x 100m = 2000m2</span><span>PANJANG 100m - Belakang</span></div>
+      </div>
+    </div>
+    <div class="foot">Cara pakai, sis: Ketik di kiri - Tambah - Geser di denah - Save. Lebar selalu 20, Panjang selalu 100. Kalau X+Lebar lebih dari 20 atau Y+Panjang lebih dari 100, kotak jadi merah - geser lagi ya sis.</div>
+  </div>
+  <div class="right" id="rightPanel">
+    <div class="card">
+      <h3>DETAIL RUANGAN DIPILIH</h3>
+      <div id="detail">Klik ruangan di denah dulu ya sis.</div>
+    </div>
+    <div class="card">
+      <h3>RINGKASAN LAHAN</h3>
+      <div class="kpi">
+        <div><div class="mini">Lahan</div><div class="v">2000 m2</div><div class="mini">20 x 100</div></div>
+        <div><div class="mini">Total ruangan</div><div class="v" id="kpiTotal">0 m2</div><div class="mini" id="kpiCount">0 ruangan</div></div>
+      </div>
+      <p class="mini" style="margin-top:8px">Total ruangan bisa lebih dari 2000m2 kalau ada sub-ruangan di dalam zona besar (misal Canting di dalam Gudang Kecil). Itu bukan lahannya nambah, sis - itu sub-ruangan. Yang jadi patokan lahan tetap 2000m2.</p>
+    </div>
+    <div class="card">
+      <h3>UTILITAS - INGAT SIS</h3>
+      <p class="mini">Utilitas 7x12 = 84m2: 2x Steam Catalyst Tube diameter 38cm x H200cm (staggered 36cm) + High Pressure Steam Turbine + Support Catalyst Tube + Jambangan Bak Kolam + Duct Pipa Uap + Alternator Truk 24V + Ruang Turbin.<br><br>Tabung A 250L COLD 3/5 ke Tabung B 250L HOT 4/5 ke Turbo 2800rpm ke Alternator 24V 2400-3000W. No Motor Water, No Francis, No LiFePO4.</p>
+    </div>
+  </div>
 </div>
-<div class="card"><h3>LEGEND</h3>
-<div class="legend"><span class="dot" style="background:rgba(255,204,0,.25);border-color:#ffcc00"></span> Gudang Besar</div>
-<div class="legend"><span class="dot" style="background:rgba(255,59,48,.25);border-color:#ff3b30"></span> Gudang Kimia Reaktif</div>
-<div class="legend"><span class="dot" style="background:rgba(0,229,255,.25);border-color:#00e5ff"></span> Produksi Kuali</div>
-<div class="legend"><span class="dot" style="background:rgba(58,134,255,.25);border-color:#3a86ff"></span> Kantor 4×6 Server</div>
-<div class="legend"><span class="dot" style="background:#ff3b30;border-radius:50%"></span> CCTV 14 titik</div>
-<div class="legend"><span class="dot" style="background:#9d4edd;border-radius:50%"></span> ESP32-S3 Mesh</div>
-</div></div>
-
-<div><div class="plan"><div class="plan-top"><div>0M</div><div>2M</div><div>4M</div><div>6M</div><div>8M</div><div>10M</div><div>12M</div><div>14M</div><div>16M</div><div>18M</div><div>20M</div></div>
-<div class="svgwrap"><svg viewBox="0 0 22 112" id="svgPlan">
-<!-- frame -->
-<rect x="0" y="0" width="20" height="100" fill="none" stroke="#e6edf3" stroke-width=".15" stroke-dasharray=".6 .3"/>
-<!-- GSB -->
-<g class="zone" onclick="detail('GSB 10M — CLEARANCE','Y 0-10M. No building. Jarak aman dari jalan. Gerbang di tengah.')"><rect x="0" y="0" width="20" height="10" fill="rgba(255,255,255,.04)" stroke="#ffffff30" stroke-width=".08"/><text x=".6" y="1.2" font-size=".55" fill="#e6edf3" font-weight="700">GSB 10M — CLEARANCE</text><text x=".6" y="2" font-size=".36" fill="#ffffff80">No building — Y 0-10M</text></g>
-<!-- TAMAN -->
-<g class="zone" onclick="detail('TAMAN 10M — RESAPAN + PARKIR KAYU','Y 10-20M. Biopori + Pohon Pelindung + Parkir Kayu Bakar sementara. Halaman depan 20x10M = 200M².')"><rect x="0" y="10" width="20" height="10" fill="rgba(46,204,113,.12)" stroke="#2ecc71" stroke-width=".08"/><text x=".6" y="11.2" font-size=".55" fill="#e6edf3" font-weight="700">TAMAN 10M — RESAPAN + PARKIR KAYU</text><text x=".6" y="12" font-size=".36" fill="#ffffff80">Biopori + Pohon Pelindung — Y 10-20M</text></g>
-<!-- GUDANG BESAR -->
-<g class="zone" onclick="detail('GUDANG BESAR 20×22M','Y 20-42M. Batik Jadi + Kain Putih. Rak 4 level, Aisle 1.5M. Di dalamnya: Gudang Utama 6×10M = 60M² + Garasi Access Loading 6×6M = 36M² yang jadi akses ke gudang besar. Koridor + Storage 4×21M = 84M².')"><rect x="0" y="20" width="20" height="22" fill="rgba(255,204,0,.10)" stroke="#ffcc00" stroke-width=".08"/><text x=".6" y="21.2" font-size=".55" fill="#e6edf3" font-weight="700">GUDANG BESAR 20×22M — BATIK JADI + KAIN PUTIH</text><text x=".6" y="22" font-size=".36" fill="#ffffff80">Rak 4 level, Aisle 1.5M — Y 20-42M • Gudang Utama 6×10M + Garasi 6×6M Access</text><line x1="0" y1="31" x2="20" y2="31" stroke="#ffffff18" stroke-width=".05"/><text x=".6" y="30.6" font-size=".33" fill="#ffffff60">RAK ZONE • Koridor 4×21M = 84M² • Storage</text></g>
-<!-- GUDANG KIMIA -->
-<g class="zone" onclick="detail('GUDANG KIMIA 20×8M','Y 42-50M. REAKTIF | NAPHTHOL | A/B/INDANTHRENE. Ventilasi silang + spill containment. Gudang Kecil paling depan berbatasan tembok untuk tukang celup Naphthol. Naphthol AS series + Fast Red/Blue, 6kg Naphthol, 6L NaOH, 3kg NaNO2, 8L HCl, 10kg Garam. Reactive, Lorodan Soda Ash 30-50gr/L 90-100°C.')"><rect x="0" y="42" width="20" height="8" fill="rgba(255,59,48,.10)" stroke="#ff3b30" stroke-width=".08"/><text x=".6" y="43.2" font-size=".55" fill="#e6edf3" font-weight="700">GUDANG KIMIA 20×8M — REAKTIF | NAPHTHOL | A/B/INDANTHRENE</text><text x=".6" y="44" font-size=".36" fill="#ffffff80">Ventilasi silang + spill containment — Y 42-50M</text><text x="1" y="47.5" font-size=".4" fill="#ff3b30">REAKTIF</text><text x="8" y="47.5" font-size=".4" fill="#ff3b30">NAPHTHOL</text><text x="14" y="47.5" font-size=".4" fill="#ff3b30">A/B/INDANTHRENE</text></g>
-<!-- KANTOR -->
-<g class="zone" onclick="detail('KANTOR 4×6M + LAB + SERVER','Y 50-56M. Kantor 4×6M = 24M² + Kamar 4×6M = 24M² + Gudang Serbaguna 4×4M = 16M². Server ESP32-S3 MESH MASTER + Dashboard Tuya B2B, 2F. Lab QC 6×7M = 42M² + Ruang Sarian Bersih 6×7M = 42M² di sayap kantor.')"><rect x="0" y="50" width="20" height="6" fill="rgba(58,134,255,.15)" stroke="#3a86ff" stroke-width=".08"/><text x=".6" y="51.2" font-size=".55" fill="#e6edf3" font-weight="700">KANTOR 4×6M + LAB + SERVER ESP32-S3 MESH</text><text x=".6" y="52" font-size=".36" fill="#ffffff80">Dashboard Tuya B2B, 2F — Y 50-56M • Kantor 24M² + Kamar 24M² + Gudang Serbaguna 16M² • Lab QC 42M²</text><rect x="1" y="53" width="4" height="2" fill="#3a86ff22" stroke="#3a86ff" stroke-width=".06"/><text x="1.2" y="54.2" font-size=".3" fill="#3a86ff">KANTOR 4×6</text></g>
-<!-- PRODUKSI -->
-<g class="zone" onclick="detail('PRODUKSI INTI 20×12M','Y 56-68M. Kuali Pematangan 90×70cm 346L→173L + 10× Kuali Cetak Ø45cm Tembaga C110 3mm 65-115W Induction 20kHz + Kuali Besar 500-1000L Ø120cm. Ruang Proses Canting 6×29M = 174M² (include Sarian 1) + Ruang Pelangian + Sarian 2 + Gudang Kecil 14×29M = 401M². Produksi Batik 14×17M = 280M²: Giant Furnace 2× Kuali Ø120cm + Medium Furnace 6×9M = 45M². Meja Celup Naphthol 3 pasang = 6 meja, 1 meja 1.5M, 1 pasang 3M, ukuran 3M × 1.5-1.8M, gang 1.2-2M, samping Jambangan. VOID 3×5M tetap di posisinya.')"><rect x="0" y="56" width="20" height="12" fill="rgba(0,229,255,.12)" stroke="#00e5ff" stroke-width=".08"/><text x=".6" y="57.2" font-size=".55" fill="#e6edf3" font-weight="700">PRODUKSI INTI 20×12M — KUALI PEMATANGAN + CETAK</text><text x=".6" y="58" font-size=".36" fill="#ffffff80">10× Kuali Ø45cm + 1× 90×70 — Y 56-68M • Canting 6×29M • VOID 3×5M</text>
-<rect x="2" y="59" width="5" height="3.5" rx=".3" fill="#00e5ff18" stroke="#00e5ff" stroke-width=".08"/><text x="2.2" y="60" font-size=".36" fill="#00e5ff">KUALI PEMATANGAN</text><text x="2.2" y="60.6" font-size=".3" fill="#fff">90×70 346L→173L</text>
-<circle cx="9" cy="60.2" r=".6" fill="#ffcc0018" stroke="#ffcc00" stroke-width=".08"/><text x="8.7" y="60.3" font-size=".22" fill="#ffcc00">Ø45</text><circle cx="11.2" cy="60.2" r=".6" fill="#ffcc0018" stroke="#ffcc00" stroke-width=".08"/><text x="10.9" y="60.3" font-size=".22" fill="#ffcc00">Ø45</text><circle cx="13.4" cy="60.2" r=".6" fill="#ffcc0018" stroke="#ffcc00" stroke-width=".08"/><text x="13.1" y="60.3" font-size=".22" fill="#ffcc00">Ø45</text>
-<text x="9" y="59.5" font-size=".32" fill="#ffcc00">10× KUALI CETAK Ø45cm C110 3mm 65-115W 20kHz</text>
-<rect x="2" y="63.5" width="7" height="1.8" fill="#ffffff10" stroke="#fff" stroke-width=".05"/><text x="2.2" y="64.7" font-size=".3" fill="#fff">VOID 3×5M — TETAP DI POSISINYA</text>
-</g>
-<!-- JEMURAN -->
-<g class="zone" onclick="detail('LAPANG JEMURAN PELANGI 20×32M','Y 68-100M. Jemuran Terbuka 14×35M = 490M² (pagar 1.5M) + Jemuran Tertutup 6×43M = 258M². Rotating rainbow, tali jemuran. Parkir / Loading 5×12M = 60M²: Parkir Motor 12 slot + Access Loading + Garasi Mobil 1 unit + Halaman Depan Taman.')"><rect x="0" y="68" width="20" height="32" fill="rgba(255,255,255,.06)" stroke="#ffffff60" stroke-width=".08"/><text x=".6" y="69.2" font-size=".55" fill="#e6edf3" font-weight="700">LAPANG JEMURAN PELANGI 20×32M</text><text x=".6" y="70" font-size=".36" fill="#ffffff80">Rotating rainbow, tali jemuran — Y 68-100M • Terbuka 490M² + Tertutup 258M²</text>
-<line x1="0" y1="72" x2="20" y2="72" stroke="#ffffff12" stroke-width=".05" stroke-dasharray=".4 .4"/><line x1="0" y1="76" x2="20" y2="76" stroke="#ffffff12" stroke-width=".05" stroke-dasharray=".4 .4"/><line x1="0" y1="80" x2="20" y2="80" stroke="#ffffff12" stroke-width=".05" stroke-dasharray=".4 .4"/>
-</g>
-<!-- IPAL -->
-<g class="zone" onclick="detail('IPAL 10×8×3M 4-STAGE ECO','Y 86-94M di dalam area jemuran belakang. Grease Trap 1.5×1.5×1.5M + Neutralization 2×2×1.5M + Multi-layer Filtration 10×8×3M + Clean Water 2×2×1.5M. Isi filter: batu pecah 32-50mm 0.5M, gravel 16-32mm, 8-16mm, silica sand 2-5mm, split stone 100-200mm 0.8M.')"><rect x=".5" y="86" width="10" height="8" rx=".3" fill="#9ca3af20" stroke="#9ca3af" stroke-width=".1" stroke-dasharray=".5 .3"/><text x=".7" y="86.7" font-size=".42" fill="#d1d5db">IPAL 10×8×3M 4-STAGE</text><text x=".7" y="87.3" font-size=".26" fill="#9ca3af">Grease | Neutral | Multi-filter | Eco</text></g>
-<!-- GATE -->
-<g class="zone" onclick="detail('GATE 8M — PATTERN 6+8+6','Total lebar 20M = 6M tembok kiri + 8M GATE + 6M tembok kanan. Pick-up kayu bakar masuk langsung via Pintu Depan Besar Utama. NO SIDE DOOR. Akses satu pintu depan utama.')"><rect x="0" y="-0.2" width="20" height=".6" fill="#fff"/><rect x="6" y="-0.3" width="8" height=".8" fill="#ffcc00"/><text x="6.3" y="0.05" font-size=".32" fill="#000" font-weight="700">GATE 8M [6+8+6]</text></g>
-<!-- CEROBONG -->
-<g id="g-cer"><circle cx="18" cy="61" r=".7" fill="#ff6b3540" stroke="#ff6b35" stroke-width=".12"/><text x="15.5" y="60" font-size=".36" fill="#ff6b35" font-weight="700">CEROBONG 12M</text><text x="15.5" y="60.5" font-size=".24" fill="#fff">SS304 IN / GALVALUM OUT</text><text x="15.5" y="60.9" font-size=".22" fill="#ffffff80">Cyclone+Scrubber+Spark B→W thin</text></g>
-<!-- TABUNG -->
-<g id="g-tab"><rect x="13" y="56.5" width="2" height="3" rx=".6" fill="#3a86ff30" stroke="#3a86ff" stroke-width=".1"/><text x="13.1" y="56.3" font-size=".26" fill="#3a86ff">TABUNG A 250L COLD</text><text x="13.2" y="60" font-size=".2" fill="#fff">35°C VACUUM • 3/5</text><rect x="16" y="56.5" width="2" height="3" rx=".6" fill="#ff6b3530" stroke="#ff6b35" stroke-width=".1"/><text x="16.1" y="56.3" font-size=".26" fill="#ff6b35">TABUNG B 250L HOT</text><text x="16.2" y="60" font-size=".2" fill="#fff">98°C • 4/5 • PLUIT 1000W</text><text x="14.6" y="57.2" font-size=".2" fill="#ffcc00">THERMOSIPHON • BERJENJANG 36CM</text></g>
-<!-- PIPING -->
-<g id="g-pipe"><path d="M2 58 L12 58 L12 61 L18 61 L18 90 L11 90" fill="none" stroke="#ff6b35" stroke-width=".14"/><text x="2.2" y="57.6" font-size=".26" fill="#ff6b35">GALVALUM Ø2-3cm ORANGE 86M + SS304 800°C 86M</text></g>
-<!-- CCTV -->
-<g id="g-cctv"><circle cx="1" cy="2" r=".35" fill="#ff3b30" stroke="#fff" stroke-width=".06"/><circle cx="19" cy="2" r=".35" fill="#ff3b30" stroke="#fff" stroke-width=".06"/><circle cx="1" cy="25" r=".35" fill="#ff3b30" stroke="#fff" stroke-width=".06"/><circle cx="19" cy="25" r=".35" fill="#ff3b30" stroke="#fff" stroke-width=".06"/><circle cx="1" cy="61" r=".35" fill="#ff3b30" stroke="#fff" stroke-width=".06"/><circle cx="19" cy="61" r=".35" fill="#ff3b30" stroke="#fff" stroke-width=".06"/><text x=".6" y="95" font-size=".28" fill="#ff3b30">CCTV 14: Cetak 4 • Jemuran 4 • Depan 2 • Naphthol 2 • Generator+Water Glass 2</text></g>
-<!-- ESP -->
-<g id="g-esp"><circle cx="4" cy="52" r=".3" fill="#9d4edd" stroke="#fff" stroke-width=".05"/><text x="4.4" y="52" font-size=".22" fill="#9d4edd">ESP-01 GATE</text><circle cx="10" cy="53" r=".3" fill="#9d4edd" stroke="#fff" stroke-width=".05"/><text x="10.4" y="53" font-size=".22" fill="#9d4edd">ESP-02 KANTOR MASTER</text><circle cx="5" cy="61" r=".3" fill="#9d4edd" stroke="#fff" stroke-width=".05"/><text x="5.4" y="61" font-size=".22" fill="#9d4edd">ESP-03 PRODUKSI</text><circle cx="15" cy="61" r=".3" fill="#9d4edd" stroke="#fff" stroke-width=".05"/><text x="15.4" y="61" font-size=".22" fill="#9d4edd">ESP-04 KUALI CETAK</text><circle cx="10" cy="80" r=".3" fill="#9d4edd" stroke="#fff" stroke-width=".05"/><text x="10.4" y="80" font-size=".22" fill="#9d4edd">ESP-05 JEMURAN</text><circle cx="3" cy="90" r=".3" fill="#9d4edd" stroke="#fff" stroke-width=".05"/><text x="3.4" y="90" font-size=".22" fill="#9d4edd">ESP-06 IPAL</text><path d="M4 52 L10 53 L5 61 L15 61 L10 80 L3 90" fill="none" stroke="#9d4edd" stroke-width=".05" stroke-dasharray=".3 .3" opacity=".6"/></g>
-<!-- DIM -->
-<g id="g-dim"><line x1="0" y1="100.8" x2="20" y2="100.8" stroke="#ffcc00" stroke-width=".06"/><text x="10" y="101.4" text-anchor="middle" font-size=".38" fill="#ffcc00">20.00 M — WIDTH</text><line x1="20.8" y1="0" x2="20.8" y2="100" stroke="#00e5ff" stroke-width=".06"/><text x="21.2" y="50" font-size=".38" fill="#00e5ff" transform="rotate(90,21.2,50)">100.00 M — LENGTH = 2000M²</text></g>
-</svg></div>
-<div style="padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;font-size:10px;background:#111a27;border-top:1px solid #1e2a3a"><span class="chip y">PICK-UP KAYU BAKAR VIA PINTU DEPAN BESAR UTAMA — NO SIDE DOOR — GATE 8M [6+8+6]</span><span class="chip">SCALE 1:200 • 1CM = 2M • A0 84.1×118.9CM</span><span class="chip c">RULER EVERY SIDE • TOLERANCE ±2CM</span></div>
-</div>
-<div id="detailBox" class="note" style="margin-top:12px"><b>KLIK ZONA DI DENAH</b> — detail zona muncul di sini, Han. Coba klik GATE, GUDANG KIMIA, atau PRODUKSI.</div>
-<div class="two" style="margin-top:12px"><div class="note"><b>FRONT — GATE 8M [6+8+6]</b><br>Total 20M = 6M tembok + 8M gate + 6M tembok. Gate besar untuk pick-up kayu bakar masuk langsung. No side door — akses satu pintu depan utama.</div><div class="note"><b>TAMAN 10M + GSB 10M</b><br>GSB 10M clearance dari jalan. Taman 10M resapan + biopori + parkir kayu bakar sementara. Pohon pelindung cerobong.</div><div class="note"><b>PRODUKSI &amp; IPAL</b><br>IPAL 10×8×3M 4-stage eco di belakang barat. Cerobong 12M SS304 inside Galvalum outside di timur produksi, cyclone+scrubber spark black→white thin.</div></div>
-</div>
-
-<div class="side"><div class="card"><h3>TABUNG &amp; KUALI</h3>
-<div class="mini"><b style="color:#3a86ff">TABUNG A 250L COLD</b><br>Vacuum insulated • 35°C • isi 3/5 • 120cm BATAS BAWAH<br><br><b style="color:#ff6b35">TABUNG B 250L HOT PLUIT 1000W</b><br>Vacuum • 98°C • isi 4/5 • 160cm BATAS ATAS • 200cm MAX<br>Berjenjang 36cm — B lebih tinggi dari A, bukan sejajar.<br><br><b style="color:#ffcc00">KUALI CETAK 10× Ø45</b><br>Tembaga C110 3mm • 65-115W induction 20kHz • Kontrol ESP32-S3<br><br><b style="color:#00e5ff">KUALI PEMATANGAN 90×70</b><br>346L→173L wax • Temp 65-90°C • No motor water<br><br><b>KUALI BESAR 500-1000L Ø120cm</b><br>SS304 • 2 unit • Tungku Besar</div></div>
-<div class="card"><h3>CCTV 14 TITIK</h3><div class="mini">Cetak 4 • Jemuran 4 • Halaman Depan 2 Security 24H anti maling • Naphthol 2 • Generator + Water Glass 2<br><br>Semua feed ke Kantor 4×6 NVR + Tuya B2B One Platform.</div></div>
-<div class="card"><h3>UTILITAS 7×12M = 84M²</h3><div class="mini">Sistem Uap 2× Steam Catalyst Tube Ø38cm × H200cm (staggered 36cm) + High Pressure Steam Turbine + Support Catalyst Tube + Jambangan Bak Kolam + Duct Pipa Uap + Alternator Truk 24V + Ruang Turbin</div></div>
-</div>
-</div>
-</section>
-
-<!-- ============ 3D ============ -->
-<section id="p-3d" class="hidden">
-<div class="card"><h3>ISOMETRIC CUTAWAY — 20×100M — GESER ROTATE &amp; TILT</h3><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">ROTATE <input type="range" min="-60" max="20" value="-30" oninput="rot(this.value)"> <span id="rv">-30°</span> &nbsp; TILT <input type="range" min="40" max="70" value="55" oninput="tilt(this.value)"> <span id="tv">55°</span> <span class="chip y">CEROBONG 12M SS304 800°C</span><span class="chip c">THERMOSIPHON 2 TABUNG 250L</span></div></div>
-<div class="card" style="margin-top:12px"><div style="position:relative;height:560px;overflow:hidden;background:#070b11;border:1px solid #1e2a3a">
-<div id="iso" style="position:absolute;left:50%;top:55%;width:900px;height:900px;transform:translate(-50%,-50%) rotateX(55deg) rotateZ(-30deg);transform-style:preserve-3d">
-<div style="position:absolute;inset:0;border:1px solid #1e2a3a;background:linear-gradient(180deg,#101a2a,#0a0e14)"></div>
-<div style="position:absolute;left:50px;top:50px;width:400px;height:100px;background:#ffcc0018;border:1px solid #ffcc00aa;transform:translateZ(60px);display:grid;place-items:center;font-weight:800;color:#ffcc00;font-size:11px">GUDANG BESAR 22M</div>
-<div style="position:absolute;left:50px;top:170px;width:400px;height:60px;background:#ff3b3018;border:1px solid #ff3b30aa;transform:translateZ(45px);display:grid;place-items:center;font-weight:800;color:#ff3b30;font-size:11px">GUDANG KIMIA 8M</div>
-<div style="position:absolute;left:60px;top:250px;width:120px;height:80px;background:#3a86ff22;border:1px solid #3a86ff;transform:translateZ(50px);display:grid;place-items:center;font-weight:800;color:#3a86ff;font-size:11px">KANTOR 4×6</div>
-<div style="position:absolute;left:50px;top:350px;width:400px;height:100px;background:#00e5ff18;border:1px solid #00e5ff;transform:translateZ(55px);display:grid;place-items:center;font-weight:800;color:#00e5ff;font-size:11px">PRODUKSI 12M</div>
-<div style="position:absolute;left:50px;top:500px;width:400px;height:320px;background:#ffffff10;border:1px solid #fff;transform:translateZ(10px);display:grid;place-items:center;font-weight:800;color:#fff;font-size:11px">JEMURAN PELANGI 32M</div>
-<div style="position:absolute;left:50px;top:700px;width:200px;height:110px;background:#9ca3af22;border:1px solid #9ca3af;transform:translateZ(30px);display:grid;place-items:center;font-weight:800;color:#d1d5db;font-size:11px">IPAL 10×8×3</div>
-<div style="position:absolute;left:300px;top:380px;transform:translateZ(70px)"><div style="width:40px;height:64px;border:2px solid #3a86ff;border-radius:50%;display:grid;place-items:center;background:#3a86ff40;color:#3a86ff;font-size:8px;font-weight:800">A 250L</div></div>
-<div style="position:absolute;left:360px;top:380px;transform:translateZ(70px)"><div style="width:40px;height:64px;border:2px solid #ff6b35;border-radius:50%;display:grid;place-items:center;background:#ff6b3540;color:#ff6b35;font-size:8px;font-weight:800">B 250L</div></div>
-<div style="position:absolute;left:400px;top:360px;transform:translateZ(120px)"><div style="width:20px;height:20px;background:#ff6b35;border:2px solid #ff6b35;border-radius:4px"></div><div style="font-size:8px;color:#ff6b35;white-space:nowrap;margin-top:4px">12M SS304 / GALVALUM • 800°C • B→W THIN</div></div>
-</div>
-<div style="position:absolute;top:12px;left:12px;background:#0e1520ee;border:1px solid #1e2a3a;padding:8px;font-size:10px"><b style="color:#ffcc00">CEROBONG 12M SS304 INSIDE GALVALUM OUTSIDE</b><br>Cyclone+Scrubber+Spark • Black→White thin • 800°C • Ø300mm</div>
-<div style="position:absolute;top:12px;right:12px;background:#0e1520ee;border:1px solid #00e5ff;padding:8px;font-size:10px"><b style="color:#00e5ff">THERMOSIPHON 2 TABUNG 250L</b><br>A cold 35°C → B hot 98°C sampai mendidih stop via Relay COM-NC-NO</div>
-<div style="position:absolute;bottom:12px;left:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;font-size:9px"><span class="chip">TURBO TURBINE 2× 2800rpm — BUKAN FRANCIS</span><span class="chip y">NO MOTOR WATER • NO LiFePO4 • ATS PLN • THERMAL BATTERY 500L 07:00-17:00 + LEMBUR 17:00-19:00</span></div>
-</div></div>
-<div class="two" style="margin-top:12px"><div class="card"><h3>5 LAYER INSTALASI TEKNIK SIPIL</h3><div class="mini"><b>Layer 1:</b> Site Prep GSB 10M + Gate 8M [6+8+6] + Pagar<br><b>Layer 2:</b> Floor M300 + Taman Resapan 10M + Drainase Abu Putus<br><b>Layer 3:</b> Tungku 2B+2S+2 Kayu + Kuali 500-1000L Ø120cm + 10×Ø45<br><b>Layer 4:</b> Piping 86M Orange SS304 800°C + Generator Turbo + Thermal Battery 500L 07-17 + ATS<br><b>Layer 5:</b> IPAL 10×8×3M 4-stage + Cerobong 12M + IoT ESP32-S3 Mesh + CCTV 14</div></div>
-<div class="card"><h3>GENERATOR — TURBO TURBINE + ALTERNATOR TRUCK — 2400-3000W DC</h3><div class="flow">Tabung Kettel menyembur → 2× Turbo Turbine 2800 rpm → Gigi Rakitan + Flywheel → Faraday Copper Coil <b>E = -N dΦ/dt</b> → Truck Alternator 24V DC → <b>2400-3000W DC</b><br><br><b style="color:#ff3b30">Francis TIDAK dipakai</b> — Francis minimal 5MW, tidak tersedia di bawah itu.<br>Konsep gagang tangan: makin berat gir, makin berat tangan — sama kayak beban alternator.<br>Range lain: 2-4 Generator @1000W = 2000-4000W.</div></div></div>
-</section>
-
-<!-- ============ RAB ============ -->
-<section id="p-rab" class="hidden">
-<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><div><div style="font-size:10px;opacity:.6;letter-spacing:.15em">RANCANGAN ANGGARAN BIAYA</div><div style="font-size:18px;font-weight:800;font-family:system-ui">PABRIK BATIK 2000M² FINAL — 20×100M</div><div style="font-size:10px;opacity:.7">Breakdown Teknik Sipil 5 Layer • No Motor Water • No LiFePO4 • No Francis</div></div><div style="text-align:center;border:1px solid #ffcc00;background:#ffcc0015;padding:10px 16px;border-radius:4px"><div style="font-size:10px;opacity:.7">TOTAL RAB SYSTEM + SIPIL</div><div style="font-size:18px;font-weight:800;color:#ffcc00">Rp 1.760.510.000</div><div style="font-size:9px;opacity:.6">Rp 880.255 /M² • Patokan bangunan terpisah: 5jt/M² × 2000 = Rp 10.000.000.000 + Arsitek 200k/M + Pelaksana 200k/M</div></div></div></div>
-<div class="card" style="margin-top:12px;overflow:auto"><table><thead><tr><th>KATEGORI / ITEM</th><th>QTY</th><th>HARGA</th><th class="num">TOTAL</th></tr></thead><tbody>
-<tr><td colspan="4" style="color:#ffcc00;font-weight:800">A. SITE PREPARATION 2000M²</td></tr>
-<tr><td style="padding-left:20px">Pembersihan &amp; Cut Fill 20×100M, GSB 10M marking</td><td>2000 M²</td><td>Rp 35.000 /M²</td><td class="num">Rp 70.000.000</td></tr>
-<tr><td style="padding-left:20px">Pagar Keliling Hebel + Gate 8M [6+8+6] Utama Kayu Bakar Access</td><td>240 M</td><td>Lumpsum</td><td class="num">Rp 85.000.000</td></tr>
-<tr><td style="padding-left:20px">Taman Resapan 10M Biopori 10 titik + Parkir Kayu Bakar</td><td>200 M²</td><td>Rp 250.000</td><td class="num">Rp 50.000.000</td></tr>
-<tr><td colspan="4" style="color:#ffcc00;font-weight:800">B. TUNGKU 2 BESAR + 2 SEDANG + 2 KAYU BAKAR</td></tr>
-<tr><td style="padding-left:20px">Tungku Besar Bata Tahan Api Ø1.2M (Kuali 500-1000L)</td><td>2 unit</td><td>Rp 18.500.000</td><td class="num">Rp 37.000.000</td></tr>
-<tr><td style="padding-left:20px">Tungku Sedang Ø0.8M</td><td>2 unit</td><td>Rp 12.000.000</td><td class="num">Rp 24.000.000</td></tr>
-<tr><td style="padding-left:20px">Tungku Kayu Bakar Hemat Energi + Blower</td><td>2 unit</td><td>Rp 15.000.000</td><td class="num">Rp 30.000.000</td></tr>
-<tr><td colspan="4" style="color:#ffcc00;font-weight:800">C. KUALI &amp; CETAKAN</td></tr>
-<tr><td style="padding-left:20px">Kuali Pematangan 90×70cm 346L→173L SS304 3mm</td><td>1 unit</td><td>Rp 42.000.000</td><td class="num">Rp 42.000.000</td></tr>
-<tr><td style="padding-left:20px">Kuali Cetak Ø45cm Tembaga C110 3mm 65-115W Induction 20kHz</td><td>10 unit</td><td>Rp 8.500.000</td><td class="num">Rp 85.000.000</td></tr>
-<tr><td style="padding-left:20px">Kuali Besar 500-1000L Ø1.2M SS304</td><td>2 unit</td><td>Rp 28.000.000</td><td class="num">Rp 56.000.000</td></tr>
-<tr><td colspan="4" style="color:#ffcc00;font-weight:800">D. PIPING GALVALUM + STAINLESS 2-3CM 86M — DIPERBAIKI DARI 94M</td></tr>
-<tr><td style="padding-left:20px">Pipa Galvalum Ø2-3cm Insulated 86M Orange</td><td>86 M</td><td>Rp 185.000 /M</td><td class="num">Rp 15.910.000</td></tr>
-<tr><td style="padding-left:20px">Pipa SS304 800°C Cyclone-Scrubber 86M</td><td>86 M</td><td>Rp 450.000 /M</td><td class="num">Rp 38.700.000</td></tr>
-<tr><td style="padding-left:20px">Valve, Elbow, Clamp, Expansion Joint + Stop Keran 4 titik</td><td>1 lot</td><td>Lumpsum</td><td class="num">Rp 25.000.000</td></tr>
-<tr><td colspan="4" style="color:#ffcc00;font-weight:800">E. THERMOSIPHON + THERMAL BATTERY — 2×250L = 500L</td></tr>
-<tr><td style="padding-left:20px">Tabung Vakum A 250L COLD — Vacuum Insulated Stainless, 35°C, 3/5</td><td>1 unit</td><td>Rp 22.000.000</td><td class="num">Rp 22.000.000</td></tr>
-<tr><td style="padding-left:20px">Tabung Vakum B 250L HOT — Vacuum, 98°C, 4/5, Pluit 1000W, Berjenjang 36cm</td><td>1 unit</td><td>Rp 24.500.000</td><td class="num">Rp 24.500.000</td></tr>
-<tr><td style="padding-left:20px">Thermal Battery 500L 07:00-17:00 + Lembur 17:00-19:00 ATS PLN No LiFePO4</td><td>1 unit</td><td>Rp 65.000.000</td><td class="num">Rp 65.000.000</td></tr>
-<tr><td style="padding-left:20px">Relay COM-NC-NO Thermosiphon Logic No Motor Water + Sight Glass Borosilicate 3.3 + Auto Level</td><td>1 set</td><td>Rp 8.500.000</td><td class="num">Rp 8.500.000</td></tr>
-<tr><td colspan="4" style="color:#ffcc00;font-weight:800">F. GENERATOR TURBO TURBINE + ALTERNATOR TRUCK — BUKAN FRANCIS</td></tr>
-<tr><td style="padding-left:20px">2× Turbo Turbine 2800rpm + Gigi Rakitan + Flywheel + Faraday Copper Coil E=-N dΦ/dt + Truck Alternator 24V DC 2400-3000W</td><td>1 set</td><td>Rp 125.000.000</td><td class="num">Rp 125.000.000</td></tr>
-<tr><td style="padding-left:20px">Boiler Mini 90kg/jam Kayu Bakar + Support Catalyst Tube Ø38cm × H200cm</td><td>1 unit</td><td>Rp 55.000.000</td><td class="num">Rp 55.000.000</td></tr>
-<tr><td colspan="4" style="color:#ffcc00;font-weight:800">G. IPAL 10×8×3M 4-STAGE ECO</td></tr>
-<tr><td style="padding-left:20px">Grease Trap 1.5×1.5×1.5M + Neutralization 2×2×1.5M</td><td>1 unit</td><td>Rp 45.000.000</td><td class="num">Rp 45.000.000</td></tr>
-<tr><td style="padding-left:20px">Multi-layer Filtration 10×8×3M Abu Ø110 PVC + Filter Drain Box + Clean Water 2×2×1.5M</td><td>1 unit</td><td>Rp 95.000.000</td><td class="num">Rp 95.000.000</td></tr>
-<tr><td style="padding-left:20px">IPAL Pompa 75W ritme lambat stabil + Aerator Eco</td><td>1 set</td><td>Rp 25.000.000</td><td class="num">Rp 25.000.000</td></tr>
-<tr><td colspan="4" style="color:#ffcc00;font-weight:800">H. CEROBONG 12M SS304 INSIDE GALVALUM OUTSIDE</td></tr>
-<tr><td style="padding-left:20px">Cerobong 12M SS304 Inside Galvalum Outside Cyclone+Scrubber+Spark</td><td>1 unit</td><td>Rp 78.000.000</td><td class="num">Rp 78.000.000</td></tr>
-<tr><td style="padding-left:20px">Black→White Thin Smoke Filter + Secondary Combustion</td><td>1 set</td><td>Rp 18.000.000</td><td class="num">Rp 18.000.000</td></tr>
-<tr><td colspan="4" style="color:#ffcc00;font-weight:800">I. FLOOR + DRAINASE + ELECTRICAL DC + IoT</td></tr>
-<tr><td style="padding-left:20px">Floor Beton 15cm Wiremesh M300 2000M²</td><td>2000 M²</td><td>Rp 185.000</td><td class="num">Rp 370.000.000</td></tr>
-<tr><td style="padding-left:20px">Electrical MERAH DC Full: Panel DC + MCB DC + Kabel DC + Lampu DC + Stop Kontak DC + ATS PLN</td><td>1 lot</td><td>Lumpsum</td><td class="num">Rp 85.000.000</td></tr>
-<tr><td style="padding-left:20px">Plumbing BIRU PEX + IPPAL ABU Ø110 PVC + Drainase Open Channel + Filter Drain Box</td><td>1 lot</td><td>Lumpsum</td><td class="num">Rp 65.000.000</td></tr>
-<tr><td style="padding-left:20px">IoT UNGU PUTUS WiFi Mesh ESP32-S3 6 nodes + Tuya B2B Platform + Wiring Box ESP32</td><td>6 nodes</td><td>Rp 2.500.000</td><td class="num">Rp 15.000.000</td></tr>
-<tr><td style="padding-left:20px">CCTV 14 titik + NVR + Cabling</td><td>14 unit</td><td>Rp 1.850.000</td><td class="num">Rp 25.900.000</td></tr>
-<tr><td style="padding-left:20px">Lilin Reform Wax Recovery + Storage — Parafin 60% 52-56°C, Micro 20%, Gondorukem Siongkha 15%, Beeswax 5%, Reform 40/35/15/10% melting 65-68°C</td><td>1 set</td><td>Rp 12.000.000</td><td class="num">Rp 12.000.000</td></tr>
-<tr><td colspan="4" style="color:#ffcc00;font-weight:800">J. DINDING / BESI / HOLLOW / PINTU / JENDELA / LANTAI — RAB TINGGAL ISI</td></tr>
-<tr><td style="padding-left:20px">Dinding Hebel 7cm/10cm 60×20, Bata Merah 8cm/10cm, Batako • Besi 8/10/12/13 Ulir-Biasa, 16 Ulir-Biasa 12m / JKS / Krakatau Steel • Hollow C/H/Bim Keras 5×5 / 10cm tebal 5/6/8mm 6m • Pintu Daun 90cm Kusen 4/5cm Total 98×99/100cm Tinggi 2/2.4/2.5m Kayu/Aluminium • Jendela Boven 40×60cm, Pintu Boven 40×80cm Aluminium Kaca • Lantai Keramik, Plafon, Cat, Atap Baja Ringan, Reng, Genteng, Triplek, Terpal • Septic Tank, Filterisasi, Drain Ø110 PVC</td><td colspan="2">Lihat Tab RAB di Streamlit untuk isi per item — template sudah siap</td><td class="num">Termasuk di Total</td></tr>
-<tr><td colspan="3" style="font-weight:800">TOTAL RAB PABRIK BATIK 2000M² FINAL</td><td class="num total">Rp 1.760.510.000</td></tr>
-</tbody></table></div>
-<div class="card" style="margin-top:12px"><h3>CATATAN JURI</h3><div class="mini">• Electrical MERAH DC full — no heavy motor, hemat.<br>• Plumbing BIRU PEX, IPPAL ABU Ø110 PVC, drainase Abu Putus open channel Filter Drain Box.<br>• IoT UNGU PUTUS WiFi mesh 6 nodes, no kabel panjang, Tuya B2B One Platform.<br>• No Motor Water thermosiphon Tabung A cold→B hot boiling stop relay.<br>• Thermal battery 500L 07:00-17:00 + lembur 17:00-19:00 ATS PLN, no LiFePO4.<br>• Generator Turbo Turbine, BUKAN Francis — Francis minimal 5MW.<br>• Lilin reform wax recovery loop, eco.<br>• Estimasi awal, perlu verifikasi konsultan sipil. Denah dan RAB estimasi kasar untuk hackathon, bukan RAB resmi konsultan.</div></div>
-</section>
-
-<!-- ============ WIRING + TIMELINE ============ -->
-<section id="p-wiring" class="hidden">
-<div class="two">
-<div class="wiring"><h3 style="color:#00e5ff;margin-top:0">WIRING BOX KONTROLER ESP32 — UNTUK TUKANG LISTRIK</h3>
-<p><b>Yang dikontrol</b><br>• Float Level Switch LOW 120cm dan HIGH 160cm<br>• Relay CH1 → Pompa DC 24V<br>• Relay CH2 → Solenoid Valve 24V<br>• 3× Water Meter, Pressure Gauge 0-6 bar, Safety Valve, Voice Recorder</p>
-<p><b>Logika Otomatis</b><br>1. Air turun ke <b>120cm</b> → Float LOW → ESP32 ON → Pompa nyala + Solenoid buka. Auto Refill ON.<br>2. Air naik ke <b>160cm</b> → Float HIGH → ESP32 OFF → Pompa mati + Solenoid nutup. Auto Refill OFF.<br>3. Per tahap isi hanya <b>40cm, sekitar 50-75 liter</b>, sehari 4 tahap = <b>200-300 liter</b>.</p>
-<p><b>Notif HP</b><br>• Level Rendah — Auto Refill ON — Level 120cm — Tekanan 1,2 bar<br>• Level Normal — Auto Refill OFF — Level 160cm — Siap</p>
-<p><b>Catatan Listrik</b><br>• Sumber: 220VAC → MCB 2A → PSU 24VDC 10A<br>• Kabel Merah = +24VDC, Hitam = GND / 0VDC, Kuning = Sinyal Data / GPIO, Biru = Sinyal Sensor / Input<br>• Enclosure: Kotak Panel IP65 dengan pendingin dan sekring<br>• Safety: Kalau tekanan &gt; 3 bar, Safety Valve buka otomatis, Voice Recorder putar notifikasi suara: <b>PERINGATAN TEKANAN TINGGI</b></p>
-<p><b>Catatan Sight Glass untuk Tukang Las</b><br>• Sight Glass / Water Level Gauge — <b>Borosilikat 3.3, JANGAN kaca biasa.</b> Kaca biasa kena uap 2,5 bar langsung pecah.<br>• Pasang 2 Valve Isolasi di atas dan bawah kaca. Kaca di SAMPING tabung, jangan di depan, biar tidak kena panas langsung pas buka tutup.<br>• Pelindung Kaca / Guard dari besi hollow biar tidak kesenggol.<br>• Skala: <b>120cm = 3/5 BATAS BAWAH, 160cm = 4/5 BATAS ATAS, 200cm = MAKSIMUM.</b></p>
-<p><b>Stop Keran Terbaik — 4 Titik</b><br>1. Inlet Tabung A bawah &nbsp; 2. Outlet Tabung B atas &nbsp; 3. Sebelum masuk Kuali &nbsp; 4. Di IPAL<br>Supaya kalau bocor, bisa tutup sebagian tanpa matiin semua.</p>
-</div>
-<div><div class="card"><h3>PIPA — 86M — SUDAH DIPERBAIKI</h3><div class="mini"><span class="chip o">Orange Galvalum Ø2-3cm 86M</span><span class="chip">SS304 800°C 86M Cyclone-Scrubber</span><span class="chip c">Biru PEX plumbing</span><span class="chip">Abu Ø110 PVC IPPAL + drainase</span><span class="chip" style="border-color:#9d4edd;color:#9d4edd">Ungu Putus WiFi Mesh ESP32-S3</span><span class="chip r">Merah Electrical DC</span></div></div>
-<div class="card" style="margin-top:12px"><h3>KELISTRIKAN DC — FULL DC</h3><div class="mini">Panel DC, MCB DC, Kabel DC, Lampu DC, Stop Kontak DC<br>ATS PLN — otomatis pindah kalau turbin / thermal battery habis<br>Thermal Battery 500L 07:00-17:00 + Lembur<br><b>No LiFePO4</b><br>Pompa max 125W, pilih 75W ritme lambat stabil<br>Sight Glass Borosilicate + Auto Level</div></div>
-<div class="card" style="margin-top:12px"><h3>KIMIA &amp; SENSOR</h3><div class="mini">Kimia 25 Kodi 500 lembar 200cm paparan 40-60%: Naphthol AS series + Fast Red/Blue, Reactive, Lorodan Soda Ash 30-50gr/L 90-100°C, Solfite vs Kaporit.<br><br>Sensor 8 items: ESP32-S3, IMX219, HX711, SHT41, MLX90640, NDIR, MQ-135.<br>CCTV + PIR VCC GND Signal cold rooms, Face and move detector, TCS34725 sticks.<br>3-step workflow: Opname 10s, observation 120 yellow, dst.</div></div>
-</div>
-</div>
-
-<div class="card" style="margin-top:16px"><h3>TIMELINE PEMBAHASAN — AWAL SAMPAI HARI INI</h3><p class="mini"><b>Lahan Kosong Bisa Juga Kita Perbaiki dan Upgrade Pabrik Lama Bekas</b><br>Dari lahan kosong lebar 20 × panjang 100 sampai sistem robotik full otomatis WiFi. Lahan: 20m × 100m = 2000m²</p>
-<div class="timeline">
-<div class="tl"><h4>1. AWAL — LAHAN &amp; GATE</h4><div class="mini">Lahan 20M × 100M = 2000m², skala 1:200, ruler every side, Gate 8M pattern 6+8+6, GSB 10M, Taman 10M depan, Gudang Besar, Gudang Kecil Kimia reaktif, Kantor 4×6M, Lapang Jemuran Pelangi.<br>Garasi juga sebagai access ke gudang besar lebar 6m × panjang 6m, gudang besar lebar 6m × panjang 10m = 60M.</div></div>
-<div class="tl"><h4>2. CCTV &amp; SECURITY</h4><div class="mini">14 CCTV: Cetak 4, Jemuran 4, Halaman Depan 2 Security 24H anti maling, Naphthol 2, Generator + Water Glass 2. PIR, Face and move detector, Detection IMX219 hot rooms, TCS34725 sticks.</div></div>
-<div class="tl"><h4>3. KUALI &amp; TUNGKU RAKSASA ENERGI</h4><div class="mini">10 Kuali Cetak Ø45cm datar tembaga C110 3mm 60-120°C adjustable 65-115W induction 20k flip/sec eddy current. Kuali Pematangan 90cm Tinggi × 70cm Diameter 346L, 8 jam api besar, volume susut 50% jadi 173L, water 40%→0% foam rubber, tongkat plakin. Tabung Kettle Uap 500L 2 Ruang Partition Pluit 2.5 bar 90kg/jam Turbine + magnets + copper coils Lenz ε=-dΦ/dt Faraday E=-N dΦ/dt. Kuali tembaga C110, thermal battery.</div></div>
-<div class="tl"><h4>4. IPAL &amp; CEROBONG</h4><div class="mini">Thermal Battery 500L 07:00-17:00 + lembur 17:00-19:00 ATS PLN no LiFePO4, 2-4 Generators 1000W each total 2000-4000W, IPAL 3-stage Grease Trap 1.5×1.5×1.5 Neutralization 2×2×1.5 Multi-layer filtration 10×8×3M (batu pecah 32-50mm 0.5m gravel 16-32mm 8-16mm silica sand 2-5mm split stone 100-200mm 0.8m) Clean water 2×2×1.5, Cerobong 12M SS304 800°C inside Galvalum 315°C outside Cyclone+Water Scrubber+Secondary Combustion+Spark Arrestor black→white thin. IPAL 3-stage, cerobong 12M SS304, 5 layer instalasi.</div></div>
-<div class="tl"><h4>5. KIMIA &amp; SENSOR</h4><div class="mini">Kimia 25 Kodi 500 lembar 200cm paparan 40-60%: Naphthol AS series + Fast Red/Blue dll total 6kg Naphthol 6L NaOH 3kg NaNO2 8L HCl 10kg Garam, Reactive, Lorodan Soda Ash 30-50gr/L 90-100°C Solfite vs Kaporit, Lilin Parafin 60% 52-56°C Micro 20% Gondorukem Siongkha 15% Beeswax 5% reform 40%/35%/15%/10% melting 65-68°C. Sensor 8 items ESP32-S3 IMX219 HX711 SHT41 MLX90640 NDIR MQ-135, Tolls &amp; Toys pocketable, 3-step workflow Opname 10s observation 120 yellow.</div></div>
-<div class="tl"><h4>6. NO MOTOR WATER SYSTEM (NATURAL KINETIK FLOW)</h4><div class="mini">2 Tabung Vakum Tabung A Air Dingin Bersih 250L SS304 vacuum insulated Tabung B Kettle Uap 250L 2 Ruang Partition (tabung b1 sebagai tabung uap tekanan tinggi + b2 tabung uap pendukung yang diletakkan berjenjang dimana tabung b1 lebih tinggi 36cm dibanding tabung b2), under Kuali Besar Tungku Besar Thermosiphon hot rises cold falls no pump, circulation loop Tabung A cold → Tabung B hot until boiling point stop via Relay ESP32-S3 SHT41 MLX90640, First Steam Pressure 2.5 bar from Tabung B via Orange SS304 + Relay valve COM NO presses Tabung A pushing clean water to Kolam/Jambangan without motor.</div></div>
-<div class="tl"><h4>7. META &amp; APLIKASI ROBOTIK</h4><div class="mini">Meta Model API &amp; Akun, login via GitHub vs FB, team Even Garden, billing $150 credit claims form, deadline Wed Nov 4 2026 9PM ET = Thu Nov 5 09:00 WIB, 2FA, solution 2 Chrome Profiles Even Garden and Cerebral Valley, incognito. Aplikasi Robotik Full Otomatis WiFi ESP32-S3 mesh to laptop 192.168.4.1 and HP 192.168.4.22, dashboard sensor, CCTV feed 14, jam kerja efisien, anti maling, security 24H.</div></div>
-</div>
-<p class="mini"><b>Penutup Timeline Hari Ini:</b> Komplit sesuai bahasan yang kita bicarakan dari awal halaman sampai hari ini. Termasuk gate 8M pattern 6+8+6, GSB 10M, taman 10M, garasi juga sebagai access ke gudang besar lebar 6m × panjang 6m, gudang besar lebar 6m × panjang 10m = 60M, gudang kimia reaktif, kantor 4×6, lapang jemuran pelangi, kuali tembaga C110, thermal battery, IPAL 3-stage, cerobong 12M SS304, 5 layer instalasi, dan Meta Model API.</p>
-</div>
-</section>
-</main>
-<footer><span>© FINAL SYSTEM — Denah 2D + 3D Architecture + RAB Teknik Sipil • Blueprint Theme #0a0e14 • White Lines • Yellow Highlights • Professional for Jury</span><span>Scale 1:200 • 20×100M = 2000M² • Embeddable iframe Streamlit no external deps</span></footer>
-<div class="ubah" style="max-width:1440px;margin:0 auto 20px"><b>APA YANG DIGUBAH DARI FILE LAMA META FB, HAN — BACA INI SEBELUM UPLOAD:</b><ol>
-<li><b>Lahan:</b> 20×110M = 2200M² → <b>20×100M = 2000M²</b>. Y 0-110 → Y 0-100. Jemuran 40M → 32M. Floor 2200 → 2000.</li>
-<li><b>Gate:</b> 7+6+7 (Gate 6M) → <b>6+8+6 (Gate 8M)</b>. Total tetap 20M pas.</li>
-<li><b>Pipa:</b> 94M → <b>86M</b> (Galvalum + SS304). Sesuai panjang lahan 100M + loop, bukan 110M.</li>
-<li><b>Tabung:</b> 2×500L = 1000L yang bikin bingung → <b>2×250L = 500L total</b>. A 250L COLD 3/5 120cm, B 250L HOT 4/5 160cm, MAX 200cm. Berjenjang 36cm, pipa tungku 5cm → 2.5cm. Ditambah detail Catalyst Tube Ø38cm × H200cm staggered 36cm + Sight Glass Borosilicate 3.3 dari dokumen tukang las.</li>
-<li><b>Generator:</b> Francis Turbine → <b>DIHAPUS. Diganti 2× Turbo Turbine 2800rpm + Alternator Truk 24V 2400-3000W.</b> Francis minimal 5MW, tidak tersedia di bawah itu. Ini yang paling penting buat juri, Han.</li>
-<li><b>RAB:</b> Total lama ~Rp 1.478M untuk 2200M² → <b>Rp 1.760.510.000 untuk 2000M²</b> (sudah termasuk Wiring Box + Full DC + Sight Glass + Auto Level).</li>
-<li><b>Ditambah yang belum ada di file lama:</b> Wiring Box ESP32 lengkap (Float 120/160cm, Relay CH1/CH2, MCB 2A, PSU 24V 10A, warna kabel Merah/Hitam/Kuning/Biru, Safety &gt;3 bar, Voice Recorder), Detail Denah Arsitektur (Parkir Motor 12 slot, Kantor 24M², Kamar 24M², Gudang Serbaguna 16M², Lab QC 42M², Canting 174M², Jemuran Terbuka 490M² + Tertutup 258M², Utilitas 84M²), Timeline 1-7 lengkap, Kimia lengkap, Lilin Reform lengkap.</li>
-<li><b>Tampilan:</b> Tetap sama kayak Meta FB — header, tab, ruler, blueprint, panel kiri/kanan, 3D isometric. Cuma ditambah 1 tab baru: <b>WIRING + TIMELINE</b> biar semua dokumen kamu masuk, tidak kepotong.</li>
-</ol></div>
 <script>
-function detail(t){document.getElementById('detailBox').innerHTML='<b>'+t+'</b> — klik zona lain untuk detail lainnya, Han.'}
-function tgl(id,on){var e=document.getElementById(id); if(e) e.style.display=on?'':'none'}
-document.querySelectorAll('#tabs button').forEach(b=>{b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['2d','3d','rab','wiring'].forEach(k=>{document.getElementById('p-'+k).classList.toggle('hidden',k!==b.dataset.t)});window.scrollTo({top:0,behavior:'auto'})}})
-function rot(v){document.getElementById('rv').textContent=v+'°';var iso=document.getElementById('iso');var t=document.getElementById('tv').textContent.replace('°','');iso.style.transform='translate(-50%,-50%) rotateX('+t+'deg) rotateZ('+v+'deg)'}
-function tilt(v){document.getElementById('tv').textContent=v+'°';var iso=document.getElementById('iso');var r=document.getElementById('rv').textContent.replace('°','');iso.style.transform='translate(-50%,-50%) rotateX('+v+'deg) rotateZ('+r+'deg)'}
+let rooms=[];
+let selected=null;
+let mode='2d';
+let scale=1;
+let drag=null;
+const DEFAULTS=[
+ {nama:"Halaman Depan (Carpark+Taman)",x:0,y:0,w:20,h:10,warna:"#ffffff",ket:"Gate 8M [6+8+6] - GSB 10M - Carpark + Taman"},
+ {nama:"Parkir Motor",x:0,y:10,w:6,h:21,warna:"#2ecc71",ket:"6x21 = 126m2"},
+ {nama:"Ruang Koridor & Storage",x:6,y:10,w:4,h:21,warna:"#ffcc00",ket:"4x21 = 84m2"},
+ {nama:"Ruang Kantor",x:10,y:10,w:4,h:6,warna:"#3a86ff",ket:"4x6 = 24m2 - Server ESP32-S3"},
+ {nama:"Ruang Kamar",x:14,y:10,w:4,h:6,warna:"#3a86ff",ket:"4x6 = 24m2"},
+ {nama:"Gudang Serba Guna",x:10,y:16,w:4,h:4,warna:"#ffcc00",ket:"4x4 = 16m2"},
+ {nama:"Garasi & Access Loading",x:0,y:31,w:6,h:6,warna:"#2ecc71",ket:"6x6 = 36m2 - Access ke Gudang Utama"},
+ {nama:"Gudang Utama",x:6,y:31,w:6,h:10,warna:"#ffcc00",ket:"6x10 = 60m2"},
+ {nama:"Ruang Proses Canting",x:12,y:31,w:6,h:29,warna:"#00e5ff",ket:"6x29 = 174m2 - Include Sarian 1"},
+ {nama:"Gudang Kecil (Canting+Pelangian+Sarian2)",x:6,y:41,w:6,h:19,warna:"#ffcc00",ket:"Bagian dari 14x29 = 406m2 - Pelangian + Sarian 2"},
+ {nama:"Produksi Batik",x:0,y:60,w:14,h:17,warna:"#00e5ff",ket:"14x17 = 280m2 - Giant Furnace 2x Kuali diameter 120cm"},
+ {nama:"Medium Furnace",x:14,y:60,w:6,h:9,warna:"#ff6b35",ket:"6x9 = 45m2 usable"},
+ {nama:"Ruang Jemur Terbuka",x:0,y:77,w:14,h:23,warna:"#2ecc71",ket:"Bagian dari 14x35 = 490m2 - Pagar 1,5m"},
+ {nama:"Ruang Jemur Tertutup",x:14,y:77,w:6,h:23,warna:"#2ecc71",ket:"Bagian dari 6x43 = 258m2"},
+ {nama:"Lab QC",x:0,y:93,w:6,h:7,warna:"#9d4edd",ket:"6x7 = 42m2"},
+ {nama:"Ruang Sarian Bersih",x:6,y:93,w:6,h:7,warna:"#9d4edd",ket:"6x7 = 42m2"},
+ {nama:"Utilitas",x:12,y:77,w:7,h:12,warna:"#ff6b35",ket:"7x12 = 84m2 - 2x Catalyst Tube diameter 38 H200 staggered 36cm - HP Turbine - Alternator Truk 24V - Jambangan"},
+ {nama:"Parkir / Loading",x:12,y:89,w:5,h:11,warna:"#ffffff",ket:"5x12 = 60m2 - 12 slot motor - Garasi Mobil 1"},
+];
+function svgEl(){return document.getElementById('svg');}
+function luas(r){return +(r.w*r.h).toFixed(1);}
+function isOut(r){return r.x<0||r.y<0||r.x+r.w>20||r.y+r.h>100;}
+function render(){
+  const svg=svgEl();
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const NS="http://www.w3.org/2000/svg";
+  let frame=document.createElementNS(NS,"rect");
+  frame.setAttribute("x",0);frame.setAttribute("y",0);frame.setAttribute("width",20);frame.setAttribute("height",100);
+  frame.setAttribute("fill","rgba(255,255,255,.02)");frame.setAttribute("stroke","#fff");frame.setAttribute("stroke-width",".18");
+  svg.appendChild(frame);
+  let gate=document.createElementNS(NS,"rect");
+  gate.setAttribute("x",6);gate.setAttribute("y",-1.2);gate.setAttribute("width",8);gate.setAttribute("height",1.2);
+  gate.setAttribute("fill","#ffcc00");svg.appendChild(gate);
+  let gt=document.createElementNS(NS,"text");gt.setAttribute("x",10);gt.setAttribute("y",-0.3);gt.setAttribute("text-anchor","middle");gt.setAttribute("font-size",".45");gt.setAttribute("fill","#000");gt.setAttribute("font-weight","800");gt.textContent="GATE 8M [6+8+6] - JALAN";svg.appendChild(gt);
+  for(let y=0;y<=100;y+=5){let l=document.createElementNS(NS,"line");l.setAttribute("x1",0);l.setAttribute("x2",20);l.setAttribute("y1",y);l.setAttribute("y2",y);l.setAttribute("stroke","rgba(255,255,255,.06)");l.setAttribute("stroke-width",".06");svg.appendChild(l);}
+  for(let x=0;x<=20;x+=2){let l=document.createElementNS(NS,"line");l.setAttribute("x1",x);l.setAttribute("x2",x);l.setAttribute("y1",0);l.setAttribute("y2",100);l.setAttribute("stroke","rgba(255,255,255,.06)");l.setAttribute("stroke-width",".06");svg.appendChild(l);}
+  for(let y=0;y<=100;y+=10){let t=document.createElementNS(NS,"text");t.setAttribute("x",20.4);t.setAttribute("y",y+.4);t.setAttribute("font-size",".38");t.setAttribute("fill","#00e5ff");t.textContent=y+"m";svg.appendChild(t);}
+  for(let x=0;x<=20;x+=5){let t=document.createElementNS(NS,"text");t.setAttribute("x",x);t.setAttribute("y",-1.6);t.setAttribute("font-size",".38");t.setAttribute("fill","#ffcc00");t.textContent=x+"m";svg.appendChild(t);}
+  rooms.forEach((r,i)=>{
+    let g=document.createElementNS(NS,"g");
+    g.setAttribute("class","room"+(selected===i?" sel":""));g.setAttribute("data-i",i);
+    let rect=document.createElementNS(NS,"rect");
+    rect.setAttribute("class","mainrect");rect.setAttribute("x",r.x);rect.setAttribute("y",r.y);rect.setAttribute("width",r.w);rect.setAttribute("height",r.h);rect.setAttribute("rx",".25");
+    rect.setAttribute("fill",r.warna+"22");rect.setAttribute("stroke",isOut(r)?"#ff3b30":r.warna);
+    g.appendChild(rect);
+    if(mode==='3d'){
+      let top=document.createElementNS(NS,"rect");
+      top.setAttribute("x",r.x);top.setAttribute("y",r.y-0.7);top.setAttribute("width",r.w);top.setAttribute("height",0.7);
+      top.setAttribute("fill",r.warna+"55");top.setAttribute("stroke",r.warna);top.setAttribute("stroke-width",".08");
+      g.appendChild(top);
+    }
+    let tx=document.createElementNS(NS,"text");tx.setAttribute("class","name");tx.setAttribute("x",r.x+0.3);tx.setAttribute("y",r.y+0.9);tx.textContent=r.nama;g.appendChild(tx);
+    let ts=document.createElementNS(NS,"text");ts.setAttribute("class","sub");ts.setAttribute("x",r.x+0.3);ts.setAttribute("y",r.y+1.45);ts.textContent=r.w+"m x "+r.h+"m = "+luas(r)+"m2 - X "+r.x+", Y "+r.y;g.appendChild(ts);
+    if(r.ket){let tk=document.createElementNS(NS,"text");tk.setAttribute("class","sub");tk.setAttribute("x",r.x+0.3);tk.setAttribute("y",r.y+1.95);tk.textContent=r.ket.slice(0,52);g.appendChild(tk);}
+    let h=document.createElementNS(NS,"rect");h.setAttribute("class","handle");h.setAttribute("x",r.x+r.w-0.7);h.setAttribute("y",r.y+r.h-0.7);h.setAttribute("width",0.7);h.setAttribute("height",0.7);h.setAttribute("rx",".15");h.setAttribute("data-resize",i);g.appendChild(h);
+    g.addEventListener("pointerdown",e=>startDrag(e,i));
+    svg.appendChild(g);
+  });
+  let total=rooms.reduce((s,r)=>s+r.w*r.h,0);
+  document.getElementById("totalBadge").textContent="Total terdaftar: "+total.toFixed(0)+" m2";
+  document.getElementById("kpiTotal").textContent=total.toFixed(0)+" m2";
+  document.getElementById("kpiCount").textContent=rooms.length+" ruangan";
+  document.getElementById("countBadge").textContent=rooms.length+" ruangan";
+  let overlaps=[];
+  for(let i=0;i<rooms.length;i++) for(let j=i+1;j<rooms.length;j++){let a=rooms[i],b=rooms[j];if(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y) overlaps.push(a.nama+" - "+b.nama);}
+  document.getElementById("overlapBadge").textContent=overlaps.length?("Overlap: "+overlaps.length+" - cek di Detail"):("Overlap: 0 - aman");
+  renderList(overlaps);renderDetail(overlaps);
+  if(mode==='3d'){svg.style.transform="perspective(900px) rotateX(52deg) rotateZ(-28deg) scale("+scale+")";svg.style.transformOrigin="50% 0%";document.getElementById("modeLabel").textContent="MODE: 3D ISOMETRIK - geser tetap bisa, sis";}
+  else{svg.style.transform="scale("+scale+")";svg.style.transformOrigin="top left";document.getElementById("modeLabel").textContent="MODE: 2D TOP VIEW";}
+}
+function renderList(overlaps){
+  overlaps=overlaps||[];
+  let q=(document.getElementById("cari").value||"").toLowerCase();
+  let html="";
+  rooms.forEach((r,i)=>{
+    if(q&&!r.nama.toLowerCase().includes(q)) return;
+    html+="<div class='roomrow "+(selected===i?'sel':'')+"' onclick='pilih("+i+")'><b>"+(i+1)+". "+r.nama+"</b><br><span>X "+r.x+" - Y "+r.y+" - Lebar "+r.w+"m x Panjang "+r.h+"m = "+luas(r)+"m2 "+(isOut(r)?"- LEWAT LAHAN":"")+"</span><br><span>"+(r.ket||'')+"</span><div style='margin-top:6px;display:flex;gap:6px'><button class='btn ghost small' onclick='event.stopPropagation();duplikat("+i+")'>Duplikat</button><button class='btn danger small' onclick='event.stopPropagation();hapus("+i+")'>Hapus</button></div></div>";
+  });
+  if(!html) html="<p class='mini'>Belum ada ruangan. Klik Muat Denah Awal atau ketik di atas lalu Tambah.</p>";
+  if(overlaps.length) html="<div class='warn'>Overlap terdeteksi:<br>"+overlaps.join("<br>")+"<br>Itu boleh kalau memang sub-ruangan di dalam zona besar. Kalau nggak sengaja, geser salah satunya ya sis.</div>"+html;
+  document.getElementById("list").innerHTML=html;
+}
+function renderDetail(overlaps){
+  if(selected===null||!rooms[selected]){document.getElementById("detail").innerHTML="Klik ruangan di denah dulu ya sis.";return;}
+  let r=rooms[selected];
+  document.getElementById("detail").innerHTML="<b style='font-size:14px'>"+r.nama+"</b><br><span class='mini'>X "+r.x+"m - Y "+r.y+"m<br>Lebar "+r.w+"m x Panjang "+r.h+"m<br>Luas <b style='color:#ffcc00'>"+luas(r)+" m2</b><br>"+(isOut(r)?"<b style='color:#ff3b30'>LEWAT LAHAN 20x100 - geser / kecilkan ya sis</b><br>":"")+"</span><p class='mini'>"+(r.ket||'-')+"</p><div style='display:flex;gap:6px;flex-wrap:wrap'><button class='btn ghost small' onclick='duplikat("+selected+")'>Duplikat</button><button class='btn danger small' onclick='hapus("+selected+")'>Hapus ruangan ini</button></div>";
+}
+function pilih(i){
+  selected=i;let r=rooms[i];
+  document.getElementById("fNama").value=r.nama;
+  document.getElementById("fX").value=r.x;document.getElementById("fY").value=r.y;
+  document.getElementById("fW").value=r.w;document.getElementById("fH").value=r.h;
+  document.getElementById("fWarna").value=r.warna;document.getElementById("fKet").value=r.ket||"";
+  render();
+}
+function bacaForm(){
+  return{nama:document.getElementById("fNama").value.trim()||"Ruang Baru",x:parseFloat(document.getElementById("fX").value)||0,y:parseFloat(document.getElementById("fY").value)||0,w:parseFloat(document.getElementById("fW").value)||1,h:parseFloat(document.getElementById("fH").value)||1,warna:document.getElementById("fWarna").value,ket:document.getElementById("fKet").value.trim()};
+}
+function tambahRuangan(){let r=bacaForm();rooms.push(r);selected=rooms.length-1;simpan(true);render();document.getElementById("saveInfo").textContent="Ditambah + auto-save ya sis.";}
+function updateRuangan(){if(selected===null){alert("Pilih dulu ruangan di denah / daftar ya sis.");return;}rooms[selected]=bacaForm();simpan(true);render();}
+function duplikat(i){let c={...rooms[i],nama:rooms[i].nama+" (copy)",x:Math.min(20-rooms[i].w,rooms[i].x+1),y:Math.min(100-rooms[i].h,rooms[i].y+1)};rooms.push(c);selected=rooms.length-1;render();}
+function hapus(i){if(!confirm("Hapus "+rooms[i].nama+" ya sis?")) return;rooms.splice(i,1);selected=null;render();}
+function muatAwal(){if(rooms.length&&!confirm("Timpa dengan denah awal 20x100 ya sis?")) return;rooms=JSON.parse(JSON.stringify(DEFAULTS));selected=null;simpan(true);render();}
+function kosongkan(){if(!confirm("Kosongkan semua ruangan ya sis?")) return;rooms=[];selected=null;render();}
+function togglePanel(which){document.getElementById(which==='left'?'leftPanel':'rightPanel').classList.toggle("hidden-panel");}
+function toggleMode(){mode=mode==='2d'?'3d':'2d';render();}
+function zoom(f){scale=Math.min(2.2,Math.max(0.6,scale*f));render();}
+function resetZoom(){scale=1;render();}
+function goFullscreen(){let el=document.getElementById("workspace");if(document.fullscreenElement) document.exitFullscreen();else el.requestFullscreen&&el.requestFullscreen();}
+function simpan(silent){try{localStorage.setItem("denah_20x100_v2",JSON.stringify(rooms));if(!silent) document.getElementById("saveInfo").textContent="Tersimpan - "+new Date().toLocaleString("id-ID")+" - "+rooms.length+" ruangan";}catch(e){document.getElementById("saveInfo").textContent="Browser tidak bisa save, pakai Download JSON ya sis.";}}
+function downloadJSON(){let blob=new Blob([JSON.stringify(rooms,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="denah-20x100-ruangan.json";a.click();}
+function exportCSV(){let rows=[["Nama","X_Lebar_m","Y_Panjang_m","Lebar_m","Panjang_m","Luas_m2","Warna","Keterangan"]];rooms.forEach(r=>rows.push([r.nama,r.x,r.y,r.w,r.h,luas(r),r.warna,r.ket||""]));let csv=rows.map(x=>x.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");let blob=new Blob([csv],{type:"text/csv"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="denah-20x100.csv";a.click();}
+function copySheets(){let lines=[["Nama","X","Y","Lebar","Panjang","Luas","Keterangan"].join("\t")];rooms.forEach(r=>lines.push([r.nama,r.x,r.y,r.w,r.h,luas(r),r.ket||""].join("\t")));navigator.clipboard.writeText(lines.join("\n")).then(()=>alert("Udah ke-copy ya sis! Tinggal Paste di Google Sheets."));}
+function importJSON(){try{let data=JSON.parse(document.getElementById("importBox").value);if(!Array.isArray(data)) throw new Error("bukan array");rooms=data.map(d=>({nama:d.nama||"Ruang",x:+d.x||0,y:+d.y||0,w:+d.w||1,h:+d.h||1,warna:d.warna||"#00e5ff",ket:d.ket||""}));selected=null;render();alert("Import berhasil ya sis: "+rooms.length+" ruangan");}catch(e){alert("JSON-nya belum pas ya sis: "+e.message);}}
+function svgPoint(e){let svg=svgEl();let pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;let m=svg.getScreenCTM();if(!m) return {x:0,y:0};let p=pt.matrixTransform(m.inverse());return {x:p.x,y:p.y};}
+function startDrag(e,i){
+  let isResize=e.target.getAttribute("data-resize")!==null;
+  pilih(i);
+  let start=svgPoint(e);let orig={...rooms[i]};drag={i,isResize,start,orig};
+  let move=(ev)=>{
+    if(!drag) return;
+    let p=svgPoint(ev);let dx=p.x-drag.start.x;let dy=p.y-drag.start.y;
+    if(drag.isResize){rooms[drag.i].w=Math.max(0.5,+(drag.orig.w+dx).toFixed(1));rooms[drag.i].h=Math.max(0.5,+(drag.orig.h+dy).toFixed(1));}
+    else{rooms[drag.i].x=+Math.max(-1,(drag.orig.x+dx)).toFixed(1);rooms[drag.i].y=+Math.max(-1,(drag.orig.y+dy)).toFixed(1);}
+    let r=rooms[drag.i];
+    document.getElementById("fX").value=r.x;document.getElementById("fY").value=r.y;document.getElementById("fW").value=r.w;document.getElementById("fH").value=r.h;
+    render();
+  };
+  let up=()=>{drag=null;window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);simpan(true);};
+  window.addEventListener("pointermove",move);window.addEventListener("pointerup",up);
+  e.preventDefault();
+}
+try{let saved=localStorage.getItem("denah_20x100_v2");if(saved&&JSON.parse(saved).length) rooms=JSON.parse(saved);else rooms=JSON.parse(JSON.stringify(DEFAULTS));}catch(e){rooms=JSON.parse(JSON.stringify(DEFAULTS));}
+render();
+["fX","fY","fW","fH"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",()=>{
+    if(selected===null) return;
+    rooms[selected]={...rooms[selected],x:parseFloat(document.getElementById("fX").value)||0,y:parseFloat(document.getElementById("fY").value)||0,w:parseFloat(document.getElementById("fW").value)||1,h:parseFloat(document.getElementById("fH").value)||1};
+    render();
+  });
+});
 </script>
 </body>
 </html>
