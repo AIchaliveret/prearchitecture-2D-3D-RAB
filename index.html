@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DENAH 20x100 V6 - Semua Tombol Aktif + Klik Kanan Mousepad</title>
+<title>DENAH 20x100 V8 - Pagar Gerbang 6m + Kolom 30x30 + Klik Pintu Auto Klik Kanan + Pintu Geser + Gerbang Besi + Klik Kanan Mousepad</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-family:system-ui,Segoe UI,Roboto,sans-serif}
 button,input,select,textarea{font:inherit}
@@ -44,7 +44,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border-bottom:1px
 <body>
 <div id="debugBar"></div>
 <div class="top">
-  <b>DENAH 20 x 100 = 2000m2 V6 - UPDATE HARI INI</b>
+  <b>DENAH 20 x 100 = 2000m2 V8 - UPDATE HARI INI</b>
   <span class="badge y">X - LEBAR 0-20 - As Tengah</span><span class="badge c">Y - PANJANG 0-100</span>
   <span class="badge" id="countBadge">0 ruangan</span>
   <span class="badge" id="statusBadge" style="border-color:#2ecc71;color:#2ecc71">AKTIF</span>
@@ -76,7 +76,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border-bottom:1px
       <div class="warn" id="autoUkuran" style="margin-top:8px">Lebar: 6m x Panjang: 12m = 72m2</div>
       <label>Level Lantai</label><select id="fLevel"><option value="dasar">dasar - 0.00</option><option value="dasar + 2 meter dr dasar">dasar + 2 meter dr dasar - Tower</option><option value="lt2">lt2 - +3.40m</option><option value="lt3">lt3 - +6.80m</option></select>
       <label>Fungsi ruangan</label><input id="fFungsi" value="Fungsi ruangan">
-      <label>Dinding</label><select id="fDinding"><option value="Hebel 7cm + Plester 1,5+1,5 = 10cm">Hebel 7cm + Plester 1,5+1,5 = 10cm</option><option value="Hebel 7cm + Plester 2+2 = 11cm">Hebel 7cm + Plester 2+2 = 11cm</option><option value="Bata Merah 8-10cm + Plester = 13cm">Bata Merah 8-10cm + Plester = 13cm</option><option value="Hebel 10cm + Plester = 14cm">Hebel 10cm + Plester = 14cm</option><option value="Tanpa dinding - terbuka">Tanpa dinding - terbuka</option></select>
+      <label>Dinding</label><select id="fDinding"><option value="Hebel 7cm + Plester 1,5+1,5 = 10cm">Hebel 7cm + Plester 1,5+1,5 = 10cm</option><option value="Hebel 7cm + Plester 2+2 = 11cm">Hebel 7cm + Plester 2+2 = 11cm</option><option value="Bata Merah 8-10cm + Plester = 13cm">Bata Merah 8-10cm + Plester = 13cm</option><option value="Hebel 10cm + Plester = 14cm">Hebel 10cm + Plester = 14cm</option><option value="Tanpa dinding - terbuka">Tanpa dinding - terbuka</option><option value="Tanpa dinding sendiri - dapat dinding dari ruangan berbatasan (As Tengah bersama)">Tanpa dinding sendiri - Koridor dapat dinding tetangga</option><option value="Dinding Bak Kolam 60cm - Bata + Beton + Plester + Waterproofing - Jambangan Bak Air Bersih">Dinding Bak Kolam 60cm - Jambangan Bak Air Bersih</option></select>
       <div class="grid2"><div><label>Tinggi (m)</label><input id="fTinggi" type="number" value="3.9" min="2" max="7" step="0.1"></div><div><label>Level lama (jangan dipakai)</label><select id="fJmlLt"><option value="1">1 lantai</option><option value="2">2 lantai</option></select></div></div>
       <label>Lantai</label><select id="fLantai"><option>Cor / Plester Semen+Pasir+Acian</option><option>Keramik</option><option>Granit</option><option>Tanah + Coneblock / Paving Block</option><option>Cor Kasar - tidak licin</option></select>
       <label>Isi / Peralatan - pisahkan koma</label><textarea id="fItems" rows="3" placeholder="meja, kursi, ..."></textarea>
@@ -96,10 +96,10 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border-bottom:1px
       <label style="display:flex;gap:4px;align-items:center;margin:0"><input type="checkbox" id="showInduk" checked style="width:auto"> Zona Induk</label>
       <button class="btn ghost small" id="btnMode2D3D">2D / 3D</button>
       <button class="btn ghost small" id="btnZoomIn">Zoom +</button>
-      <button class="btn ghost small" id="btnZoomOut">Zoom -</button>
+      <button class="btn ghost small" id="btnZoomOut">Zoom -</button><button class="btn small" id="btnKeepSave">KEEP & SAVE</button><button class="btn ghost small" id="btnUndo">UNDO</button><button class="btn ghost small" id="btnRedo">REDO</button><label style="display:flex;gap:4px;align-items:center;margin:0"><input type="checkbox" id="chkAutoSave" checked style="width:auto"> Auto-Save</label>
     </div>
     <div class="canvas"><div class="paper"><div style="display:flex;justify-content:space-between;font-size:11px;opacity:.8;margin-bottom:6px"><span>LEBAR 0m - X</span><span>GATE 8M [6+8+6] - JALAN</span><span>LEBAR 20m - X</span></div><svg id="svg" viewBox="-1 -2 22 106"></svg><div style="display:flex;justify-content:space-between;font-size:11px;opacity:.8;margin-top:6px"><span>PANJANG 0m - Depan</span><span>20 x 100 = 2000m2 - V6 Aktif</span><span>PANJANG 100m - Belakang</span></div></div></div>
-    <div class="foot">Kiri = pilih / geser ruangan. Kanan = menu kontrol semua halaman. Di fullscreen, kanan tetap menu kita, honey. 3D: klik 2D/3D, denah jadi miring isometrik, ruangan tetap bisa diklik.</div>
+    <div class="foot">Kiri = pilih / geser ruangan. Kanan = menu kontrol - di FULLSCREEN pun tampil karena fullscreen seluruh dokumen, honey. MODE PINTU: klik dinding cyan tebal, pintu nempel transparan, geser pintu dengan drag. Gerbang selalu BESI. Koridor tanpa dinding sendiri - dapat dinding tetangga. Dinding Bak Kolam 60cm buat jambangan bak air bersih. KEEP & SAVE = simpan ruangan dipilih + auto-save.</div>
   </div>
   <div class="right">
     <div class="card"><h3>DETAIL RUANGAN DIPILIH</h3><div id="detail">Klik ruangan di denah dulu ya, honey. Kiri klik = pilih.</div></div>
@@ -113,9 +113,9 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border-bottom:1px
     <label>Pilih ruangan</label><select id="dRuang"></select>
     <label>Dinding mana?</label><select id="dDinding"><option value="Depan (Y1)">Depan - Y1</option><option value="Belakang (Y2)">Belakang - Y2</option><option value="Kiri (X1)">Kiri - X1</option><option value="Kanan (X2)">Kanan - X2</option></select>
     <input id="dPos" type="range" min="10" max="90" value="50"><span class="mini" id="dPosLabel">Posisi: 50% dari ujung dinding</span>
-    <label>Jenis</label><select id="dJenis"><option>Pintu Utama</option><option>Pintu Kamar</option><option>Pintu Garasi</option><option>Jendela</option><option>Boven (ventilasi atas)</option></select>
+    <label>Jenis</label><select id="dJenis"><option>Pintu Gerbang Besi</option><option>Pintu Utama</option><option>Pintu Kamar</option><option>Pintu Garasi - Besi</option><option>Pintu Besi</option><option>Jendela</option><option>Boven (ventilasi atas)</option></select>
     <div class="grid2"><div><label>Lebar (cm)</label><input id="dLebar" type="number" value="90"></div><div><label>Tinggi (cm)</label><input id="dTinggi" type="number" value="210"></div></div>
-    <div class="grid2"><div><label>Kusen</label><select id="dKusenMat"><option>Kayu</option><option>Aluminium</option></select></div><div><label>Daun</label><select id="dDaunMat"><option>Kayu</option><option>Aluminium</option><option>Kaca + Aluminium</option></select></div></div>
+    <div class="grid2"><div><label>Kusen / Rangka</label><select id="dKusenMat"><option>Besi - Gerbang / Luar</option><option>Kayu</option><option>Aluminium</option></select></div><div><label>Daun Pintu</label><select id="dDaunMat"><option>Besi - Gerbang / Luar</option><option>Kayu</option><option>Aluminium</option><option>Kaca + Aluminium</option></select></div></div>
     <div class="grid2"><div><label>Kusen Tebal 4cm</label><input value="4" readonly></div><div><label>Kusen Lebar</label><select id="dKusenLebar"><option>13</option><option selected>14</option></select></div></div>
     <div><label>Bukaan</label><select id="dBukaan"><option>Ayun (Swing)</option><option>Geser (Sliding)</option><option>Rolling</option></select></div>
     <button class="btn" style="margin-top:10px" id="btnTambahPintu">+ TAMBAH PINTU</button>
@@ -126,14 +126,33 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border-bottom:1px
 </section>
 
 <section class="page" id="page-pagar">
-  <div class="left"><div class="card"><h3>GERBANG + PAGAR + KOLOM</h3>
-    <label>Gerbang 8M [6+8+6]</label><input value="8" readonly>
-    <label>Jenis Gerbang</label><select id="gJenis"><option>Ayun (Swing) - 2 daun</option><option>Geser (Sliding)</option><option>Rolling</option></select>
-    <label>Kolom Lebar</label><input id="kLebar" type="number" value="30"><label>Kolom Tebal</label><input id="kTebal" type="number" value="13"><label>Kolom Tinggi</label><input id="kTinggi" type="number" value="4"><label>Jarak Antar Kolom</label><input id="kJarak" type="number" value="3">
-    <button class="btn" style="margin-top:10px" id="btnTambahKolom">+ TAMBAH KOLOM</button>
+  <div class="left"><div class="card"><h3>PAGAR + GERBANG - UPDATE V8 - KELILING 240M BATA MERAH</h3>
+    <p class="mini">Depan Y=0: Kolom X 0,1 (30x30 engsel las) - Gerbang 6m kotor Swing sepasang - Kolom X 6,2 (30x30) - Pagar 8m dinding 1,2m + railing 1,8m = 3m - Kolom kecil X 10 (13x13) - Kolom X 14,3 (30x30) - Dinding Bata Merah 3m - Kolom X 20,4 (30x30). Keliling 100+100+20+20 = 240m, Bata Merah semua, tinggi rata 3m sampai jemuran. Bata Merah lebih kuat dari Hebel, honey.</p>
+    <label>Gerbang - Lebar Kotor (m) - ketik custom</label><input id="gLebarKotor" type="number" value="6.2" step="0.1" min="2" max="12">
+    <div class="grid2"><div><label>Daun Kiri (m)</label><input id="gDaunKiri" type="number" value="2.95" step="0.05"></div><div><label>Daun Kanan (m)</label><input id="gDaunKanan" type="number" value="2.95" step="0.05"></div></div>
+    <div class="grid2"><div><label>Tinggi Gerbang (m)</label><input id="gTinggi" type="number" value="3" step="0.1" min="1" max="4"></div><div><label>Posisi X1 Gerbang - geser</label><input id="gPosX" type="number" value="0.3" step="0.1"></div></div>
+    <label>Jenis Gerbang</label><select id="gJenis"><option>Ayun (Swing) - Sepasang Kiri-Kanan</option><option>Geser (Sliding) - Maksimal Sesuai Sisi Dinding</option><option>Rolling</option></select>
+    <label>Material Gerbang - SELALU BESI</label><select id="gMaterial"><option>Besi Holo + Behel - Las ke Behel Cor</option><option>Besi Holo</option><option>Besi Behel</option></select>
+    <label>Engsel</label><input id="gEngsel" value="Las - Engsel dilas ke Behel dalam Cor Kolom">
+    <input id="gPosSlider" type="range" min="0" max="1400" value="30"><span class="mini" id="gPosLabel">Geser Gerbang: X 0.3m - geser slider / ketik X1 di atas</span>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="btnSimpanGerbang">SIMPAN GERBANG - KEEP & SAVE</button><button class="btn ghost small" id="btnUndoPagar">UNDO</button><button class="btn ghost small" id="btnRedoPagar">REDO</button></div>
+    <label style="margin-top:12px">KOLOM - Tambah / Edit - Ketik Custom</label>
+    <label>Nama Kolom</label><input id="kNama" value="Kolom Baru">
+    <div class="grid2"><div><label>Posisi X (m)</label><input id="kX" type="number" value="0" step="0.1"></div><div><label>Posisi Y (m)</label><input id="kY" type="number" value="0" step="0.1"></div></div>
+    <label>Sisi</label><select id="kSisi"><option>Depan (Y=0)</option><option>Belakang (Y=100)</option><option>Kiri (X=0)</option><option>Kanan (X=20)</option><option>Dalam Bangunan - Kolom Struktur</option></select>
+    <div class="grid2"><div><label>Lebar Sisi (cm) - ketik</label><input id="kLebar" type="number" value="30"></div><div><label>Tebal Sisi (cm) - ketik</label><input id="kTebal" type="number" value="30"></div></div>
+    <label>Ukuran Cepat</label><select id="kPreset"><option value="30x30">30 x 30 - Kolom Besar - Keliling 4m</option><option value="25x25">25 x 25 - Kolom Kostum</option><option value="20x20">20 x 20 - Kolom Kostum</option><option value="13x13">13 x 13 - Kolom Kecil Pagar</option><option value="custom">Kostum - Ketik di atas</option></select>
+    <div class="grid2"><div><label>Tinggi Kolom (m) - 1 s/d 6 ketik</label><input id="kTinggi" type="number" value="3" step="0.1" min="1" max="6"></div><div><label>Jarak Antar Kolom (m) - ketik</label><input id="kJarak" type="number" value="4" step="0.1"></div></div>
+    <label>Fungsi Kolom</label><select id="kFungsi"><option>Kolom Pagar Bata Merah 3m</option><option>Kolom Gerbang - Engsel Las Behel</option><option>Kolom Struktur Bangunan</option><option>Kolom Pagar Dinding+Railing</option><option>Kolom Keliling 4m</option></select>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="btnTambahKolom">+ TAMBAH KOLOM</button><button class="btn ghost small" id="btnHapusKolomTerpilih">Hapus Kolom Terpilih</button></div>
+    <label style="margin-top:12px">TITIK LAMPU + CCTV - Hanya Tentukan Titik + Kabel</label>
+    <div class="grid2"><div><label>X Titik</label><input id="tX" type="number" value="0" step="0.1"></div><div><label>Y Titik</label><input id="tY" type="number" value="0" step="0.1"></div></div>
+    <label>Jenis Titik</label><select id="tJenis"><option>Lampu Pagar</option><option>Lampu Samping</option><option>Lampu Belakang</option><option>CCTV Gerbang</option><option>CCTV Pojok</option><option>CCTV Dalam</option></select>
+    <label>Nama Titik</label><input id="tNama" value="Lampu / CCTV Baru">
+    <div style="display:flex;gap:6px;margin-top:8px"><button class="btn ghost small" id="btnTambahTitik">+ TAMBAH TITIK</button></div>
   </div></div>
-  <div class="center"><div class="toolbar"><span><b>ELEVASI PAGAR & GERBANG</b></span><span class="sp"></span><span class="badge" id="kolomCount">0 kolom</span></div><div class="canvas"><div class="paper"><svg viewBox="0 0 100 32" id="pagarSvg"></svg><p class="mini">Kolom cor K225, Semen + Batu Split + Pasir + Besi. Kolom depan 40-50cm, tinggi 4-5m. Kolom samping 13-20cm, 3,4m.</p></div></div></div>
-  <div class="right"><div class="card"><h3>DAFTAR KOLOM</h3><div id="kolomList"></div></div></div>
+  <div class="center"><div class="toolbar"><span><b>ELEVASI PAGAR DEPAN + DENAH KELILING</b></span><span class="sp"></span><span class="badge" id="kolomCount">0 kolom</span><span class="badge" id="pagarTotal">Keliling 240m - Bata Merah 3m</span></div><div class="canvas"><div class="paper"><p class="mini"><b>Depan Y=0 - skala:</b> X 0,1 kolom 30x30 engsel las - Gerbang 6m kotor - X 6,2 kolom 30x30 - 8m dinding 1,2m + railing 1,8m = 3m - X 10 kolom 13x13 - X 14,3 kolom 30x30 - dinding Bata Merah 3m - X 20,4 kolom 30x30. Catatan: 1,2m dinding + 1,2m railing di catatan awal = 2,4m, aku betulin jadi 1,2m + 1,8m = 3m biar rata 3m, honey.</p><svg viewBox="0 0 100 32" id="pagarSvg"></svg><div id="pagarDetail"></div><p class="mini">Klik kolom di denah 2D = pilih kolom. Klik gerbang di 2D = langsung ke halaman ini, honey. Geser gerbang dengan slider di kiri / ketik X1.</p></div></div></div>
+  <div class="right"><div class="card"><h3>DAFTAR KOLOM - KLIK = PILIH</h3><div id="kolomList"></div></div><div class="card"><h3>TITIK LAMPU + CCTV</h3><div id="titikList"></div></div><div class="card"><h3>CARA KOLOM STRUKTUR</h3><p class="mini">Kolom 30x30 tiap 4m keliling pagar, sekaligus kolom bangunan. Kolom 25x25 / 20x20 untuk dalam bangunan (Kantor, Gudang, Produksi). Kolom 13x13 untuk pagar railing. Tinggi 1-6m ketik. Jarak custom ketik. Undo / Redo di kiri, honey.</p></div></div>
 </section>
 
 <section class="page" id="page-lantai">
@@ -184,7 +203,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border-bottom:1px
 
 <div id="ctxMenu">
   <div class="ttl" id="ctxTitle">MENU KONTROL - KLIK KANAN</div>
-  <button data-act="tambah">+ Tambah Ruangan</button>
+  <button data-act="keep">KEEP & SAVE - Ruangan Dipilih</button><button data-act="undo">UNDO - Balik 1 Langkah</button><button data-act="redo">REDO - Maju 1 Langkah</button><button data-act="pintu-page">Buka Halaman Pintu / Gerbang</button><button data-act="pintu-geser">Pintu: Geser / Pindah Posisi</button><button data-act="tambah">+ Tambah Ruangan</button>
   <button data-act="ubah">Ubah Ruangan Dipilih</button>
   <button data-act="pintu">Mode Pintu ON / OFF</button>
   <button data-act="mode3d">Ganti 2D / 3D</button>
@@ -213,6 +232,21 @@ var doors = [];
 var koloms = [];
 var instalasis = [];
 var ataps = {};
+var gate = {x1:0.3, x2:6.2, lebarKotor:6.2, lebarBersih:5.9, daunKiri:2.95, daunKanan:2.95, tinggi:3.0, jenis:"Ayun (Swing) - Sepasang Kiri-Kanan", material:"Besi Holo + Behel - Las ke Behel Cor", engsel:"Las - Engsel dilas ke Behel dalam Cor Kolom", pos:0, bukaan:"Ayun (Swing)"};
+var titikLampu = [{x:0.3,y:0.5,nama:"Lampu Gerbang Kiri",jenis:"Lampu Pagar"},{x:6.2,y:0.5,nama:"Lampu Gerbang Kanan",jenis:"Lampu Pagar"},{x:10,y:0.5,nama:"Lampu Tengah Pagar",jenis:"Lampu Pagar"},{x:20,y:0.5,nama:"Lampu Pojok Depan Kanan",jenis:"Lampu Pagar"},{x:0,y:50,nama:"Lampu Samping Kiri",jenis:"Lampu Samping"},{x:20,y:50,nama:"Lampu Samping Kanan",jenis:"Lampu Samping"},{x:10,y:100,nama:"Lampu Belakang",jenis:"Lampu Belakang"}];
+var titikCCTV = [{x:0.3,y:0.5,nama:"CCTV Gerbang",jenis:"CCTV Gerbang"},{x:20,y:0.5,nama:"CCTV Pojok Depan",jenis:"CCTV Pojok"},{x:0,y:100,nama:"CCTV Belakang Kiri",jenis:"CCTV Pojok"},{x:20,y:100,nama:"CCTV Belakang Kanan",jenis:"CCTV Pojok"}];
+var DEFAULT_KOLOMS_V8 = [
+{nama:"Kolom Gerbang Kiri - X 0,1", x:0.1, y:0, sisi:"Depan (Y=0)", lebar:30, tebal:30, tinggi:3, jarak:4, material:"Beton Cor K225 - Behel D12 - Engsel Las", fungsi:"Kolom Gerbang - Engsel Las Behel", engsel:true},
+{nama:"Kolom Gerbang Kanan - X 6,2", x:6.2, y:0, sisi:"Depan (Y=0)", lebar:30, tebal:30, tinggi:3, jarak:4, material:"Beton Cor K225 - Behel D12 - Engsel Las", fungsi:"Kolom Gerbang - Engsel Las Behel", engsel:true},
+{nama:"Kolom Kecil Tengah - X 10", x:10, y:0, sisi:"Depan (Y=0)", lebar:13, tebal:13, tinggi:3, jarak:4, material:"Beton Cor K225", fungsi:"Kolom Pagar Dinding+Railing", engsel:false},
+{nama:"Kolom Besar - X 14,3", x:14.3, y:0, sisi:"Depan (Y=0)", lebar:30, tebal:30, tinggi:3, jarak:4, material:"Beton Cor K225 - Bata Merah", fungsi:"Kolom Pagar Bata Merah 3m", engsel:false},
+{nama:"Kolom Pojok Kanan - X 20,4", x:20.4, y:0, sisi:"Depan (Y=0)", lebar:30, tebal:30, tinggi:3, jarak:4, material:"Beton Cor K225 - Bata Merah", fungsi:"Kolom Pojok - Bata Merah 3m", engsel:false},
+{nama:"Kolom Samping Kiri - Y 4", x:0, y:4, sisi:"Kiri (X=0)", lebar:30, tebal:30, tinggi:3, jarak:4, material:"Beton Cor K225 - Bata Merah", fungsi:"Kolom Keliling 4m", engsel:false},
+{nama:"Kolom Samping Kiri - Y 8", x:0, y:8, sisi:"Kiri (X=0)", lebar:30, tebal:30, tinggi:3, jarak:4, material:"Beton Cor K225 - Bata Merah", fungsi:"Kolom Keliling 4m", engsel:false},
+{nama:"Kolom Samping Kanan - Y 4", x:20, y:4, sisi:"Kanan (X=20)", lebar:30, tebal:30, tinggi:3, jarak:4, material:"Beton Cor K225 - Bata Merah", fungsi:"Kolom Keliling 4m", engsel:false},
+{nama:"Kolom Belakang - X 4", x:4, y:100, sisi:"Belakang (Y=100)", lebar:30, tebal:30, tinggi:3, jarak:4, material:"Beton Cor K225 - Bata Merah", fungsi:"Kolom Keliling 4m - Jemuran", engsel:false},
+{nama:"Kolom Belakang - X 8", x:8, y:100, sisi:"Belakang (Y=100)", lebar:30, tebal:30, tinggi:3, jarak:4, material:"Beton Cor K225 - Bata Merah", fungsi:"Kolom Keliling 4m - Jemuran", engsel:false}
+];
 var selected = null;
 var mode = "2d";
 var scale = 1;
@@ -224,7 +258,7 @@ var currentPage = "denah";
 var DEFAULTS = [
 {"nama":"Halaman Depan (Carpark+Taman)","level":"dasar","x1":0,"x2":20,"y1":0,"y2":10,"warna":"#ffffff","ket":"20x10 = 200m2","fungsi":"Halaman / Taman / Carpark","dinding":"Tanpa dinding - terbuka","tinggi":0,"lantai":"Tanah + Coneblock / Paving Block","items":["Mangga - berbuah","Rambutan - berbuah","Jambu Air - berbuah","Belimbing - berbuah","Jeruk - berbuah","Bougenville - berbunga","Melati - berbunga","Kamboja - berbunga","Pucuk Merah - penghijauan"],"dag":"-","sloof":"-","elevasi":"Lantai 1 - Dasar 0.00","isParent":false},
 {"nama":"Parkir Motor","level":"dasar","x1":0,"x2":6,"y1":10,"y2":22,"warna":"#2ecc71","ket":"6x12 = 72m2","fungsi":"Parkir Motor","dinding":"Tanpa dinding - terbuka","tinggi":2.5,"lantai":"Tanah + Coneblock / Paving Block","items":["Coneblock / Paving Block","Marka parkir motor","Kanopi ringan","Lampu DC"],"dag":"-","sloof":"-","elevasi":"Lantai 1 - Dasar 0.00","isParent":false},
-{"nama":"Koridor, Storage & Pelangian","level":"dasar","x1":6,"x2":20,"y1":10,"y2":52,"warna":"#ffcc00","ket":"14x42 = 588m2","fungsi":"Zona Induk - Koridor + Storage + Pelangian","dinding":"Hebel 7cm + Plester 1,5+1,5 = 10cm","tinggi":3.9,"lantai":"Cor / Plester Semen+Pasir+Acian","items":["Rak storage","Tali rapiah","Plastik pelapis meja","Troli","Area pelangian - jemur setengah kering"],"dag":"-","sloof":"20x30","elevasi":"Lantai 1 - Dasar 0.00","isParent":true},
+{"nama":"Koridor, Storage & Pelangian","level":"dasar","x1":6,"x2":20,"y1":10,"y2":52,"warna":"#ffcc00","ket":"14x42 = 588m2","fungsi":"Zona Induk - Koridor + Storage + Pelangian","dinding":"Tanpa dinding sendiri - dapat dinding dari ruangan berbatasan (As Tengah bersama)","tinggi":3.9,"lantai":"Cor / Plester Semen+Pasir+Acian","items":["Rak storage","Tali rapiah","Plastik pelapis meja","Troli","Area pelangian - jemur setengah kering"],"dag":"-","sloof":"20x30","elevasi":"Lantai 1 - Dasar 0.00","isParent":true},
 {"nama":"Ruang Kantor","level":"dasar","x1":10,"x2":14,"y1":10,"y2":16,"warna":"#3a86ff","ket":"4x6 = 24m2","fungsi":"Kantor / Admin","dinding":"Hebel 7cm + Plester 1,5+1,5 = 10cm","tinggi":3.9,"lantai":"Keramik","items":["Meja kantor","Kursi kantor","Lemari besi - seperti brankas","Lemari etalase","White board","Komputer / Laptop","Printer","Lemari arsip","AC / Kipas","Lampu DC"],"dag":"-","sloof":"20x30","elevasi":"Lantai 1 - Dasar 0.00","isParent":false},
 {"nama":"Ruang Kamar","level":"dasar","x1":10,"x2":14,"y1":16,"y2":22,"warna":"#3a86ff","ket":"4x6 = 24m2","fungsi":"Kamar Tidur","dinding":"Hebel 7cm + Plester 1,5+1,5 = 10cm","tinggi":3.9,"lantai":"Keramik","items":["Tempat tidur + Kasur","Bantal + Guling","Selimut / Bed cover","Lemari pakaian","Meja rias + Cermin","Lampu tidur","Kipas / AC","Gantungan baju","Meja kecil","Keset"],"dag":"-","sloof":"20x30","elevasi":"Lantai 1 - Dasar 0.00","isParent":false},
 {"nama":"Gudang Serba Guna","level":"dasar","x1":10,"x2":14,"y1":22,"y2":26,"warna":"#ffcc00","ket":"4x4 = 16m2","fungsi":"Gudang Serba Guna + Admin Gudang","dinding":"Hebel 7cm + Plester 1,5+1,5 = 10cm","tinggi":3.9,"lantai":"Cor / Plester Semen+Pasir+Acian","items":["Plastik tipis pelapis meja canting","Tali rapiah","Sepatu bot","Sarung tangan karet","Masker","Meja operator / kepala gudang","Kursi admin","Rak alat","Buku catatan stok","Lampu DC"],"dag":"-","sloof":"20x30","elevasi":"Lantai 1 - Dasar 0.00","isParent":false},
@@ -240,7 +274,7 @@ var DEFAULTS = [
 {"nama":"Ruang Jemur Terbuka","level":"dasar","x1":0,"x2":14,"y1":68,"y2":100,"warna":"#2ecc71","ket":"14x32 = 448m2","fungsi":"Jemur Terbuka","dinding":"Tanpa dinding - terbuka","tinggi":3,"lantai":"Tanah + Coneblock / Paving Block","items":["Gawangan jemur","Tali jemur","Pagar 1,5m","Kanopi parsial"],"dag":"-","sloof":"-","elevasi":"Lantai 1 - Dasar 0.00","isParent":false},
 {"nama":"Ruang Jemur Tertutup","level":"dasar","x1":14,"x2":20,"y1":68,"y2":100,"warna":"#2ecc71","ket":"6x32 = 192m2","fungsi":"Jemur Tertutup","dinding":"Hebel 7cm + Plester 1,5+1,5 = 10cm","tinggi":3,"lantai":"Cor / Plester Semen+Pasir+Acian","items":["Gawangan dalam","Kipas / Blower","Lampu pemanas","Rak jemur"],"dag":"-","sloof":"20x30","elevasi":"Lantai 1 - Dasar 0.00","isParent":false},
 {"nama":"Lab QC","level":"dasar","x1":14,"x2":20,"y1":34,"y2":40,"warna":"#9d4edd","ket":"6x6 = 36m2","fungsi":"Lab QC","dinding":"Hebel 7cm + Plester 1,5+1,5 = 10cm","tinggi":3,"lantai":"Keramik","items":["Meja lab","Mikroskop / Loupe","Timbangan kecil","Rak contoh batik","Lemari contoh"],"dag":"-","sloof":"20x30","elevasi":"Lantai 1 - Dasar 0.00","isParent":false},
-{"nama":"Ruang Sarian Bersih","level":"dasar","x1":0,"x2":12,"y1":48,"y2":52,"warna":"#9d4edd","ket":"12x4 = 48m2","fungsi":"Sarian Bersih","dinding":"Hebel 7cm + Plester 1,5+1,5 = 10cm","tinggi":3,"lantai":"Keramik","items":["Bak sarian","Selang air bersih","Rak sarian","Ember"],"dag":"-","sloof":"20x30","elevasi":"Lantai 1 - Dasar 0.00","isParent":false},
+{"nama":"Ruang Sarian Bersih","level":"dasar","x1":0,"x2":12,"y1":48,"y2":52,"warna":"#9d4edd","ket":"12x4 = 48m2","fungsi":"Sarian Bersih","dinding":"Dinding Bak Kolam 60cm - Bata + Beton + Plester + Waterproofing - Jambangan Bak Air Bersih","tinggi":3,"lantai":"Keramik","items":["Bak sarian","Selang air bersih","Rak sarian","Ember"],"dag":"-","sloof":"20x30","elevasi":"Lantai 1 - Dasar 0.00","isParent":false},
 {"nama":"Lab pewarnaan","level":"dasar","x1":16,"x2":20,"y1":46,"y2":52,"warna":"#9d4edd","ket":"4x6 = 24m2","fungsi":"Lab QC","dinding":"Hebel 7cm + Plester 1,5+1,5 = 10cm","tinggi":3,"lantai":"Keramik","items":["Meja lab","Mikroskop / Loupe","Timbangan kecil","Rak contoh batik","Lemari contoh"],"dag":"-","sloof":"20x30","elevasi":"Lantai 1 - Dasar 0.00","isParent":false},
 {"nama":"dag 2m tower kettel & generator","level":"dasar","x1":4,"x2":8,"y1":52,"y2":57,"warna":"#ff6b35","ket":"4x5 = 20m2","fungsi":"Medium Furnace - Tungku","dinding":"Bata Merah 8-10cm + Plester = 13cm","tinggi":3,"lantai":"Cor / Plester Semen+Pasir+Acian","items":["Tungku sedang","Kuali sedang","Kayu bakar","Cerobong","Dag 2m Tower - Platform Kettel"],"dag":"Dag 2m - 15cm K225","sloof":"20x30 - K225","elevasi":"Dasar +2.00m - Tower","isParent":false},
 {"nama":"Produksi Pewarnaan waterglose","level":"dasar","x1":0,"x2":6,"y1":52,"y2":64,"warna":"#00e5ff","ket":"14x12 = 72m2","fungsi":"Pewarnaan & Cuci","dinding":"Hebel 10cm + Plester = 14cm","tinggi":3,"lantai":"Cor Kasar - tidak licin","items":["Bak pewarna naphthol - 6x meja 1,5m (3 pasang)","Bak cuci","Ember pewarna","Sarung tangan karet","Sepatu bot","Selang air"],"dag":"-","sloof":"20x30","elevasi":"Lantai 1 - Dasar 0.00","isParent":false},
@@ -249,7 +283,7 @@ var DEFAULTS = [
 {"nama":"Produksi Pewarnaan kimia","level":"dasar","x1":16,"x2":20,"y1":52,"y2":64,"warna":"#00e5ff","ket":"4x12 = 48m2","fungsi":"Pewarnaan & Cuci","dinding":"Hebel 10cm + Plester = 14cm","tinggi":3,"lantai":"Cor Kasar - tidak licin","items":["Bak pewarna naphthol - 6x meja 1,5m (3 pasang)","Bak cuci","Ember pewarna","Sarung tangan karet","Sepatu bot","Selang air"],"dag":"-","sloof":"20x30","elevasi":"Lantai 1 - Dasar 0.00","isParent":false}
 ];
 var DEFAULT_DOORS = [
-{"ruang":"Halaman Depan (Carpark+Taman)","dinding":"Depan (Y1)","jenis":"Pintu Utama","kusenMat":"Kayu","daunMat":"Kayu","lebarCm":120,"tinggiCm":240,"kusenLebar":"14","bukaan":"Ayun (Swing)","pos":50},
+{"ruang":"Halaman Depan (Carpark+Taman)","dinding":"Depan (Y1)","jenis":"Pintu Gerbang Besi","kusenMat":"Besi","daunMat":"Besi","lebarCm":800,"tinggiCm":220,"kusenLebar":"14","bukaan":"Ayun (Swing)","pos":50},
 {"ruang":"Ruang Kantor","dinding":"Depan (Y1)","jenis":"Pintu Kamar","kusenMat":"Kayu","daunMat":"Kayu","lebarCm":90,"tinggiCm":210,"kusenLebar":"13","bukaan":"Ayun (Swing)","pos":50},
 {"ruang":"Garasi & Access Loading","dinding":"Depan (Y1)","jenis":"Pintu Garasi","kusenMat":"Aluminium","daunMat":"Aluminium","lebarCm":400,"tinggiCm":240,"kusenLebar":"14","bukaan":"Rolling","pos":50}
 ];
@@ -258,11 +292,20 @@ function H(r){return r.y2-r.y1;}
 function LUAS(r){return +(W(r)*H(r)).toFixed(1);}
 function wallThick(r){
   if(!r.dinding) return 0.11;
+  if(r.dinding.indexOf("60cm")>=0) return 0.60;
+  if(r.dinding.indexOf("Tanpa dinding sendiri")>=0) return 0;
+  if(r.dinding.indexOf("Tanpa dinding")>=0) return 0;
   if(r.dinding.indexOf("10cm")>=0) return 0.10;
   if(r.dinding.indexOf("11cm")>=0) return 0.11;
   if(r.dinding.indexOf("13cm")>=0) return 0.13;
   if(r.dinding.indexOf("14cm")>=0) return 0.14;
   return 0;
+}
+function wallLabel(r){
+  if(!r.dinding) return "-";
+  if(r.dinding.indexOf("Tanpa dinding sendiri")>=0) return "Koridor: tanpa dinding sendiri - dapat dinding tetangga (As Tengah bersama)";
+  if(r.dinding.indexOf("60cm")>=0) return "Dinding Bak Kolam 60cm - Jambangan Bak Air Bersih - Bata+Beton+Waterproofing";
+  return r.dinding;
 }
 function bersihW(r){var t=wallThick(r);var kiri=(r.x1===0)?t:t/2;var kanan=(r.x2===20)?t:t/2;return Math.max(0, W(r)-kiri-kanan);}
 function bersihH(r){var t=wallThick(r);var atas=(r.y1===0)?t:t/2;var bawah=(r.y2===100)?t:t/2;return Math.max(0, H(r)-atas-bawah);}
@@ -321,6 +364,23 @@ function render(){
       return e;
     }
     svg.appendChild(mk("rect",{x:0,y:0,width:20,height:100,fill:"rgba(255,255,255,.02)",stroke:"#fff","stroke-width":".12"}));
+    // PERIMETER PAGAR BATA MERAH 3m - keliling 240m
+    svg.appendChild(mk("rect",{x:-0.15,y:-0.15,width:20.3,height:0.3,fill:"#7f1d1d",stroke:"#fff","stroke-width":".04"}));
+    svg.appendChild(mk("rect",{x:-0.15,y:99.85,width:20.3,height:0.3,fill:"#7f1d1d",stroke:"#fff","stroke-width":".04"}));
+    svg.appendChild(mk("rect",{x:-0.15,y:0,width:0.3,height:100,fill:"#7f1d1d",stroke:"#fff","stroke-width":".04"}));
+    svg.appendChild(mk("rect",{x:19.85,y:0,width:0.3,height:100,fill:"#7f1d1d",stroke:"#fff","stroke-width":".04"}));
+    // GERBANG di denah 2D - X gate.x1 - gate.x2, Y -0.3 - 0.3
+    var gg=mk("rect",{x:gate.x1,y:-0.35,width:gate.x2-gate.x1,height:0.7,fill:"#3a86ff",stroke:"#fff","stroke-width":".06"});
+    svg.appendChild(gg);
+    var ggt=mk("text",{x:(gate.x1+gate.x2)/2,y:-0.55,"font-size":".32",fill:"#fff","text-anchor":"middle"});
+    ggt.textContent="GERBANG BESI "+gate.lebarKotor+"m - KLIK = HALAMAN GERBANG";
+    svg.appendChild(ggt);
+    (function(){ gg.addEventListener("click", function(e){ e.stopPropagation(); showPage("pagar"); alert("Gerbang diklik di 2D ya, honey - ke Halaman 3 PAGAR + GERBANG. Geser / ketik custom di kiri."); }); })();
+    // KOLOM di denah 2D
+    for(var cci=0;cci<koloms.length;cci++){ var kk=koloms[cci]; var cr=mk("rect",{x:kk.x-kk.lebar/200,y:kk.y-kk.tebal/200,width:kk.lebar/100,height:kk.tebal/100,fill:"#9ca3af",stroke:"#000","stroke-width":".03"}); svg.appendChild(cr); (function(idx){ cr.addEventListener("click", function(e){ e.stopPropagation(); pilihKolom(idx); showPage("pagar"); }); })(cci); }
+    // TITIK LAMPU + CCTV di denah
+    for(var li=0;li<titikLampu.length;li++){ var lp=titikLampu[li]; var lc=mk("circle",{cx:lp.x,cy:lp.y,r:0.35,fill:"#ffcc00",stroke:"#000","stroke-width":".04"}); svg.appendChild(lc); var lt=mk("text",{x:lp.x+0.4,y:lp.y,"font-size":".28",fill:"#ffcc00"}); lt.textContent="💡 "+lp.nama; svg.appendChild(lt); }
+    for(var ci2=0;ci2<titikCCTV.length;ci2++){ var cp=titikCCTV[ci2]; var cc=mk("circle",{cx:cp.x,cy:cp.y,r:0.35,fill:"#ff3b30",stroke:"#000","stroke-width":".04"}); svg.appendChild(cc); var ct=mk("text",{x:cp.x+0.4,y:cp.y+0.4,"font-size":".28",fill:"#ff3b30"}); ct.textContent="📹 "+cp.nama; svg.appendChild(ct); }
     svg.appendChild(mk("rect",{x:6,y:-1.2,width:8,height:1.2,fill:"#ffcc00"}));
     var gt=mk("text",{x:10,y:-0.3,"text-anchor":"middle","font-size":".42",fill:"#000","font-weight":"800"});
     gt.textContent="GATE 8M [6+8+6] - JALAN";
@@ -358,17 +418,23 @@ function render(){
         g2.appendChild(t3);
       }
       if(modePintu){
+        var isKoridor = (r2.dinding||"").indexOf("Tanpa dinding sendiri")>=0;
         var walls=[
-          {d:"Depan (Y1)",x:r2.x1,y:r2.y1,w:W(r2),h:.35},
-          {d:"Belakang (Y2)",x:r2.x1,y:r2.y2-.35,w:W(r2),h:.35},
-          {d:"Kiri (X1)",x:r2.x1,y:r2.y1,w:.35,h:H(r2)},
-          {d:"Kanan (X2)",x:r2.x2-.35,y:r2.y1,w:.35,h:H(r2)}
+          {d:"Depan (Y1)",x:r2.x1,y:r2.y1-0.45,w:W(r2),h:0.9, vx:r2.x1, vy:r2.y1, vw:W(r2), vh:0.12},
+          {d:"Belakang (Y2)",x:r2.x1,y:r2.y2-0.45,w:W(r2),h:0.9, vx:r2.x1, vy:r2.y2-0.12, vw:W(r2), vh:0.12},
+          {d:"Kiri (X1)",x:r2.x1-0.45,y:r2.y1,w:0.9,h:H(r2), vx:r2.x1, vy:r2.y1, vw:0.12, vh:H(r2)},
+          {d:"Kanan (X2)",x:r2.x2-0.45,y:r2.y1,w:0.9,h:H(r2), vx:r2.x2-0.12, vy:r2.y1, vw:0.12, vh:H(r2)}
         ];
         for(var wi=0;wi<walls.length;wi++){
           var wl=walls[wi];
-          var hr=mk("rect",{x:wl.x,y:wl.y,width:wl.w,height:wl.h,class:"wallhit"});
-          (function(idx, dinding){ hr.addEventListener("click", function(e){ e.stopPropagation(); tempatkanPintuKlik(idx, dinding, e); }); })(i2, wl.d);
+          var vis=mk("rect",{x:wl.vx,y:wl.vy,width:wl.vw,height:wl.vh,fill:"#00e5ff",stroke:"#fff","stroke-width":".04",opacity: isKoridor?0.35:0.9});
+          g2.appendChild(vis);
+          var hr=mk("rect",{x:wl.x,y:wl.y,width:wl.w,height:wl.h,fill:"rgba(0,229,255,0.10)",stroke:"#00e5ff","stroke-width":".05","stroke-dasharray":".3 .2",style:"cursor:pointer;pointer-events:all"});
+          (function(idx, dinding){ hr.addEventListener("pointerdown", function(e){ e.stopPropagation(); e.preventDefault(); tempatkanPintuKlik(idx, dinding, e); }); hr.addEventListener("click", function(e){ e.stopPropagation(); }); })(i2, wl.d);
           g2.appendChild(hr);
+          var wl2=mk("text",{x: wl.d.indexOf("Depan")>=0||wl.d.indexOf("Belakang")>=0 ? wl.x+wl.w/2 : wl.x+wl.w/2, y: wl.d.indexOf("Depan")>=0||wl.d.indexOf("Belakang")>=0 ? wl.y+0.55 : wl.y+wl.h/2, "font-size":".28",fill:"#00e5ff","text-anchor":"middle"});
+          wl2.textContent="KLIK DINDING - "+wl.d+(isKoridor?" - KORIDOR DAPAT DINDING TETANGGA":"");
+          g2.appendChild(wl2);
         }
       }
       var hnd=mk("rect",{x:r2.x2-0.7,y:r2.y2-0.7,width:0.7,height:0.7,rx:".15",fill:"#ffcc00",stroke:"#000","stroke-width":".08"});
@@ -380,13 +446,41 @@ function render(){
       var d=doors[di];
       var p=doorPos(d);
       if(!p) continue;
+      var isBesi = ((d.kusenMat||"")+" "+(d.daunMat||"")+" "+(d.jenis||"")).indexOf("Besi")>=0;
+      var isGerbang = (d.jenis||"").indexOf("Gerbang")>=0;
+      var dw=(d.lebarCm||90)/100;
       var dg=mk("g",{});
-      var dr=mk("rect",{x:p.horizontal?p.x-0.5:p.x-0.25,y:p.horizontal?p.y-0.25:p.y-0.5,width:p.horizontal?1:0.5,height:p.horizontal?0.5:1,rx:".1",class:"doorMark"});
-      dg.appendChild(dr);
-      var dt=mk("text",{x:p.x,y:p.y-0.4,"font-size":".3",fill:"#ffcc00","text-anchor":"middle"});
-      dt.textContent="PINTU";
-      dg.appendChild(dt);
-      (function(dd){ dg.addEventListener("click", function(e){ e.stopPropagation(); alert("Pintu: "+dd.jenis+" - "+dd.ruang+" - "+dd.dinding+" - "+dd.lebarCm+"x"+dd.tinggiCm+"cm - Kusen "+dd.kusenMat+" 4x"+dd.kusenLebar+"cm - Daun "+dd.daunMat+" 4cm - "+dd.bukaan); }); })(d);
+      if(p.horizontal){
+        var gap=mk("rect",{x:p.x-dw/2,y:p.y-0.30,width:dw,height:0.60,fill:"#ffffff",stroke:"#fff","stroke-width":".05"});
+        dg.appendChild(gap);
+        var leafCol=isBesi?"#9ca3af":( (d.daunMat||"").indexOf("Kayu")>=0 ? "#8b5a2b" : "#c0c0c0");
+        var leaf=mk("rect",{x:p.x-dw/2,y:p.y-0.12,width:dw,height:0.24,fill:leafCol,stroke:"#000","stroke-width":".05"});
+        dg.appendChild(leaf);
+        var hinge=mk("circle",{cx:p.x-dw/2,cy:p.y,r:0.12,fill:"#ffcc00",stroke:"#000","stroke-width":".03"});
+        dg.appendChild(hinge);
+        var dt=mk("text",{x:p.x,y:p.y-0.45,"font-size":".28",fill:"#ffcc00","text-anchor":"middle"});
+        dt.textContent=(isGerbang?"GERBANG BESI":(isBesi?"PINTU BESI":"PINTU"))+" - "+dw.toFixed(2)+"m - GESER";
+        dg.appendChild(dt);
+        var dt2=mk("text",{x:p.x,y:p.y+0.55,"font-size":".24",fill:"#fff","text-anchor":"middle"});
+        dt2.textContent="Transparan ke dalam - klik & geser";
+        dg.appendChild(dt2);
+      } else {
+        var gap2=mk("rect",{x:p.x-0.30,y:p.y-dw/2,width:0.60,height:dw,fill:"#ffffff",stroke:"#fff","stroke-width":".05"});
+        dg.appendChild(gap2);
+        var leafCol2=isBesi?"#9ca3af":( (d.daunMat||"").indexOf("Kayu")>=0 ? "#8b5a2b" : "#c0c0c0");
+        var leaf2=mk("rect",{x:p.x-0.12,y:p.y-dw/2,width:0.24,height:dw,fill:leafCol2,stroke:"#000","stroke-width":".05"});
+        dg.appendChild(leaf2);
+        var hinge2=mk("circle",{cx:p.x,cy:p.y-dw/2,r:0.12,fill:"#ffcc00",stroke:"#000","stroke-width":".03"});
+        dg.appendChild(hinge2);
+        var dtv=mk("text",{x:p.x+0.45,y:p.y,"font-size":".28",fill:"#ffcc00"});
+        dtv.textContent=(isGerbang?"GERBANG BESI":(isBesi?"PINTU BESI":"PINTU"))+" - GESER";
+        dg.appendChild(dtv);
+      }
+      if(selectedDoor===di){
+        var sel=mk("rect",{x:p.horizontal?p.x-dw/2-0.15:p.x-0.45,y:p.horizontal?p.y-0.45:p.y-dw/2-0.15,width:p.horizontal?dw+0.3:0.9,height:p.horizontal?0.9:dw+0.3,fill:"none",stroke:"#ffcc00","stroke-width":".08","stroke-dasharray":".25 .15"});
+        dg.appendChild(sel);
+      }
+      (function(idx, dd){ dg.addEventListener("pointerdown", function(e){ e.stopPropagation(); e.preventDefault(); selectedDoor=idx; render(); startDoorDrag(e, idx); }); dg.addEventListener("click", function(e){ e.stopPropagation(); selectedDoor=idx; if(!modePintu){ openDoorPage(idx); return; } render(); var inf="Pintu: "+dd.jenis+" - "+dd.ruang+" - "+dd.dinding+" - "+dd.lebarCm+"x"+dd.tinggiCm+"cm - Kusen "+dd.kusenMat+" 4x"+dd.kusenLebar+"cm - Daun "+dd.daunMat+" 4cm - "+dd.bukaan+" - Pos "+(dd.pos||50)+"% - Geser dengan drag di denah atau slider di Halaman 2."; var el=document.getElementById("detail"); if(el) el.innerHTML="<b>"+dd.jenis+"</b><br><span class=mini>"+inf+"<br>Transparan ke dalam ruangan - kayak nyata, honey. Dinding bolong di posisi pintu, bukan ketutup tembok.</span><div style=display:flex;gap:6px;margin-top:8px><button class=btn ghost small onclick=geserPintu("+idx+",-5)>GESER KIRI -5%</button><button class=btn ghost small onclick=geserPintu("+idx+",5)>GESER KANAN +5%</button><button class=btn danger small onclick=hapusPintu("+idx+")>HAPUS PINTU</button></div>"; }); })(di, d);
       svg.appendChild(dg);
     }
     var totalAnak=0;
@@ -421,7 +515,7 @@ function renderList(overlaps){
   for(var i=0;i<rooms.length;i++){
     var r=rooms[i];
     if(q && r.nama.toLowerCase().indexOf(q)<0) continue;
-    html+="<div class='roomrow "+(selected===i?"sel":"")+"' data-idx='"+i+"'><b>"+(i+1)+". "+esc(r.nama)+(r.isParent?" - INDUK":"")+"</b><br><span>Level: "+esc(r.level||"dasar")+" - X "+r.x1+"-"+r.x2+" - Y "+r.y1+"-"+r.y2+" - "+W(r)+"x"+H(r)+" = "+LUAS(r)+"m2</span><br><span class='mini'>Fungsi: "+esc(r.fungsi||"-")+"<br>Dinding: "+esc(r.dinding||"-")+"<br>Tinggi: "+(r.tinggi||3)+"m - Lantai: "+esc(r.lantai||"-")+"<br>Bersih: "+bersihW(r).toFixed(2)+"x"+bersihH(r).toFixed(2)+" = "+bersihLuas(r)+"m2</span><br><span class='mini'>Isi: "+esc((r.items||[]).slice(0,4).join(", "))+"</span><div style='margin-top:6px;display:flex;gap:6px'><button class='btn ghost small' data-dup='"+i+"'>Duplikat</button><button class='btn danger small' data-del='"+i+"'>Hapus</button></div></div>";
+    html+="<div class='roomrow "+(selected===i?"sel":"")+"' data-idx='"+i+"'><b>"+(i+1)+". "+esc(r.nama)+(r.isParent?" - INDUK":"")+"</b><br><span>Level: "+esc(r.level||"dasar")+" - X "+r.x1+"-"+r.x2+" - Y "+r.y1+"-"+r.y2+" - "+W(r)+"x"+H(r)+" = "+LUAS(r)+"m2</span><br><span class='mini'>Fungsi: "+esc(r.fungsi||"-")+"<br>Dinding: "+esc(wallLabel(r))+"<br>Tinggi: "+(r.tinggi||3)+"m - Lantai: "+esc(r.lantai||"-")+"<br>Bersih: "+bersihW(r).toFixed(2)+"x"+bersihH(r).toFixed(2)+" = "+bersihLuas(r)+"m2</span><br><span class='mini'>Isi: "+esc((r.items||[]).slice(0,4).join(", "))+"</span><div style='margin-top:6px;display:flex;gap:6px'><button class='btn ghost small' data-dup='"+i+"'>Duplikat</button><button class='btn danger small' data-del='"+i+"'>Hapus</button></div></div>";
   }
   document.getElementById("list").innerHTML=html||"<p class='mini'>Belum ada ruangan.</p>";
   var rows=document.querySelectorAll("#list .roomrow");
@@ -457,7 +551,7 @@ function renderDetail(){
     for(var k=0;k<doorsHere.length;k++){ parts.push(esc(doorsHere[k].jenis)+" "+esc(doorsHere[k].dinding)+" "+doorsHere[k].lebarCm+"x"+doorsHere[k].tinggiCm); }
     pintuHtml=parts.join("<br>");
   }
-  var html="<b>"+esc(r.nama)+"</b><br><span class='mini'>Level: "+esc(r.level||"dasar")+"<br>X "+r.x1+"-"+r.x2+" - Y "+r.y1+"-"+r.y2+"<br>Lebar As "+W(r)+"m x Panjang As "+H(r)+"m = <b style='color:#ffcc00'>"+LUAS(r)+"m2</b><br>Lebar Bersih "+bersihW(r).toFixed(2)+"m x Panjang Bersih "+bersihH(r).toFixed(2)+"m = <b>"+bersihLuas(r)+"m2</b><br>As Tengah: dinding "+wallThick(r).toFixed(2)+"m, setengah "+(wallThick(r)/2).toFixed(3)+"m tiap sisi, pinggir luar full.<br>Fungsi: "+esc(r.fungsi||"-")+"<br>Dinding: "+esc(r.dinding||"-")+"<br>Tinggi: "+(r.tinggi||3)+"m<br>Lantai: "+esc(r.lantai||"-")+"<br>Elevasi: "+esc(r.elevasi||"-")+"<br>Dag Cor: "+esc(r.dag||"-")+" - Sloof: "+esc(r.sloof||"-")+"</span><p class='mini'><b>Isi / Peralatan:</b><br>"+(itemsHtml||"-")+"</p><p class='mini'><b>Pintu di ruangan ini:</b><br>"+pintuHtml+"</p><p class='mini'>"+esc(r.ket||"")+"</p><div style='display:flex;gap:6px'><button class='btn ghost small' id='btnDetailDup'>Duplikat</button><button class='btn danger small' id='btnDetailDel'>Hapus</button></div>";
+  var html="<b>"+esc(r.nama)+"</b><br><span class='mini'>Level: "+esc(r.level||"dasar")+"<br>X "+r.x1+"-"+r.x2+" - Y "+r.y1+"-"+r.y2+"<br>Lebar As "+W(r)+"m x Panjang As "+H(r)+"m = <b style='color:#ffcc00'>"+LUAS(r)+"m2</b><br>Lebar Bersih "+bersihW(r).toFixed(2)+"m x Panjang Bersih "+bersihH(r).toFixed(2)+"m = <b>"+bersihLuas(r)+"m2</b><br>As Tengah: dinding "+wallThick(r).toFixed(2)+"m, setengah "+(wallThick(r)/2).toFixed(3)+"m tiap sisi, pinggir luar full.<br>Fungsi: "+esc(r.fungsi||"-")+"<br>Dinding: "+esc(wallLabel(r))+"<br>Tinggi: "+(r.tinggi||3)+"m<br>Lantai: "+esc(r.lantai||"-")+"<br>Elevasi: "+esc(r.elevasi||"-")+"<br>Dag Cor: "+esc(r.dag||"-")+" - Sloof: "+esc(r.sloof||"-")+"</span><p class='mini'><b>Isi / Peralatan:</b><br>"+(itemsHtml||"-")+"</p><p class='mini'><b>Pintu di ruangan ini:</b><br>"+pintuHtml+"</p><p class='mini'>"+esc(r.ket||"")+"</p><div style='display:flex;gap:6px'><button class='btn ghost small' id='btnDetailDup'>Duplikat</button><button class='btn danger small' id='btnDetailDel'>Hapus</button></div>";
   document.getElementById("detail").innerHTML=html;
   document.getElementById("btnDetailDup").addEventListener("click", function(){ duplikat(selected); });
   document.getElementById("btnDetailDel").addEventListener("click", function(){ hapus(selected); });
@@ -597,10 +691,48 @@ function tempatkanPintuKlik(roomIdx, dinding, e){
   renderPintu();
   alert("Pintu ditempel ya, honey: "+d.jenis+" di "+d.ruang+" - "+dinding+" - posisi "+Math.round(pos)+"%");
 }
+var selectedDoor=null;
+var autoSave=true;
+var historyStack=[];
+var redoStack=[];
+function pushHistory(){ try{ historyStack.push(JSON.stringify({rooms:rooms,doors:doors,koloms:koloms,gate:gate,titikLampu:titikLampu,titikCCTV:titikCCTV})); if(historyStack.length>40) historyStack.shift(); redoStack=[]; }catch(e){} }
+function redoLast(){ if(!redoStack.length){ alert('Belum ada yang bisa di-redo, honey.'); return; } try{ historyStack.push(JSON.stringify({rooms:rooms,doors:doors,koloms:koloms,gate:gate,titikLampu:titikLampu,titikCCTV:titikCCTV})); var h=JSON.parse(redoStack.pop()); rooms=h.rooms; doors=h.doors; koloms=h.koloms||koloms; gate=h.gate||gate; titikLampu=h.titikLampu||titikLampu; titikCCTV=h.titikCCTV||titikCCTV; selected=null; selectedDoor=null; render(); renderPintu(); renderPagar(); alert('Di-redo ya, honey - maju 1 langkah.'); }catch(e){} }
+function undoLast(){ if(!historyStack.length){ alert('Belum ada yang bisa di-undo, honey.'); return; } try{ redoStack.push(JSON.stringify({rooms:rooms,doors:doors,koloms:koloms,gate:gate,titikLampu:titikLampu,titikCCTV:titikCCTV})); var h=JSON.parse(historyStack.pop()); rooms=h.rooms; doors=h.doors; koloms=h.koloms||koloms; gate=h.gate||gate; titikLampu=h.titikLampu||titikLampu; titikCCTV=h.titikCCTV||titikCCTV; selected=null; selectedDoor=null; render(); renderPintu(); renderPagar(); alert('Di-undo ya, honey - balik 1 langkah.'); }catch(e){} }
+function keepAndSave(){
+  pushHistory();
+  if(selected===null){ simpan(false); alert("Keep & Save: semua ruangan tersimpan ya, honey."); return; }
+  var r=rooms[selected];
+  try{ localStorage.setItem("denah_keep_"+r.nama, JSON.stringify(r)); }catch(e){}
+  simpan(false);
+  alert("Keep & Save: "+r.nama+" sudah di-KEEP & SAVE ya, honey. Auto-save ON.");
+}
+function geserPintu(idx, delta){ if(!doors[idx]) return; pushHistory(); doors[idx].pos=Math.max(10, Math.min(90, (doors[idx].pos||50)+delta)); selectedDoor=idx; if(autoSave) simpan(true); render(); renderPintu(); }
+function startDoorDrag(e, idx){
+  var d=doors[idx]; if(!d) return;
+  var r=null; for(var i=0;i<rooms.length;i++){ if(rooms[i].nama===d.ruang){ r=rooms[i]; break; } } if(!r) return;
+  pushHistory();
+  function move(ev){
+    try{
+      var svg=document.getElementById("svg");
+      var pt=svg.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY;
+      var p=pt.matrixTransform(svg.getScreenCTM().inverse());
+      var np=50;
+      if(d.dinding.indexOf("Depan")>=0 || d.dinding.indexOf("Belakang")>=0) np=((p.x-r.x1)/W(r)*100);
+      else np=((p.y-r.y1)/H(r)*100);
+      d.pos=Math.max(10, Math.min(90, Math.round(np)));
+      render();
+    }catch(err){}
+  }
+  function up(){ window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); if(autoSave) simpan(true); renderPintu(); }
+  window.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", up);
+  e.preventDefault();
+}
 function goFullscreen(){
-  var el=document.querySelector(".page.active");
-  if(document.fullscreenElement){ document.exitFullscreen(); }
-  else if(el && el.requestFullscreen){ el.requestFullscreen(); }
+  if(document.fullscreenElement){ document.exitFullscreen(); return; }
+  var el=document.documentElement;
+  if(el && el.requestFullscreen){ el.requestFullscreen(); }
+  else { var pg=document.querySelector(".page.active"); if(pg && pg.requestFullscreen) pg.requestFullscreen(); }
 }
 function svgPoint(e){
   var svg=document.getElementById("svg");
@@ -647,6 +779,11 @@ function startDrag(e, i){
   e.preventDefault();
 }
 function tambahPintu(){
+  var jenisSel=document.getElementById("dJenis").value;
+  if(jenisSel.indexOf("Gerbang")>=0 || jenisSel.indexOf("Besi")>=0){
+    document.getElementById("dKusenMat").value="Besi - Gerbang / Luar";
+    document.getElementById("dDaunMat").value="Besi - Gerbang / Luar";
+  }
   var d={ruang:document.getElementById("dRuang").value,dinding:document.getElementById("dDinding").value,jenis:document.getElementById("dJenis").value,kusenMat:document.getElementById("dKusenMat").value,daunMat:document.getElementById("dDaunMat").value,lebarCm:+document.getElementById("dLebar").value,tinggiCm:+document.getElementById("dTinggi").value,kusenLebar:document.getElementById("dKusenLebar").value,bukaan:document.getElementById("dBukaan").value,pos:+document.getElementById("dPos").value};
   doors.push(d);
   lastDoorTemplate=d;
@@ -672,22 +809,127 @@ function renderPintu(){
 }
 function hapusPintu(i){ doors.splice(i,1); simpan(true); renderPintu(); render(); }
 function tambahKolom(){
-  var k={lebar:+document.getElementById("kLebar").value,tebal:+document.getElementById("kTebal").value,tinggi:+document.getElementById("kTinggi").value,jarak:+document.getElementById("kJarak").value,jenis:document.getElementById("gJenis").value};
+  pushHistory();
+  var preset=document.getElementById("kPreset").value;
+  var lb=parseInt(document.getElementById("kLebar").value)||30;
+  var tb=parseInt(document.getElementById("kTebal").value)||30;
+  if(preset==="30x30"){ lb=30; tb=30; } else if(preset==="25x25"){ lb=25; tb=25; } else if(preset==="20x20"){ lb=20; tb=20; } else if(preset==="13x13"){ lb=13; tb=13; }
+  var k={nama:document.getElementById("kNama").value||"Kolom Baru", x:parseFloat(document.getElementById("kX").value)||0, y:parseFloat(document.getElementById("kY").value)||0, sisi:document.getElementById("kSisi").value, lebar:lb, tebal:tb, tinggi:parseFloat(document.getElementById("kTinggi").value)||3, jarak:parseFloat(document.getElementById("kJarak").value)||4, material:"Beton Cor K225 - Behel D12", fungsi:document.getElementById("kFungsi").value, engsel: (document.getElementById("kFungsi").value||"").indexOf("Engsel")>=0};
+  // tinggi 1-6m validasi
+  if(k.tinggi<1) k.tinggi=1; if(k.tinggi>6) k.tinggi=6;
   koloms.push(k);
-  simpan(true);
-  renderPagar();
-  alert("Kolom ditambah ya, honey.");
+  selectedKolom=koloms.length-1;
+  if(autoSave) simpan(true);
+  renderPagar(); render();
+  alert("Kolom ditambah ya, honey: "+k.nama+" - "+k.lebar+"x"+k.tebal+" - Tinggi "+k.tinggi+"m - Jarak "+k.jarak+"m");
+}
+var selectedKolom=null;
+function pilihKolom(i){ selectedKolom=i; var k=koloms[i]; if(!k) return; document.getElementById("kNama").value=k.nama; document.getElementById("kX").value=k.x; document.getElementById("kY").value=k.y; document.getElementById("kSisi").value=k.sisi||"Depan (Y=0)"; document.getElementById("kLebar").value=k.lebar; document.getElementById("kTebal").value=k.tebal; document.getElementById("kTinggi").value=k.tinggi; document.getElementById("kJarak").value=k.jarak; document.getElementById("kFungsi").value=k.fungsi||"Kolom Pagar Bata Merah 3m"; renderPagar(); }
+function hapusKolom(i){ if(!confirm("Hapus kolom "+koloms[i].nama+" ya, honey?")) return; pushHistory(); koloms.splice(i,1); selectedKolom=null; if(autoSave) simpan(true); renderPagar(); render(); }
+function simpanGerbang(){
+  pushHistory();
+  var lk=parseFloat(document.getElementById("gLebarKotor").value)||6.2;
+  var dk=parseFloat(document.getElementById("gDaunKiri").value)||2.95;
+  var dn=parseFloat(document.getElementById("gDaunKanan").value)||2.95;
+  var tg=parseFloat(document.getElementById("gTinggi").value)||3;
+  var px=parseFloat(document.getElementById("gPosX").value)||0.3;
+  gate={x1:px, x2:px+lk, lebarKotor:lk, lebarBersih:+(dk+dn).toFixed(2), daunKiri:dk, daunKanan:dn, tinggi:tg, jenis:document.getElementById("gJenis").value, material:document.getElementById("gMaterial").value, engsel:document.getElementById("gEngsel").value, pos:px, bukaan:document.getElementById("gJenis").value};
+  // geser maksimal sesuai sisi dinding: X1 0 - (20 - lebar)
+  if(gate.x1<0) gate.x1=0;
+  if(gate.x2>20.4) gate.x2=20.4;
+  // update kolom gerbang posisi ikut gerbang
+  for(var i=0;i<koloms.length;i++){ if(koloms[i].nama.indexOf("Gerbang Kiri")>=0) koloms[i].x=gate.x1-0.2; if(koloms[i].nama.indexOf("Gerbang Kanan")>=0) koloms[i].x=gate.x2; }
+  if(autoSave) simpan(true);
+  renderPagar(); render();
+  alert("Gerbang disimpan ya, honey: "+lk+"m kotor - "+dk+" + "+dn+" - Tinggi "+tg+"m - "+gate.material);
+}
+function tambahTitik(){
+  pushHistory();
+  var jenis=document.getElementById("tJenis").value;
+  var pt={x:parseFloat(document.getElementById("tX").value)||0, y:parseFloat(document.getElementById("tY").value)||0, nama:document.getElementById("tNama").value||"Titik Baru", jenis:jenis};
+  if(jenis.indexOf("CCTV")>=0) titikCCTV.push(pt); else titikLampu.push(pt);
+  if(autoSave) simpan(true);
+  renderPagar(); render();
+  alert("Titik ditambah ya, honey: "+pt.nama+" - X "+pt.x+" Y "+pt.y+" - Kabel tentukan jalur.");
+}
+function openDoorPage(doorIdx){
+  var d=doors[doorIdx]; if(!d) return;
+  selectedDoor=doorIdx;
+  if((d.jenis||"").indexOf("Gerbang")>=0){
+    showPage("pagar");
+    // set gerbang editor ke pintu gerbang ini
+    try{ document.getElementById("gLebarKotor").value=(d.lebarCm||600)/100; document.getElementById("gTinggi").value=(d.tinggiCm||300)/100; }catch(e){}
+    alert("Gerbang diklik di 2D ya, honey - langsung ke Halaman 3 PAGAR + GERBANG. Geser / ketik custom di kiri.");
+  } else {
+    showPage("pintu");
+    try{ document.getElementById("dRuang").value=d.ruang; document.getElementById("dJenis").value=d.jenis; document.getElementById("dLebar").value=d.lebarCm; document.getElementById("dTinggi").value=d.tinggiCm; document.getElementById("dPos").value=d.pos||50; }catch(e){}
+    alert("Pintu diklik di 2D ya, honey - langsung ke Halaman 2 PINTU. Geser / ketik custom di kiri.");
+  }
 }
 function renderPagar(){
   document.getElementById("kolomCount").textContent=koloms.length+" kolom";
   var html="";
   for(var i=0;i<koloms.length;i++){
     var k=koloms[i];
-    html+="<div class='roomrow'><b>Kolom "+(i+1)+"</b><br><span>"+k.lebar+" x "+k.tebal+"cm - Tinggi "+k.tinggi+"m - Jarak "+k.jarak+"m</span></div>";
+    html+="<div class='roomrow "+(selectedKolom===i?"sel":"")+"' data-kolom='"+i+"'><b>"+(i+1)+". "+esc(k.nama)+"</b><br><span>X "+k.x+" - Y "+k.y+" - "+esc(k.sisi||"")+"<br>"+k.lebar+" x "+k.tebal+"cm - Tinggi "+k.tinggi+"m - Jarak "+k.jarak+"m<br>"+esc(k.material||"")+"<br>Fungsi: "+esc(k.fungsi||"")+(k.engsel?"<br><b>Engsel Las Behel</b>":"")+"</span><div style='margin-top:6px;display:flex;gap:6px'><button class='btn ghost small' data-pilih-kolom='"+i+"'>Pilih</button><button class='btn danger small' data-hapus-kolom='"+i+"'>Hapus</button></div></div>";
   }
   document.getElementById("kolomList").innerHTML=html||"<p class='mini'>Belum ada kolom.</p>";
+  var rows=document.querySelectorAll("[data-kolom]");
+  for(var ri=0;ri<rows.length;ri++){ (function(row){ row.addEventListener("click", function(){ pilihKolom(parseInt(row.getAttribute("data-kolom"),10)); }); })(rows[ri]); }
+  var btns=document.querySelectorAll("[data-hapus-kolom]");
+  for(var bi=0;bi<btns.length;bi++){ (function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); hapusKolom(parseInt(b.getAttribute("data-hapus-kolom"),10)); }); })(btns[bi]); }
+  var btns2=document.querySelectorAll("[data-pilih-kolom]");
+  for(var bi2=0;bi2<btns2.length;bi2++){ (function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); pilihKolom(parseInt(b.getAttribute("data-pilih-kolom"),10)); }); })(btns2[bi2]); }
+  var thtml="";
+  for(var ti=0;ti<titikLampu.length;ti++){ thtml+="<div class='roomrow'>💡 "+esc(titikLampu[ti].nama)+" - X "+titikLampu[ti].x+" Y "+titikLampu[ti].y+" - "+esc(titikLampu[ti].jenis)+" - Kabel: tentukan jalur ke Panel DC</div>"; }
+  for(var ci=0;ci<titikCCTV.length;ci++){ thtml+="<div class='roomrow'>📹 "+esc(titikCCTV[ci].nama)+" - X "+titikCCTV[ci].x+" Y "+titikCCTV[ci].y+" - "+esc(titikCCTV[ci].jenis)+" - Kabel: tentukan jalur ke DVR</div>"; }
+  document.getElementById("titikList").innerHTML=thtml||"<p class='mini'>Belum ada titik.</p>";
+  var g=gate;
+  document.getElementById("pagarDetail").innerHTML="<div class='warn'>GERBANG: X "+g.x1.toFixed(1)+" - "+g.x2.toFixed(1)+" = Lebar Kotor "+g.lebarKotor+"m - Bersih "+g.lebarBersih+"m - Daun Kiri "+g.daunKiri+"m + Daun Kanan "+g.daunKanan+"m - Tinggi "+g.tinggi+"m - "+esc(g.jenis)+" - "+esc(g.material)+" - "+esc(g.engsel)+"<br>DINDING 8m: X 6,2 - 14,2 - Dinding Bata Merah 1,2m + Railing Besi 1,8m = 3m - Kolom Kecil X 10 (13x13)<br>DINDING BATA: X 14,3 - 20,4 - Bata Merah 3m penuh - Kolom 30x30<br>KELILING: 100+100+20+20 = 240m - Bata Merah - Tinggi rata 3m - Jarak Kolom Besar 4m</div>";
   var svg=document.getElementById("pagarSvg");
-  if(svg){ svg.innerHTML="<rect x='2' y='10' width='4' height='18' fill='#9ca3af'/><rect x='42' y='8' width='16' height='20' fill='#ffcc00'/><text x='50' y='18' text-anchor='middle' font-size='3'>GATE 8M</text>"; }
+  if(svg){
+    var NS="http://www.w3.org/2000/svg";
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    function mk2(tag, attrs){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); return e; }
+    svg.appendChild(mk2("rect",{x:0,y:0,width:100,height:32,fill:"#070b11"}));
+    // scale X 0-21 -> 0-100
+    function sx(x){ return x/21*100; }
+    function sy(h){ return 28 - h/3*22; }
+    // tanah
+    svg.appendChild(mk2("rect",{x:0,y:28,width:100,height:4,fill:"#2a3648"}));
+    // kolom depan
+    for(var ki=0;ki<koloms.length;ki++){
+      var kk=koloms[ki];
+      if(kk.sisi && kk.sisi.indexOf("Depan")<0) continue;
+      var w = kk.lebar/100/21*100;
+      var h = kk.tinggi/3*22;
+      var r=mk2("rect",{x:sx(kk.x)-w/2,y:28-h,width:Math.max(w,1.2),height:h,fill:"#9ca3af",stroke:"#fff","stroke-width":".3"});
+      svg.appendChild(r);
+      var tt=mk2("text",{x:sx(kk.x),y:28-h-1,"font-size":2.2,fill:"#fff","text-anchor":"middle"});
+      tt.textContent=kk.nama.replace("Kolom ","").replace(" - X"," X");
+      svg.appendChild(tt);
+    }
+    // gerbang - 2 daun
+    var gx1=sx(g.x1), gx2=sx(g.x2);
+    svg.appendChild(mk2("rect",{x:gx1,y:sy(g.tinggi),width:gx2-gx1,height:28-sy(g.tinggi),fill:"#3a86ff",stroke:"#fff","stroke-width":".4"}));
+    var gt=mk2("text",{x:(gx1+gx2)/2,y:16,"font-size":3,fill:"#fff","text-anchor":"middle"});
+    gt.textContent="GERBANG BESI "+g.lebarKotor+"m - "+g.jenis;
+    svg.appendChild(gt);
+    // dinding 1.2m + railing 1.8m segment 6.2-14.2
+    var dx1=sx(6.2), dx2=sx(14.2);
+    svg.appendChild(mk2("rect",{x:dx1,y:sy(1.2),width:dx2-dx1,height:28-sy(1.2),fill:"#b45309",stroke:"#fff","stroke-width":".3"}));
+    for(var ri2=0;ri2<8;ri2++){ svg.appendChild(mk2("line",{x1:dx1+ri2*(dx2-dx1)/8,y1:sy(3),x2:dx1+ri2*(dx2-dx1)/8,y2:sy(1.2),stroke:"#00e5ff","stroke-width":".3"})); }
+    svg.appendChild(mk2("line",{x1:dx1,y1:sy(3),x2:dx2,y2:sy(3),stroke:"#00e5ff","stroke-width":".5"}));
+    var dt2=mk2("text",{x:(dx1+dx2)/2,y:20,"font-size":2.2,fill:"#fff","text-anchor":"middle"});
+    dt2.textContent="DINDING 1,2m + RAILING 1,8m = 3m";
+    svg.appendChild(dt2);
+    // dinding bata 14.3-20.4
+    var bx1=sx(14.3), bx2=sx(20.4);
+    svg.appendChild(mk2("rect",{x:bx1,y:sy(3),width:bx2-bx1,height:28-sy(3),fill:"#7f1d1d",stroke:"#fff","stroke-width":".3"}));
+    var bt=mk2("text",{x:(bx1+bx2)/2,y:16,"font-size":2.5,fill:"#fff","text-anchor":"middle"});
+    bt.textContent="BATA MERAH 3m";
+    svg.appendChild(bt);
+  }
 }
 function simpanLantai(){
   var nama=document.getElementById("lRuang").value;
@@ -763,7 +1005,7 @@ function renderDaftar(){
 }
 function simpan(silent){
   try{
-    localStorage.setItem("denah_20x100_v6", JSON.stringify({rooms:rooms,doors:doors,koloms:koloms,instalasis:instalasis,ataps:ataps}));
+    localStorage.setItem("denah_20x100_v8", JSON.stringify({rooms:rooms,doors:doors,koloms:koloms,instalasis:instalasis,ataps:ataps,gate:gate,titikLampu:titikLampu,titikCCTV:titikCCTV}));
     if(!silent){
       var el=document.getElementById("saveInfo");
       if(el) el.textContent="Tersimpan - "+new Date().toLocaleString("id-ID")+" - "+rooms.length+" ruangan";
@@ -772,10 +1014,10 @@ function simpan(silent){
   } catch(e){}
 }
 function downloadJSON(){
-  var blob=new Blob([JSON.stringify({rooms:rooms,doors:doors,koloms:koloms,instalasis:instalasis,ataps:ataps},null,2)],{type:"application/json"});
+  var blob=new Blob([JSON.stringify({rooms:rooms,doors:doors,koloms:koloms,instalasis:instalasis,ataps:ataps,gate:gate,titikLampu:titikLampu,titikCCTV:titikCCTV},null,2)],{type:"application/json"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download="denah-20x100-v6.json";
+  a.download="denah-20x100-v8.json";
   a.click();
 }
 function exportCSV(){
@@ -793,7 +1035,7 @@ function exportCSV(){
   var blob=new Blob([csv],{type:"text/csv"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download="denah-20x100-v6.csv";
+  a.download="denah-20x100-v8.csv";
   a.click();
 }
 function copySheets(){
@@ -826,7 +1068,7 @@ function importJSON(){
 }
 function showCtx(x, y, roomIdx){
   var menu=document.getElementById("ctxMenu");
-  document.getElementById("ctxTitle").textContent="MENU KONTROL - "+currentPage.toUpperCase()+" - KLIK KANAN";
+  var _titles={denah:"MENU DENAH - KLIK KANAN - Tambah / Geser Ruangan / Pintu / Keep & Save", pintu:"MENU PINTU - KLIK KANAN - Tambah / Geser Pintu / Ke Gerbang", pagar:"MENU PAGAR + GERBANG - KLIK KANAN - Gerbang / Kolom / Lampu / CCTV", lantai:"MENU LANTAI - KLIK KANAN - Lantai / Dag / Sloof", instalasi:"MENU INSTALASI - KLIK KANAN - Pipa / Kabel / Titik", atap:"MENU ATAP - KLIK KANAN - Atap / Talang", daftar:"MENU DAFTAR & SAVE - KLIK KANAN - Save / Export / Undo / Redo"}; document.getElementById("ctxTitle").textContent=_titles[currentPage]||("MENU KONTROL - "+currentPage.toUpperCase()+" - KLIK KANAN");
   if(typeof roomIdx==="number"){
     selected=roomIdx;
     render();
@@ -845,7 +1087,7 @@ function hideCtx(){
 }
 function ctxAction(act){
   hideCtx();
-  if(act==="tambah") tambahRuangan();
+  if(act==="keep") keepAndSave(); else if(act==="undo") undoLast(); else if(act==="redo") redoLast(); else if(act==="pintu-page"){ if(selectedDoor!==null && doors[selectedDoor] && doors[selectedDoor].jenis.indexOf('Gerbang')>=0) showPage('pagar'); else showPage('pintu'); } else if(act==="pintu-geser"){ if(selectedDoor!==null){ alert("Pintu terpilih: geser dengan drag di denah, atau ubah slider Posisi di Halaman 2 Pintu, honey. Klik pintu-nya dulu lalu geser."); } else { toggleModePintu(); alert("MODE PINTU ON ya, honey. Klik dinding tebal cyan buat nempel pintu, klik pintu buat geser."); } } else if(act==="tambah") tambahRuangan();
   else if(act==="ubah") updateRuangan();
   else if(act==="pintu") toggleModePintu();
   else if(act==="mode3d") toggleMode();
@@ -881,12 +1123,24 @@ function init(){
   document.getElementById("btnZoomIn").addEventListener("click", function(){ zoom(1.2); });
   document.getElementById("btnZoomOut").addEventListener("click", function(){ zoom(0.8); });
   document.getElementById("btnFullscreen").addEventListener("click", goFullscreen);
+  document.getElementById("btnKeepSave").addEventListener("click", keepAndSave);
+  document.getElementById("btnUndo").addEventListener("click", undoLast);
+  document.getElementById("chkAutoSave").addEventListener("change", function(e){ autoSave=e.target.checked; });
+  document.addEventListener("fullscreenchange", function(){ var m=document.getElementById("ctxMenu"); if(m) m.style.zIndex="2147483647"; });
   document.getElementById("btnCtxHelp").addEventListener("click", function(e){ showCtx(e.clientX||200, e.clientY||100); });
   document.getElementById("btnPresetRumah").addEventListener("click", function(){ presetItems("rumah"); });
   document.getElementById("btnPresetPabrik").addEventListener("click", function(){ presetItems("pabrik"); });
   document.getElementById("btnPresetGen").addEventListener("click", function(){ presetItems("generator"); });
   document.getElementById("btnTambahPintu").addEventListener("click", tambahPintu);
   document.getElementById("btnTambahKolom").addEventListener("click", tambahKolom);
+  document.getElementById("btnSimpanGerbang").addEventListener("click", simpanGerbang);
+  document.getElementById("btnUndoPagar").addEventListener("click", undoLast);
+  document.getElementById("btnRedoPagar").addEventListener("click", redoLast);
+  document.getElementById("btnHapusKolomTerpilih").addEventListener("click", function(){ if(selectedKolom!==null) hapusKolom(selectedKolom); else alert("Pilih kolom dulu ya, honey. Klik kolom di daftar."); });
+  document.getElementById("btnTambahTitik").addEventListener("click", tambahTitik);
+  document.getElementById("btnRedo").addEventListener("click", redoLast);
+  document.getElementById("gPosSlider").addEventListener("input", function(e){ var v=parseFloat(e.target.value)/100; document.getElementById("gPosX").value=v; document.getElementById("gPosLabel").textContent="Geser Gerbang: X "+v.toFixed(1)+"m - geser slider / ketik X1 di atas - Maksimal X "+(20.4 - (parseFloat(document.getElementById("gLebarKotor").value)||6.2)).toFixed(1)+"m"; });
+  document.getElementById("kPreset").addEventListener("change", function(e){ var v=e.target.value; if(v==="30x30"){ document.getElementById("kLebar").value=30; document.getElementById("kTebal").value=30; } else if(v==="25x25"){ document.getElementById("kLebar").value=25; document.getElementById("kTebal").value=25; } else if(v==="20x20"){ document.getElementById("kLebar").value=20; document.getElementById("kTebal").value=20; } else if(v==="13x13"){ document.getElementById("kLebar").value=13; document.getElementById("kTebal").value=13; } });
   document.getElementById("btnSimpanLantai").addEventListener("click", simpanLantai);
   document.getElementById("btnTambahInstalasi").addEventListener("click", tambahInstalasi);
   document.getElementById("btnSimpanAtap").addEventListener("click", simpanAtap);
@@ -929,11 +1183,11 @@ function init(){
     if(e.key==="F2"){ e.preventDefault(); showCtx(200, 100); }
   });
   try{
-    var s=localStorage.getItem("denah_20x100_v6");
+    var s=localStorage.getItem("denah_20x100_v8")||localStorage.getItem("denah_20x100_v6");
     if(s){
       var d=JSON.parse(s);
       if(d && d.rooms && d.rooms.length){
-        rooms=d.rooms; doors=d.doors||[]; koloms=d.koloms||[]; instalasis=d.instalasis||[]; ataps=d.ataps||{};
+        rooms=d.rooms; doors=d.doors||[]; koloms=d.koloms||[]; instalasis=d.instalasis||[]; ataps=d.ataps||{}; gate=d.gate||gate; titikLampu=d.titikLampu||titikLampu; titikCCTV=d.titikCCTV||titikCCTV;
       } else {
         rooms=JSON.parse(JSON.stringify(DEFAULTS));
         doors=JSON.parse(JSON.stringify(DEFAULT_DOORS));
@@ -946,6 +1200,7 @@ function init(){
     rooms=JSON.parse(JSON.stringify(DEFAULTS));
     doors=JSON.parse(JSON.stringify(DEFAULT_DOORS));
   }
+  if(!koloms || !koloms.length){ koloms=JSON.parse(JSON.stringify(DEFAULT_KOLOMS_V8)); }
   if(!rooms || !rooms.length){
     rooms=JSON.parse(JSON.stringify(DEFAULTS));
     doors=JSON.parse(JSON.stringify(DEFAULT_DOORS));
