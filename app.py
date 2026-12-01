@@ -1,4 +1,4 @@
-# app.py V5 - Koordinat Baru Kamu + Pintu Klik Dinding + Lantai Tampil + Dag/Sloof
+# app.py V7 - Koordinat Baru Kamu + Pintu Klik Dinding + Lantai Tampil + Dag/Sloof
 # Jalankan: streamlit run app.py
 import streamlit as st
 import pandas as pd
@@ -6,14 +6,14 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 import json
 
-st.set_page_config(page_title="Denah 20x100 V5 - Koordinat Baru", layout="wide")
-st.title("DENAH KERJA V5 - 20 x 100 = 2000m2 - Koordinat Baru Kamu")
-st.caption("UPDATE HARI INI V5 - X ke X = Lebar 0-20 As Tengah / Pinggir Luar. Y ke Y = Panjang 0-100. Koridor & Produksi = ZONA INDUK. Ruang Bebas = Dasar +2m Tower. Tinggi: 3.9m depan, 3m belakang.")
+st.set_page_config(page_title="Denah 20x100 V7 - Koordinat Baru", layout="wide")
+st.title("DENAH KERJA V7 - 20 x 100 = 2000m2 - Koordinat Baru Kamu")
+st.caption("V7 - Fullscreen Klik Kanan + Pintu Geser + Gerbang Besi + Koridor Tanpa Dinding Sendiri + Bak Kolam 60cm - UPDATE HARI INI V7 - X ke X = Lebar 0-20 As Tengah / Pinggir Luar. Y ke Y = Panjang 0-100. Koridor & Produksi = ZONA INDUK. Ruang Bebas = Dasar +2m Tower. Tinggi: 3.9m depan, 3m belakang.")
 
 DEFAULTS = [
     {"nama": 'Halaman Depan (Carpark+Taman)', "level": 'dasar', "x1": 0, "x2": 20, "y1": 0, "y2": 10, "warna": '#ffffff', "fungsi": 'Halaman / Taman / Carpark', "dinding": 'Tanpa dinding - terbuka', "tinggi": 0, "lantai": 'Tanah + Coneblock / Paving Block', "jmlLt": "1", "items": 'Mangga - berbuah; Rambutan - berbuah; Jambu Air - berbuah; Belimbing - berbuah; Jeruk - berbuah; Bougenville - berbunga; Melati - berbunga; Kamboja - berbunga; Pucuk Merah - penghijauan', "dag": '-', "sloof": '-', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
     {"nama": 'Parkir Motor', "level": 'dasar', "x1": 0, "x2": 6, "y1": 10, "y2": 22, "warna": '#2ecc71', "fungsi": 'Parkir Motor', "dinding": 'Tanpa dinding - terbuka', "tinggi": 2.5, "lantai": 'Tanah + Coneblock / Paving Block', "jmlLt": "1", "items": 'Coneblock / Paving Block; Marka parkir motor; Kanopi ringan; Lampu DC', "dag": '-', "sloof": '-', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
-    {"nama": 'Koridor, Storage & Pelangian', "level": 'dasar', "x1": 6, "x2": 20, "y1": 10, "y2": 52, "warna": '#ffcc00', "fungsi": 'Zona Induk - Koridor + Storage + Pelangian', "dinding": 'Hebel 7cm + Plester 1,5+1,5 = 10cm', "tinggi": 3.9, "lantai": 'Cor / Plester Semen+Pasir+Acian', "jmlLt": "1", "items": 'Rak storage; Tali rapiah; Plastik pelapis meja; Troli; Area pelangian - jemur setengah kering', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": True},
+    {"nama": 'Koridor, Storage & Pelangian', "level": 'dasar', "x1": 6, "x2": 20, "y1": 10, "y2": 52, "warna": '#ffcc00', "fungsi": 'Zona Induk - Koridor + Storage + Pelangian', "dinding": 'Tanpa dinding sendiri - dapat dinding dari ruangan berbatasan (As Tengah bersama)', "tinggi": 3.9, "lantai": 'Cor / Plester Semen+Pasir+Acian', "jmlLt": "1", "items": 'Rak storage; Tali rapiah; Plastik pelapis meja; Troli; Area pelangian - jemur setengah kering', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": True},
     {"nama": 'Ruang Kantor', "level": 'dasar', "x1": 10, "x2": 14, "y1": 10, "y2": 16, "warna": '#3a86ff', "fungsi": 'Kantor / Admin', "dinding": 'Hebel 7cm + Plester 1,5+1,5 = 10cm', "tinggi": 3.9, "lantai": 'Keramik', "jmlLt": "1", "items": 'Meja kantor; Kursi kantor; Lemari besi - seperti brankas; Lemari etalase; White board; Komputer / Laptop; Printer; Lemari arsip; AC / Kipas; Lampu DC', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
     {"nama": 'Ruang Kamar', "level": 'dasar', "x1": 10, "x2": 14, "y1": 16, "y2": 22, "warna": '#3a86ff', "fungsi": 'Kamar Tidur', "dinding": 'Hebel 7cm + Plester 1,5+1,5 = 10cm', "tinggi": 3.9, "lantai": 'Keramik', "jmlLt": "1", "items": 'Tempat tidur + Kasur; Bantal + Guling; Selimut / Bed cover; Lemari pakaian; Meja rias + Cermin; Lampu tidur; Kipas / AC; Gantungan baju; Meja kecil; Keset', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
     {"nama": 'Gudang Serba Guna', "level": 'dasar', "x1": 10, "x2": 14, "y1": 22, "y2": 26, "warna": '#ffcc00', "fungsi": 'Gudang Serba Guna + Admin Gudang', "dinding": 'Hebel 7cm + Plester 1,5+1,5 = 10cm', "tinggi": 3.9, "lantai": 'Cor / Plester Semen+Pasir+Acian', "jmlLt": "1", "items": 'Plastik tipis pelapis meja canting; Tali rapiah; Sepatu bot; Sarung tangan karet; Masker; Meja operator / kepala gudang; Kursi admin; Rak alat; Buku catatan stok; Lampu DC', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
@@ -29,7 +29,7 @@ DEFAULTS = [
     {"nama": 'Ruang Jemur Terbuka', "level": 'dasar', "x1": 0, "x2": 14, "y1": 68, "y2": 100, "warna": '#2ecc71', "fungsi": 'Jemur Terbuka', "dinding": 'Tanpa dinding - terbuka', "tinggi": 3, "lantai": 'Tanah + Coneblock / Paving Block', "jmlLt": "1", "items": 'Gawangan jemur; Tali jemur; Pagar 1,5m; Kanopi parsial', "dag": '-', "sloof": '-', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
     {"nama": 'Ruang Jemur Tertutup', "level": 'dasar', "x1": 14, "x2": 20, "y1": 68, "y2": 100, "warna": '#2ecc71', "fungsi": 'Jemur Tertutup', "dinding": 'Hebel 7cm + Plester 1,5+1,5 = 10cm', "tinggi": 3, "lantai": 'Cor / Plester Semen+Pasir+Acian', "jmlLt": "1", "items": 'Gawangan dalam; Kipas / Blower; Lampu pemanas; Rak jemur', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
     {"nama": 'Lab QC', "level": 'dasar', "x1": 14, "x2": 20, "y1": 34, "y2": 40, "warna": '#9d4edd', "fungsi": 'Lab QC', "dinding": 'Hebel 7cm + Plester 1,5+1,5 = 10cm', "tinggi": 3, "lantai": 'Keramik', "jmlLt": "1", "items": 'Meja lab; Mikroskop / Loupe; Timbangan kecil; Rak contoh batik; Lemari contoh', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
-    {"nama": 'Ruang Sarian Bersih', "level": 'dasar', "x1": 0, "x2": 12, "y1": 48, "y2": 52, "warna": '#9d4edd', "fungsi": 'Sarian Bersih', "dinding": 'Hebel 7cm + Plester 1,5+1,5 = 10cm', "tinggi": 3, "lantai": 'Keramik', "jmlLt": "1", "items": 'Bak sarian; Selang air bersih; Rak sarian; Ember', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
+    {"nama": 'Ruang Sarian Bersih', "level": 'dasar', "x1": 0, "x2": 12, "y1": 48, "y2": 52, "warna": '#9d4edd', "fungsi": 'Sarian Bersih', "dinding": 'Dinding Bak Kolam 60cm - Bata + Beton + Plester + Waterproofing - Jambangan Bak Air Bersih', "tinggi": 3, "lantai": 'Keramik', "jmlLt": "1", "items": 'Bak sarian; Selang air bersih; Rak sarian; Ember', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
     {"nama": 'Lab pewarnaan', "level": 'dasar', "x1": 16, "x2": 20, "y1": 46, "y2": 52, "warna": '#9d4edd', "fungsi": 'Lab QC', "dinding": 'Hebel 7cm + Plester 1,5+1,5 = 10cm', "tinggi": 3, "lantai": 'Keramik', "jmlLt": "1", "items": 'Meja lab; Mikroskop / Loupe; Timbangan kecil; Rak contoh batik; Lemari contoh', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
     {"nama": 'dag 2m tower kettel & generator', "level": 'dasar', "x1": 4, "x2": 8, "y1": 52, "y2": 57, "warna": '#ff6b35', "fungsi": 'Medium Furnace - Tungku', "dinding": 'Bata Merah 8-10cm + Plester = 13cm', "tinggi": 3, "lantai": 'Cor / Plester Semen+Pasir+Acian', "jmlLt": "1", "items": 'Tungku sedang; Kuali sedang; Kayu bakar; Cerobong; Dag 2m Tower - Platform Kettel', "dag": 'Dag 2m - 15cm K225', "sloof": '20x30 - K225', "elevasi": 'Dasar +2.00m - Tower', "isParent": False},
     {"nama": 'Produksi Pewarnaan waterglose', "level": 'dasar', "x1": 0, "x2": 6, "y1": 52, "y2": 64, "warna": '#00e5ff', "fungsi": 'Pewarnaan & Cuci', "dinding": 'Hebel 10cm + Plester = 14cm', "tinggi": 3, "lantai": 'Cor Kasar - tidak licin', "jmlLt": "1", "items": 'Bak pewarna naphthol - 6x meja 1,5m (3 pasang); Bak cuci; Ember pewarna; Sarung tangan karet; Sepatu bot; Selang air', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
@@ -91,13 +91,13 @@ with tab_pintu:
     with c1:
         ruang = st.selectbox("Pilih ruangan", [r["nama"] for r in rooms] or ["-"])
         dinding = st.selectbox("Dinding mana? - sisi garis tepian", ["Depan (Y1)", "Belakang (Y2)", "Kiri (X1)", "Kanan (X2)"])
-        jenis = st.selectbox("Jenis", ["Pintu Utama", "Pintu Kamar", "Pintu Garasi", "Jendela", "Boven (ventilasi atas)"])
+        jenis = st.selectbox("Jenis", ["Pintu Gerbang Besi", "Pintu Utama", "Pintu Kamar", "Pintu Garasi - Besi", "Pintu Besi", "Jendela", "Boven (ventilasi atas)"])
         pos = st.slider("Posisi di dinding (%) - dari ujung dinding", 10, 90, 50)
     with c2:
         lebar = st.number_input("Lebar (cm)", 40, 600, 90)
         tinggi = st.number_input("Tinggi (cm)", 40, 300, 210)
-        kusenMat = st.selectbox("Kusen / Rangka", ["Kayu", "Aluminium"])
-        daunMat = st.selectbox("Daun Pintu", ["Kayu", "Aluminium", "Kaca + Aluminium"])
+        kusenMat = st.selectbox("Kusen / Rangka", ["Besi - Gerbang / Luar", "Kayu", "Aluminium"])
+        daunMat = st.selectbox("Daun Pintu", ["Besi - Gerbang / Luar", "Kayu", "Aluminium", "Kaca + Aluminium"])
         kusenLebar = st.selectbox("Kusen Lebar (cm)", [13, 14])
         bukaan = st.selectbox("Bukaan", ["Ayun (Swing)", "Geser (Sliding)", "Rolling"])
     if st.button("TAMBAH PINTU / JENDELA - ke sisi dinding itu"):
@@ -150,12 +150,12 @@ with tab_daftar:
     for r in rooms:
         w = r["x2"]-r["x1"]; h = r["y2"]-r["y1"]
         pc = len([d for d in st.session_state.doors if d["ruang"]==r["nama"]])
-        t = 0.10 if "10cm" in r.get("dinding","") else 0.13 if "13cm" in r.get("dinding","") else 0.14 if "14cm" in r.get("dinding","") else 0
+        t = 0.60 if "60cm" in r.get("dinding","") else 0 if "Tanpa dinding sendiri" in r.get("dinding","") else 0.10 if "10cm" in r.get("dinding","") else 0.13 if "13cm" in r.get("dinding","") else 0.14 if "14cm" in r.get("dinding","") else 0
         bw = max(0, w - ((t if r["x1"]==0 else t/2) + (t if r["x2"]==20 else t/2)))
         bh = max(0, h - ((t if r["y1"]==0 else t/2) + (t if r["y2"]==100 else t/2)))
         rows.append({"Nama": r["nama"], "Level": r.get("level","dasar"), "X1": r["x1"], "X2": r["x2"], "Y1": r["y1"], "Y2": r["y2"], "Lebar As": w, "Panjang As": h, "Luas As_m2": w*h, "Lebar Bersih": round(bw,2), "Panjang Bersih": round(bh,2), "Luas Bersih_m2": round(bw*bh,2), "Fungsi": r.get("fungsi",""), "Dinding": r.get("dinding",""), "Tinggi_m": r.get("tinggi",3.4), "Lantai": r.get("lantai",""), "Elevasi": r.get("elevasi",""), "Dag": r.get("dag",""), "Sloof": r.get("sloof",""), "Isi": r.get("items",""), "Pintu": pc})
     df = pd.DataFrame(rows)
     st.dataframe(df, use_container_width=True)
-    st.download_button("Download CSV Denah V5", df.to_csv(index=False), "denah-20x100-v5.csv", "text/csv")
-    st.download_button("Download JSON V5", json.dumps({"rooms": rooms, "doors": st.session_state.doors, "instalasis": st.session_state.instalasis}, indent=2), "denah-20x100-v5.json", "application/json")
+    st.download_button("Download CSV Denah V7", df.to_csv(index=False), "denah-20x100-v7.csv", "text/csv")
+    st.download_button("Download JSON V7", json.dumps({"rooms": rooms, "doors": st.session_state.doors, "instalasis": st.session_state.instalasis}, indent=2), "denah-20x100-v7.json", "application/json")
     st.markdown("**Catatan:** Halaman Depan tanaman: 5 berbuah (Mangga, Rambutan, Jambu Air, Belimbing, Jeruk) + 3 berbunga (Bougenville, Melati, Kamboja) + Pucuk Merah. Total 9 jenis, honey. Parkir Motor: Tanah + Coneblock / Paving Block.")
