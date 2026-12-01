@@ -1,4 +1,4 @@
-# app.py V10 - Koordinat Baru Kamu + Pintu Klik Dinding + Lantai Tampil + Dag/Sloof
+# app.py V9 - Koordinat Baru Kamu + Pintu Klik Dinding + Lantai Tampil + Dag/Sloof
 # Jalankan: streamlit run app.py
 import streamlit as st
 import pandas as pd
@@ -6,9 +6,9 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 import json
 
-st.set_page_config(page_title="Denah 20x100 V10 - Koordinat Baru", layout="wide")
-st.title("DENAH KERJA V10 - 20 x 100 = 2000m2 - Koordinat Baru Kamu")
-st.caption("V10 - Fullscreen Klik Kanan + Pintu Geser + Gerbang Besi + Koridor Tanpa Dinding Sendiri + Bak Kolam 60cm - UPDATE HARI INI V10 - X ke X = Lebar 0-20 As Tengah / Pinggir Luar. Y ke Y = Panjang 0-100. Koridor & Produksi = ZONA INDUK. Ruang Bebas = Dasar +2m Tower. Tinggi: 3.9m depan, 3m belakang.")
+st.set_page_config(page_title="Denah 20x100 V9 - Koordinat Baru", layout="wide")
+st.title("DENAH KERJA V9 - 20 x 100 = 2000m2 - Koordinat Baru Kamu")
+st.caption("V9 - Fullscreen Klik Kanan + Pintu Geser + Gerbang Besi + Koridor Tanpa Dinding Sendiri + Bak Kolam 60cm - UPDATE HARI INI V9 - X ke X = Lebar 0-20 As Tengah / Pinggir Luar. Y ke Y = Panjang 0-100. Koridor & Produksi = ZONA INDUK. Ruang Bebas = Dasar +2m Tower. Tinggi: 3.9m depan, 3m belakang.")
 
 DEFAULTS = [
     {"nama": 'Halaman Depan (Carpark+Taman)', "level": 'dasar', "x1": 0, "x2": 20, "y1": 0, "y2": 10, "warna": '#ffffff', "fungsi": 'Halaman / Taman / Carpark', "dinding": 'Dinding Tepian - Pagar Keliling Bata Merah 3m - Hanya Tepian, Bisa Insert Pintu', "tinggi": 0, "lantai": 'Tanah + Coneblock / Paving Block', "jmlLt": "1", "items": 'Mangga - berbuah; Rambutan - berbuah; Jambu Air - berbuah; Belimbing - berbuah; Jeruk - berbuah; Bougenville - berbunga; Melati - berbunga; Kamboja - berbunga; Pucuk Merah - penghijauan', "dag": '-', "sloof": '-', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
@@ -113,7 +113,7 @@ with tab_pintu:
 
 with tab_pagar:
     st.subheader("Pagar & Gerbang & Kolom Cor")
-    st.info("V10 3D ARSITEKTUR ISOMETRIK: Dinding berdiri sesuai tinggi, koridor hanya tepian, ruang terbuka dinding tepian saja, pintu bolong, full lahan. V10 FIX: Undo/Redo + Bersihkan Pintu beneran bersih + Gate Sync Denah<->Pagar + 3D Full Lahan + Dinding Tepian. V10 PAGAR: Depan Y=0: Kolom X 0,1 (30x30 engsel las) - Gerbang 6m kotor Swing sepasang Besi Holo/Behel - Kolom X 6,2 (30x30) - Pagar 8m dinding 1,2m + railing 1,8m = 3m - Kolom kecil X 10 (13x13) - Kolom X 14,3 (30x30) - Dinding Bata Merah 3m - Kolom X 20,4 (30x30). Keliling 240m Bata Merah, tinggi rata 3m. Jarak kolom besar 4m. Kolom 30/25/20/13 custom, tinggi 1-6m ketik, jarak custom, undo/redo.")
+    st.info("V9 FIX: Undo/Redo + Bersihkan Pintu beneran bersih + Gate Sync Denah<->Pagar + 3D Full Lahan + Dinding Tepian. V9 PAGAR: Depan Y=0: Kolom X 0,1 (30x30 engsel las) - Gerbang 6m kotor Swing sepasang Besi Holo/Behel - Kolom X 6,2 (30x30) - Pagar 8m dinding 1,2m + railing 1,8m = 3m - Kolom kecil X 10 (13x13) - Kolom X 14,3 (30x30) - Dinding Bata Merah 3m - Kolom X 20,4 (30x30). Keliling 240m Bata Merah, tinggi rata 3m. Jarak kolom besar 4m. Kolom 30/25/20/13 custom, tinggi 1-6m ketik, jarak custom, undo/redo.")
     st.write("Gerbang selalu Besi Holo / Behel, engsel dilas ke behel dalam cor kolom. Titik Lampu + CCTV hanya tentukan titik + kabel. Klik pintu di 2D = auto ke Halaman Pintu, klik gerbang = auto ke Halaman Pagar + Gerbang.")
 
 with tab_lantai:
@@ -160,6 +160,6 @@ with tab_daftar:
         rows.append({"Nama": r["nama"], "Level": r.get("level","dasar"), "X1": r["x1"], "X2": r["x2"], "Y1": r["y1"], "Y2": r["y2"], "Lebar As": w, "Panjang As": h, "Luas As_m2": w*h, "Lebar Bersih": round(bw,2), "Panjang Bersih": round(bh,2), "Luas Bersih_m2": round(bw*bh,2), "Fungsi": r.get("fungsi",""), "Dinding": r.get("dinding",""), "Tinggi_m": r.get("tinggi",3.4), "Lantai": r.get("lantai",""), "Elevasi": r.get("elevasi",""), "Dag": r.get("dag",""), "Sloof": r.get("sloof",""), "Isi": r.get("items",""), "Pintu": pc})
     df = pd.DataFrame(rows)
     st.dataframe(df, use_container_width=True)
-    st.download_button("Download CSV Denah V10", df.to_csv(index=False), "denah-20x100-v10.csv", "text/csv")
-    st.download_button("Download JSON V10", json.dumps({"rooms": rooms, "doors": st.session_state.doors, "instalasis": st.session_state.instalasis}, indent=2), "denah-20x100-v10.json", "application/json")
+    st.download_button("Download CSV Denah V9", df.to_csv(index=False), "denah-20x100-v9.csv", "text/csv")
+    st.download_button("Download JSON V9", json.dumps({"rooms": rooms, "doors": st.session_state.doors, "instalasis": st.session_state.instalasis}, indent=2), "denah-20x100-v9.json", "application/json")
     st.markdown("**Catatan:** Halaman Depan tanaman: 5 berbuah (Mangga, Rambutan, Jambu Air, Belimbing, Jeruk) + 3 berbunga (Bougenville, Melati, Kamboja) + Pucuk Merah. Total 9 jenis, honey. Parkir Motor: Tanah + Coneblock / Paving Block.")
