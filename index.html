@@ -88,7 +88,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border-bottom:1px
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="btnTambah">+ TAMBAH</button><button class="btn ghost" id="btnUbah">UBAH YANG DIPILIH</button><button class="btn danger" id="btnHapusRuangan">HAPUS RUANGAN DIPILIH</button><button class="btn" id="btnAdakanDinding">ADAKAN DINDING - Otomatis Tampil</button><button class="btn ghost" id="btnHapusDinding">HAPUS DINDING - Jadi Terbuka</button><button class="btn ghost" id="btnPerbaikiPintu">PERBAIKI LETAK PINTU - Pilih Pintu</button><button class="btn" id="btnMuatTabelBaru">MUAT TABEL BARU - 25 RUANGAN</button><button class="btn ghost" id="btnResetData">RESET KE DATA HARI INI</button></div>
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="btnGo3D">3D ARSITEKTUR - FULL LAHAN - AKTIF</button><button class="btn ghost" id="btnGo2D">2D TOP VIEW - DENAH SEDIKALA</button></div>
     </div>
-    <div class="card"><h3>DAFTAR RUANGAN - KLIK KIRI = PILIH</h3><input id="cari" placeholder="Cari ruangan..."><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost small" id="btnMuatAwal">Muat Data Hari Ini</button><button class="btn ghost small" id="btnKosongkan">Kosongkan</button></div><div id="list"></div></div>
+    <div class="card"><h3>DAFTAR RUANGAN - KLIK KIRI = PILIH</h3><input id="cari" placeholder="Cari ruangan..."><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost small" id="btnMuatAwal">Muat Data Hari Ini</button><button class="btn ghost small" id="btnKosongkan">Kosongkan</button><button class="btn danger small" id="btnResetAwal" title="Hapus save lama yang rusak dan balik ke 25 ruangan awal">RESET 25 RUANGAN AWAL</button></div><div id="list"></div></div>
   </div>
   <div class="center">
     <div class="toolbar">
@@ -1600,7 +1600,7 @@ function renderDaftar(){
 }
 function simpan(silent){
   try{
-    localStorage.setItem("denah_20x100_v12_mep", JSON.stringify({rooms:rooms,doors:doors,koloms:koloms,instalasis:instalasis,ataps:ataps,gate:gate,titikLampu:titikLampu,titikCCTV:titikCCTV}));
+    localStorage.setItem("denah_20x100_v13_reset", JSON.stringify({rooms:rooms,doors:doors,koloms:koloms,instalasis:instalasis,ataps:ataps,gate:gate,titikLampu:titikLampu,titikCCTV:titikCCTV}));
     if(!silent){
       var el=document.getElementById("saveInfo");
       if(el) el.textContent="Tersimpan - "+new Date().toLocaleString("id-ID")+" - "+rooms.length+" ruangan";
@@ -1886,6 +1886,7 @@ function init(){
   document.getElementById("btnTambahInstalasi").addEventListener("click", tambahInstalasi);
   document.getElementById("btnSimpanAtap").addEventListener("click", simpanAtap);
   document.getElementById("btnSimpan").addEventListener("click", function(){ simpan(false); });
+  var rb=document.getElementById("btnResetAwal"); if(rb){ rb.addEventListener("click", resetToDefaults); }
   document.getElementById("btnDownloadJSON").addEventListener("click", downloadJSON);
   document.getElementById("btnExportCSV").addEventListener("click", exportCSV);
   document.getElementById("btnCopySheets").addEventListener("click", copySheets);
@@ -1949,11 +1950,28 @@ function init(){
     if(e.key==="Escape") hideCtx();
     if(e.key==="F2"){ e.preventDefault(); showCtx(200, 100); }
   });
+  function resetToDefaults(){
+    if(!confirm("RESET ke 25 ruangan awal? Save lama yang 3 carpark itu akan dihapus dan diganti denah awal yang benar. Lanjut?")) return;
+    try{ localStorage.removeItem("denah_20x100_v13_reset"); localStorage.removeItem("denah_20x100_v12_mep"); }catch(e){}
+    rooms=JSON.parse(JSON.stringify(DEFAULTS));
+    doors=JSON.parse(JSON.stringify(DEFAULT_DOORS));
+    koloms=JSON.parse(JSON.stringify(DEFAULT_KOLOMS_V8));
+    if(typeof simpan==='function'){ try{ simpan(true); }catch(e){} }
+    render(); renderPintu(); if(typeof renderPagar==='function') renderPagar(); renderLantai(); renderInstalasi(); renderAtap(); updateAuto();
+    alert("Sudah balik ke 25 ruangan awal. Jangan klik Kosongkan lalu tambah carpark manual lagi - carpark sudah ada di Halaman Depan.");
+  }
+  function isCorruptedSave(arr){
+    if(!arr || arr.length<10) return true;
+    var first = (arr[0] && arr[0].nama) || "";
+    var same = 0; for(var i=0;i<arr.length;i++){ if(arr[i] && arr[i].nama===first) same++; }
+    if(same===arr.length) return true; // semua nama sama = duplikat carpark
+    return false;
+  }
   try{
-    var s=localStorage.getItem("denah_20x100_v12_mep"); // V11: cuma key baru, honey - biar tabel baru yang kepakai, bukan tabel lama
+    var s=localStorage.getItem("denah_20x100_v13_reset"); // V11: cuma key baru, honey - biar tabel baru yang kepakai, bukan tabel lama
     if(s){
       var d=JSON.parse(s);
-      if(d && d.rooms && d.rooms.length){
+      if(d && d.rooms && d.rooms.length && !isCorruptedSave(d.rooms)){
         rooms=d.rooms; doors=d.doors||[]; koloms=d.koloms||[]; instalasis=d.instalasis||[]; ataps=d.ataps||{}; gate=d.gate||gate; titikLampu=d.titikLampu||titikLampu; titikCCTV=d.titikCCTV||titikCCTV;
       } else {
         rooms=JSON.parse(JSON.stringify(DEFAULTS));
