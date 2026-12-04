@@ -10,6 +10,37 @@ st.set_page_config(page_title="Denah 20x100 V12 STRUKTUR + MEP - 25 RUANGAN + ME
 st.title("DENAH KERJA V12 STRUKTUR + MEP - 25 RUANGAN + MEP - 20 x 100 = 2000m2 - Koordinat Baru Kamu")
 st.caption("V12 STRUKTUR + MEP - 25 RUANGAN + MEP - Fullscreen Klik Kanan + Pintu Geser + Gerbang Besi + Koridor Tanpa Dinding Sendiri + Bak Kolam 60cm - UPDATE HARI INI V12 STRUKTUR + MEP - 25 RUANGAN + MEP - X ke X = Lebar 0-20 As Tengah / Pinggir Luar. Y ke Y = Panjang 0-100. Koridor & Produksi = ZONA INDUK. Ruang Bebas = Dasar +2m Tower. Tinggi: 3.9m depan, 3m belakang.")
 
+
+# MEP_BY_ROOM - isi untuk kolom ???? di tabel: Kolom, Sloof/Balok, DC, PLN, Kettel, Mikro/CCTV, IPAL
+# Aturan: Luar/Pagar = Bata Merah 13cm, Dalam = Hebel 10cm, Kolom 30x30 tiap 4m, Sloof 20x30 K225
+MEP_BY_ROOM = {
+    "Halaman Depan (Carpark+Taman)": {"kolom": "30x30 - Kolom Pagar", "sloof_balok": "-", "dc": "Lampu DC + CCTV", "pln": "-", "kettel": "-", "mikro_cctv": "CCTV 1 - Gerbang", "ipal": "Got Hujan 60x35cm"},
+    "Parkir Motor": {"kolom": "30x30 tiap 4m", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "-", "kettel": "-", "mikro_cctv": "CCTV 1", "ipal": "Got Hujan 60x35cm"},
+    "Koridor, Storage & Pelangian": {"kolom": "30x30 tiap 4m - As Tengah", "sloof_balok": "Sloof 20x30 - K225", "dc": "Jalur DC 24V - Koridor X=6 - Lampu DC", "pln": "Tray PLN - Stopkontak", "kettel": "Pipa Uap lewat - ke Produksi", "mikro_cctv": "ESP32-S3 + CCTV", "ipal": "-"},
+    "Ruang Kantor": {"kolom": "30x30", "sloof_balok": "Sloof 20x30 - Balok 20x30", "dc": "Lampu DC + Stopkontak DC", "pln": "Stopkontak PLN + AC", "kettel": "-", "mikro_cctv": "ESP32-S3 + CCTV", "ipal": "-"},
+    "Ruang Kamar": {"kolom": "30x30", "sloof_balok": "Sloof 20x30 - Balok 20x30", "dc": "Lampu DC", "pln": "Stopkontak PLN + AC/Kipas", "kettel": "-", "mikro_cctv": "ESP32-S3", "ipal": "-"},
+    "Gudang Serba Guna": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Stopkontak PLN", "kettel": "-", "mikro_cctv": "ESP32-S3 + CCTV", "ipal": "-"},
+    "Garasi & Access Loading": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Rolling Door PLN + Stopkontak", "kettel": "-", "mikro_cctv": "CCTV 1", "ipal": "Got Hujan 60x35cm"},
+    "Gudang Utama": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Stopkontak PLN", "kettel": "-", "mikro_cctv": "ESP32-S3 + CCTV", "ipal": "-"},
+    "Ruang Bebas - Generator tinggi lantai 2 meter dari 0 (dasar)": {"kolom": "30x30 - K225 - Tower", "sloof_balok": "Sloof 20x30 - K225 + Dag 15cm K225", "dc": "Panel DC + ATS - 24V 2400-3000W", "pln": "ATS PLN - Panel", "kettel": "Tabung 2x250L - Turbo 2800rpm - Alternator Truk", "mikro_cctv": "ESP32-S3 + Sensor Suhu/Tekanan + CCTV", "ipal": "-"},
+    "Ruang Proses Canting": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Kipas + Kompor", "kettel": "Pipa Uap ke Wajan Canting", "mikro_cctv": "ESP32-S3", "ipal": "Wax Trap - jangan ke IPAL"},
+    "Produksi Batik": {"kolom": "30x30 tiap 4m", "sloof_balok": "Sloof 20x30 - Balok 20x30", "dc": "Lampu DC", "pln": "Pompa + Stopkontak", "kettel": "Kuali Raksasa 120cm - Pipa Uap", "mikro_cctv": "ESP32-S3 + CCTV", "ipal": "Pipa 8 inci - ke IPAL"},
+    "Medium Utilitas": {"kolom": "13x13 - Kolom Kecil", "sloof_balok": "-", "dc": "-", "pln": "-", "kettel": "Manifold Uap - Valve", "mikro_cctv": "Sensor Valve ESP32-S3", "ipal": "-"},
+    "Produksi Pewarnaan & Cuci": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Pompa Air", "kettel": "Pipa Uap ke Bak Pewarna", "mikro_cctv": "ESP32-S3", "ipal": "Pipa 8 inci - ke IPAL"},
+    "Medium Furnace": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "-", "pln": "-", "kettel": "Tungku + Kuali Sedang - Cerobong", "mikro_cctv": "Sensor Suhu ESP32-S3", "ipal": "-"},
+    "Ruang Umum": {"kolom": "30x30 - Tepian", "sloof_balok": "-", "dc": "Lampu DC", "pln": "Dispenser + Stopkontak", "kettel": "-", "mikro_cctv": "CCTV 1", "ipal": "-"},
+    "Ruang Jemur Terbuka": {"kolom": "30x30 - Tepian", "sloof_balok": "-", "dc": "-", "pln": "-", "kettel": "-", "mikro_cctv": "CCTV 1", "ipal": "Got Hujan 60x35cm"},
+    "Ruang Jemur Tertutup": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC + Blower DC", "pln": "Blower PLN", "kettel": "-", "mikro_cctv": "ESP32-S3", "ipal": "-"},
+    "Lab QC": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Stopkontak + Mikroskop", "kettel": "-", "mikro_cctv": "ESP32-S3 + CCTV", "ipal": "-"},
+    "Ruang Sarian Bersih": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Pompa Air", "kettel": "-", "mikro_cctv": "Sensor Level Air ESP32-S3", "ipal": "-"},
+    "Lab pewarnaan": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Stopkontak + Mikroskop", "kettel": "-", "mikro_cctv": "ESP32-S3 + CCTV", "ipal": "Bak Ekualisasi Kimia - jangan campur IPAL"},
+    "dag 2m tower kettel & generator": {"kolom": "30x30 - K225 - Tower", "sloof_balok": "Sloof 20x30 - K225 + Dag 15cm K225", "dc": "Panel DC", "pln": "ATS PLN", "kettel": "Tabung Atas - Pipa Uap", "mikro_cctv": "ESP32-S3 + Sensor", "ipal": "-"},
+    "Produksi Pewarnaan waterglose": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Pompa Air", "kettel": "Pipa Uap ke Bak", "mikro_cctv": "ESP32-S3", "ipal": "Pipa 8 inci - Waterglass -> Netralisasi dulu"},
+    "wc Umum 1 & 2": {"kolom": "13x13 - Kolom Kecil", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Exhaust Fan", "kettel": "-", "mikro_cctv": "-", "ipal": "Pipa PUP -> Septic - Terpisah dari IPAL Kimia"},
+    "ruang empu canting": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Kipas", "kettel": "Pipa Uap ke Canting", "mikro_cctv": "ESP32-S3", "ipal": "Wax Trap"},
+    "Produksi Pewarnaan kimia": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Exhaust Tahan Asam", "kettel": "Pipa Uap ke Bak Kimia", "mikro_cctv": "Sensor pH ESP32-S3", "ipal": "Bak Ekualisasi Kimia + Parit Tahan Asam"},
+}
+
 DEFAULTS = [
     {"nama": 'Halaman Depan (Carpark+Taman)', "level": 'dasar', "x1": 0, "x2": 20, "y1": 0, "y2": 10, "warna": '#ffffff', "fungsi": 'Halaman / Taman / Carpark', "dinding": 'Dinding Tepian - Pagar Keliling Bata Merah 3m - Hanya Tepian, Bisa Insert Pintu', "tinggi": 0, "lantai": 'Tanah + Coneblock / Paving Block', "jmlLt": "1", "items": 'Mangga - berbuah; Rambutan - berbuah; Jambu Air - berbuah; Belimbing - berbuah; Jeruk - berbuah; Bougenville - berbunga; Melati - berbunga; Kamboja - berbunga; Pucuk Merah - penghijauan', "dag": '-', "sloof": '-', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
     {"nama": 'Parkir Motor', "level": 'dasar', "x1": 0, "x2": 6, "y1": 10, "y2": 22, "warna": '#2ecc71', "fungsi": 'Parkir Motor', "dinding": 'Dinding Tepian - Pagar Keliling Bata Merah 3m - Hanya Tepian, Bisa Insert Pintu', "tinggi": 2.5, "lantai": 'Tanah + Coneblock / Paving Block', "jmlLt": "1", "items": 'Coneblock / Paving Block; Marka parkir motor; Kanopi ringan; Lampu DC', "dag": '-', "sloof": '-', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
@@ -80,7 +111,7 @@ if "instalasis" not in st.session_state:
     ]
 
 rooms = st.session_state.rooms
-total_anak = sum((r["x2"]-r["x1"])*(r["y2"]-r["y1"]) for r in rooms if not r.get("isParent")
+total_anak = sum((r["x2"]-r["x1"])*(r["y2"]-r["y1"]) for r in rooms if not r.get("isParent"))
 c1, c2, c3 = st.columns(3)
 c1.metric("Lahan", "2000 m2", "20 x 100")
 c2.metric("Total anak + biasa (induk tidak dihitung)", f"{total_anak:.0f} m2", f"{len(rooms)} ruangan")
@@ -189,7 +220,8 @@ with tab_daftar:
         t = 0.60 if "60cm" in r.get("dinding","") else 0 if "Tanpa dinding sendiri" in r.get("dinding","") else 0.10 if "10cm" in r.get("dinding","") else 0.13 if "13cm" in r.get("dinding","") else 0.14 if "14cm" in r.get("dinding","") else 0
         bw = max(0, w - ((t if r["x1"]==0 else t/2) + (t if r["x2"]==20 else t/2)))
         bh = max(0, h - ((t if r["y1"]==0 else t/2) + (t if r["y2"]==100 else t/2)))
-        rows.append({"Nama": r["nama"], "Level": r.get("level","dasar"), "X1": r["x1"], "X2": r["x2"], "Y1": r["y1"], "Y2": r["y2"], "Lebar As": w, "Panjang As": h, "Luas As_m2": w*h, "Lebar Bersih": round(bw,2), "Panjang Bersih": round(bh,2), "Luas Bersih_m2": round(bw*bh,2), "Fungsi": r.get("fungsi",""), "Dinding": r.get("dinding",""), "Tinggi_m": r.get("tinggi",3.4), "Lantai": r.get("lantai",""), "Elevasi": r.get("elevasi",""), "Dag": r.get("dag",""), "Sloof": r.get("sloof",""), "Isi": r.get("items",""), "Pintu": pc})
+        m = MEP_BY_ROOM.get(r["nama"], {})
+        rows.append({"Nama": r["nama"], "Level": r.get("level","dasar"), "X1": r["x1"], "X2": r["x2"], "Y1": r["y1"], "Y2": r["y2"], "Lebar As": w, "Panjang As": h, "Luas As_m2": w*h, "Lebar Bersih": round(bw,2), "Panjang Bersih": round(bh,2), "Luas Bersih_m2": round(bw*bh,2), "Fungsi": r.get("fungsi",""), "Dinding": r.get("dinding",""), "Tinggi_m": r.get("tinggi",3.4), "Kolom": m.get("kolom","30x30"), "Sloof_Balok": m.get("sloof_balok", r.get("sloof","-")), "DC_Generator": m.get("dc","-"), "PLN": m.get("pln","-"), "Pipa_Kettel_Uap": m.get("kettel","-"), "Mikro_CCTV": m.get("mikro_cctv","-"), "Pipa_8inci_IPAL": m.get("ipal","-"), "Lantai": r.get("lantai",""), "Elevasi": r.get("elevasi",""), "Dag": r.get("dag",""), "Sloof": r.get("sloof",""), "Isi": r.get("items",""), "Pintu": pc})
     df = pd.DataFrame(rows)
     st.dataframe(df, use_container_width=True)
     st.download_button("Download CSV Denah V12 STRUKTUR + MEP - 25 RUANGAN + MEP", df.to_csv(index=False), "denah-20x100-v10-fix.csv", "text/csv")
