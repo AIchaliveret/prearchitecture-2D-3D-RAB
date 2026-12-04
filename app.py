@@ -1,4 +1,4 @@
-# app.py V10 FIX KOORDINAT - Koordinat Baru Kamu + Pintu Klik Dinding + Lantai Tampil + Dag/Sloof
+# app.py V12 STRUKTUR + MEP - 25 RUANGAN + MEP - Koordinat Baru Kamu + Pintu Klik Dinding + Lantai Tampil + Dag/Sloof
 # Jalankan: streamlit run app.py
 import streamlit as st
 import pandas as pd
@@ -6,9 +6,9 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 import json
 
-st.set_page_config(page_title="Denah 20x100 V10 FIX KOORDINAT - Koordinat Baru", layout="wide")
-st.title("DENAH KERJA V10 FIX KOORDINAT - 20 x 100 = 2000m2 - Koordinat Baru Kamu")
-st.caption("V10 FIX KOORDINAT - Fullscreen Klik Kanan + Pintu Geser + Gerbang Besi + Koridor Tanpa Dinding Sendiri + Bak Kolam 60cm - UPDATE HARI INI V10 FIX KOORDINAT - X ke X = Lebar 0-20 As Tengah / Pinggir Luar. Y ke Y = Panjang 0-100. Koridor & Produksi = ZONA INDUK. Ruang Bebas = Dasar +2m Tower. Tinggi: 3.9m depan, 3m belakang.")
+st.set_page_config(page_title="Denah 20x100 V12 STRUKTUR + MEP - 25 RUANGAN + MEP - Koordinat Baru", layout="wide")
+st.title("DENAH KERJA V12 STRUKTUR + MEP - 25 RUANGAN + MEP - 20 x 100 = 2000m2 - Koordinat Baru Kamu")
+st.caption("V12 STRUKTUR + MEP - 25 RUANGAN + MEP - Fullscreen Klik Kanan + Pintu Geser + Gerbang Besi + Koridor Tanpa Dinding Sendiri + Bak Kolam 60cm - UPDATE HARI INI V12 STRUKTUR + MEP - 25 RUANGAN + MEP - X ke X = Lebar 0-20 As Tengah / Pinggir Luar. Y ke Y = Panjang 0-100. Koridor & Produksi = ZONA INDUK. Ruang Bebas = Dasar +2m Tower. Tinggi: 3.9m depan, 3m belakang.")
 
 DEFAULTS = [
     {"nama": 'Halaman Depan (Carpark+Taman)', "level": 'dasar', "x1": 0, "x2": 20, "y1": 0, "y2": 10, "warna": '#ffffff', "fungsi": 'Halaman / Taman / Carpark', "dinding": 'Dinding Tepian - Pagar Keliling Bata Merah 3m - Hanya Tepian, Bisa Insert Pintu', "tinggi": 0, "lantai": 'Tanah + Coneblock / Paving Block', "jmlLt": "1", "items": 'Mangga - berbuah; Rambutan - berbuah; Jambu Air - berbuah; Belimbing - berbuah; Jeruk - berbuah; Bougenville - berbunga; Melati - berbunga; Kamboja - berbunga; Pucuk Merah - penghijauan', "dag": '-', "sloof": '-', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
@@ -37,6 +37,31 @@ DEFAULTS = [
     {"nama": 'ruang empu canting', "level": 'dasar', "x1": 0, "x2": 6, "y1": 64, "y2": 74, "warna": '#00e5ff', "fungsi": 'Ruang Umum - Istirahat', "dinding": 'Hebel 7cm + Plester 1,5+1,5 = 10cm', "tinggi": 3, "lantai": 'Cor / Plester Semen+Pasir+Acian', "jmlLt": "1", "items": 'Meja empu canting; Kursi empu; Canting tulis halus; Wajan kecil; Lampu fokus', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
     {"nama": 'Produksi Pewarnaan kimia', "level": 'dasar', "x1": 16, "x2": 20, "y1": 52, "y2": 64, "warna": '#00e5ff', "fungsi": 'Pewarnaan & Cuci', "dinding": 'Hebel 10cm + Plester = 14cm', "tinggi": 3, "lantai": 'Cor Kasar - tidak licin', "jmlLt": "1", "items": 'Bak pewarna naphthol - 6x meja 1,5m (3 pasang); Bak cuci; Ember pewarna; Sarung tangan karet; Sepatu bot; Selang air', "dag": '-', "sloof": '20x30', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
 ]
+# RAK KATALOG - OPTIONAL, tidak wajib. Letak utama tetap klik dinding di Denah 2D (HTML) / pilih dinding di Streamlit.
+# PAGAR MENYATU DENGAN DINDING: Luar / Pagar keliling / Lantai 1 dasar + Lantai 2 luar = Bata Merah 8-10cm + Plester = 13cm, adukan semen, kuat tahan lama.
+# Dalam / Partisi Kamar, Kantor, Lab = Hebel 7cm + Plester 1,5+1,5 = 10cm.
+# Gudang / Produksi luar = Hebel 10cm + Plester = 14cm atau Bata Merah 13cm bila dinding luar.
+DOOR_CATALOG = [
+    {"jenis": "Pintu Utama Kayu 120x240", "lebarCm": 120, "tinggiCm": 240, "kusenMat": "Kayu", "daunMat": "Kayu", "kusenLebar": 14, "bukaan": "Ayun (Swing)"},
+    {"jenis": "Pintu Kamar Kayu 90x210", "lebarCm": 90, "tinggiCm": 210, "kusenMat": "Kayu", "daunMat": "Kayu", "kusenLebar": 13, "bukaan": "Ayun (Swing)"},
+    {"jenis": "Pintu Besi 90x210", "lebarCm": 90, "tinggiCm": 210, "kusenMat": "Besi - Gerbang / Luar", "daunMat": "Besi - Gerbang / Luar", "kusenLebar": 14, "bukaan": "Ayun (Swing)"},
+    {"jenis": "Pintu Geser Aluminium Kaca 120x210", "lebarCm": 120, "tinggiCm": 210, "kusenMat": "Aluminium", "daunMat": "Kaca + Aluminium", "kusenLebar": 13, "bukaan": "Geser (Sliding)"},
+    {"jenis": "Pintu Garasi Rolling Besi 400x240", "lebarCm": 400, "tinggiCm": 240, "kusenMat": "Aluminium", "daunMat": "Besi - Gerbang / Luar", "kusenLebar": 14, "bukaan": "Rolling"},
+    {"jenis": "Jendela Aluminium Kaca 120x120", "lebarCm": 120, "tinggiCm": 120, "kusenMat": "Aluminium", "daunMat": "Kaca + Aluminium", "kusenLebar": 13, "bukaan": "Geser (Sliding)"},
+    {"jenis": "Boven Ventilasi 60x60", "lebarCm": 60, "tinggiCm": 60, "kusenMat": "Aluminium", "daunMat": "Kaca + Aluminium", "kusenLebar": 13, "bukaan": "Ayun (Swing)"},
+]
+GATE_CATALOG = [
+    {"jenis": "Gerbang Besi Holo 600x300 Ayun Sepasang", "lebarCm": 600, "tinggiCm": 300, "kusenMat": "Besi - Gerbang / Luar", "daunMat": "Besi - Gerbang / Luar", "kusenLebar": 14, "bukaan": "Ayun (Swing)"},
+    {"jenis": "Gerbang Besi Holo 800x300 Ayun Sepasang", "lebarCm": 800, "tinggiCm": 300, "kusenMat": "Besi - Gerbang / Luar", "daunMat": "Besi - Gerbang / Luar", "kusenLebar": 14, "bukaan": "Ayun (Swing)"},
+    {"jenis": "Gerbang Besi Geser 600x300", "lebarCm": 600, "tinggiCm": 300, "kusenMat": "Besi - Gerbang / Luar", "daunMat": "Besi - Gerbang / Luar", "kusenLebar": 14, "bukaan": "Geser (Sliding)"},
+    {"jenis": "Pintu Pagar Kecil Besi 90x210", "lebarCm": 90, "tinggiCm": 210, "kusenMat": "Besi - Gerbang / Luar", "daunMat": "Besi - Gerbang / Luar", "kusenLebar": 14, "bukaan": "Ayun (Swing)"},
+]
+WALL_RULES = {
+    "luar": "Bata Merah 8-10cm + Plester = 13cm - Dinding Luar / Pagar Keliling - Adukan Semen",
+    "dalam": "Hebel 7cm + Plester 1,5+1,5 = 10cm - Partisi Dalam - Kamar / Kantor / Lab",
+    "gudang": "Hebel 10cm + Plester = 14cm - Gudang / Produksi",
+}
+
 DEFAULT_DOORS = [
     {"ruang": "Halaman Depan (Carpark+Taman)", "dinding": "Depan (Y1)", "jenis": "Pintu Utama", "kusenMat": "Kayu", "daunMat": "Kayu", "lebarCm": 120, "tinggiCm": 240, "kusenLebar": 14, "bukaan": "Ayun (Swing)", "pos": 50},
     {"ruang": "Ruang Kantor", "dinding": "Depan (Y1)", "jenis": "Pintu Kamar", "kusenMat": "Kayu", "daunMat": "Kayu", "lebarCm": 90, "tinggiCm": 210, "kusenLebar": 13, "bukaan": "Ayun (Swing)", "pos": 50},
@@ -61,7 +86,7 @@ c1.metric("Lahan", "2000 m2", "20 x 100")
 c2.metric("Total anak + biasa (induk tidak dihitung)", f"{total_anak:.0f} m2", f"{len(rooms)} ruangan")
 c3.metric("Pintu / Jendela", f"{len(st.session_state.doors)}", "Kusen 4 x 13-14cm, Daun 4cm")
 
-tab_denah, tab_pintu, tab_pagar, tab_lantai, tab_inst, tab_atap, tab_daftar = st.tabs(["1 DENAH", "2 PINTU & JENDELA", "3 PAGAR & GERBANG", "4 LANTAI & ELEVASI", "5 INSTALASI", "6 ATAP", "7 DAFTAR & SAVE"])
+tab_denah, tab_pintu, tab_pagar, tab_lantai, tab_inst, tab_atap, tab_daftar = st.tabs(["1 DENAH", "2 RAK PINTU - Katalog Optional", "3 RAK GERBANG + PAGAR - Katalog Optional", "4 LANTAI & ELEVASI", "5 INSTALASI", "6 ATAP", "7 DAFTAR & SAVE"])
 
 with tab_denah:
     st.subheader("Denah - Koordinat Baru Kamu - Klik dinding = pintu (di versi HTML)")
@@ -86,7 +111,10 @@ with tab_denah:
     st.markdown("**Cara tempatkan pintu di versi HTML (index.html):** Aktifkan MODE PINTU ON di halaman 1, lalu klik garis tepi dinding di denah. Pintu langsung nempel di posisi klik itu (10-90%). Di Streamlit ini, pintu ditambah lewat Tab 2 dengan slider Posisi di dinding.")
 
 with tab_pintu:
-    st.subheader("Pintu & Jendela - Klik dinding di HTML, slider di Streamlit")
+    st.subheader("RAK PINTU - Katalog Optional - Letak utama tetap klik dinding tepian di Denah 2D")
+    st.info("Cara fleksibel: 1) Pilih varian di rak ini, 2) Di HTML aktifkan MODE PINTU lalu klik garis tepian dinding ruangan di Denah 2D, pintu langsung nempel di posisi klik itu. Di Streamlit, pilih ruangan + dinding + posisi slider di bawah. Halaman ini hanya rak varian, bukan tempat wajib letak pintu. Pagar sudah menyatu dengan dinding - lihat aturan di bawah.")
+    st.write("**Aturan dinding:** Luar / Pagar keliling / Lantai 1 dasar + Lantai 2 luar = Bata Merah 13cm, adukan semen. Dalam / Partisi Kamar, Kantor, Lab = Hebel 10cm. Gudang / Produksi luar = Hebel 14cm atau Bata Merah 13cm bila dinding luar.")
+    st.dataframe(pd.DataFrame(DOOR_CATALOG), use_container_width=True)
     c1, c2 = st.columns(2)
     with c1:
         ruang = st.selectbox("Pilih ruangan", [r["nama"] for r in rooms] or ["-"])
@@ -112,8 +140,10 @@ with tab_pintu:
         st.dataframe(pd.DataFrame(st.session_state.doors), use_container_width=True)
 
 with tab_pagar:
-    st.subheader("Pagar & Gerbang & Kolom Cor")
-    st.info("V10 FIX KOORDINAT - Koordinat saja X1/X2, Y1/Y2 - Kolom X6 = X [5,85 dan 6,15], X14 = X [13,85 dan 14,15], X0 = X [-0,15 dan 0,15] - Dinding 13cm, Kolom 30cm, Nongol 17cm - Kusen bebas geser, Daun ikut Kusen. V10 FIX KOORDINAT - Denah Tetap Tampil + Mousepad + Koordinat As Tengah (30cm = 15+15, As 6m = X1 5.85 ke X2 6.15) + MM Blok 1cm=1m Skala 1:100 + Dinding Klik Langsung. V10 FIX KOORDINAT 3D ARSITEKTUR ISOMETRIK: Dinding berdiri sesuai tinggi, koridor hanya tepian, ruang terbuka dinding tepian saja, pintu bolong, full lahan. V10 FIX KOORDINAT FIX: Undo/Redo + Bersihkan Pintu beneran bersih + Gate Sync Denah<->Pagar + 3D Full Lahan + Dinding Tepian. V10 FIX KOORDINAT PAGAR: Depan Y=0: Kolom X 0,1 (30x30 engsel las) - Gerbang 6m kotor Swing sepasang Besi Holo/Behel - Kolom X 6,2 (30x30) - Pagar 8m dinding 1,2m + railing 1,8m = 3m - Kolom kecil X 10 (13x13) - Kolom X 14,3 (30x30) - Dinding Bata Merah 3m - Kolom X 20,4 (30x30). Keliling 240m Bata Merah, tinggi rata 3m. Jarak kolom besar 4m. Kolom 30/25/20/13 custom, tinggi 1-6m ketik, jarak custom, undo/redo.")
+    st.subheader("RAK GERBANG + PAGAR - Katalog Optional - Pagar menyatu dengan dinding di Denah")
+    st.info("Pagar bukan halaman terpisah lagi. Pagar = dinding tepian keliling di Denah, dengan kolom sesuai ukuran kolom yang sudah dibuat. Gerbang = pintu di dinding depan Y=0. Pilih varian gerbang di rak ini, lalu di HTML aktifkan MODE GERBANG dan klik dinding depan Y=0.")
+    st.dataframe(pd.DataFrame(GATE_CATALOG), use_container_width=True)
+    st.info("V12 STRUKTUR + MEP - 25 ruangan sesuai tabel kamu persis - Halaman 0-20/0-10, Parkir 0-6/10-22, Koridor 6-20/10-52, Kantor 10-14/10-16, Kamar 10-14/16-22, Gudang Serba Guna 10-14/22-26, Garasi 14-20/10-16, Gudang Utama 14-20/16-26, Generator 0-6/22-26 (dasar +2m), Canting 0-6/26-52, Produksi Batik 6-20/52-67, Utilitas 8-11/52-53, Pewarnaan 6-20/52-64, Furnace 6-10/57-61, Umum 0-20/64-68, Jemur Terbuka 0-14/68-100, Jemur Tertutup 14-20/68-100, Lab QC 14-20/34-40, Sarian 0-12/48-52, Lab Pewarnaan 16-20/46-52, Dag Tower 4-8/52-57, Waterglose 0-6/52-64, WC 17-20/64-68, Empu Canting 0-6/64-74, Kimia 16-20/52-64. Tombol 3D sudah diperbaiki - go3D/go2D aktive. V12 STRUKTUR + MEP - 25 RUANGAN + MEP - Koordinat saja X1/X2, Y1/Y2 - Kolom X6 = X [5,85 dan 6,15], X14 = X [13,85 dan 14,15], X0 = X [-0,15 dan 0,15] - Dinding 13cm, Kolom 30cm, Nongol 17cm - Kusen bebas geser, Daun ikut Kusen. V12 STRUKTUR + MEP - 25 RUANGAN + MEP - Denah Tetap Tampil + Mousepad + Koordinat As Tengah (30cm = 15+15, As 6m = X1 5.85 ke X2 6.15) + MM Blok 1cm=1m Skala 1:100 + Dinding Klik Langsung. V12 STRUKTUR + MEP - 25 RUANGAN + MEP 3D ARSITEKTUR ISOMETRIK: Dinding berdiri sesuai tinggi, koridor hanya tepian, ruang terbuka dinding tepian saja, pintu bolong, full lahan. V12 STRUKTUR + MEP - 25 RUANGAN + MEP FIX: Undo/Redo + Bersihkan Pintu beneran bersih + Gate Sync Denah<->Pagar + 3D Full Lahan + Dinding Tepian. V12 STRUKTUR + MEP - 25 RUANGAN + MEP PAGAR: Depan Y=0: Kolom X 0,1 (30x30 engsel las) - Gerbang 6m kotor Swing sepasang Besi Holo/Behel - Kolom X 6,2 (30x30) - Pagar 8m dinding 1,2m + railing 1,8m = 3m - Kolom kecil X 10 (13x13) - Kolom X 14,3 (30x30) - Dinding Bata Merah 3m - Kolom X 20,4 (30x30). Keliling 240m Bata Merah, tinggi rata 3m. Jarak kolom besar 4m. Kolom 30/25/20/13 custom, tinggi 1-6m ketik, jarak custom, undo/redo.")
     st.write("Gerbang selalu Besi Holo / Behel, engsel dilas ke behel dalam cor kolom. Titik Lampu + CCTV hanya tentukan titik + kabel. Klik pintu di 2D = auto ke Halaman Pintu, klik gerbang = auto ke Halaman Pagar + Gerbang.")
 
 with tab_lantai:
@@ -139,6 +169,8 @@ with tab_lantai:
 with tab_inst:
     st.subheader("Instalasi - Jalur")
     st.markdown("**Ruang Bebas 2 Lantai → Generator:** Tabung Kettel 2x250L → Pipa Uap → Turbo 2800rpm → Alternator Truk 24V 2400-3000W → Panel DC → Produksi + Kantor.")
+    st.markdown("**MEP 4 LAYER:** DC Kuning (Generator 24V Koridor X=6), PLN Merah (Meteran X=0/Y=10 -> ATS X0-6/Y22-26 -> X=10 & X=14), UAP Magenta (Ketel X0-6/Y22-26 + Dag X4-8/Y52-57 -> Utilitas X8-11/Y52-53 manifold -> Kuali Ø120cm), IPAL Hijau (PVC AW 8 inci X=12/13 Y52 -> Y92-100 Bak IPAL ekualisasi/aerasi/filtrasi). WC -> Septic terpisah, jangan campur IPAL kimia.")
+    st.markdown("**KRITIS:** Waterglass -> Bak netralisasi pH/silikat dulu. Kimia -> Parit tahan asam + bak ekualisasi kimia dulu. Canting -> Wax trap dulu. Jarak tray PLN min. 30cm dari pipa uap.")
     st.markdown("**IPAL:** WC → Pipa PUP → Septic Tank → IPAL 8 inci → Air Bersih. Jangan campur got hujan 60x35cm.")
     if st.session_state.instalasis:
         st.dataframe(pd.DataFrame(st.session_state.instalasis), use_container_width=True)
@@ -160,6 +192,6 @@ with tab_daftar:
         rows.append({"Nama": r["nama"], "Level": r.get("level","dasar"), "X1": r["x1"], "X2": r["x2"], "Y1": r["y1"], "Y2": r["y2"], "Lebar As": w, "Panjang As": h, "Luas As_m2": w*h, "Lebar Bersih": round(bw,2), "Panjang Bersih": round(bh,2), "Luas Bersih_m2": round(bw*bh,2), "Fungsi": r.get("fungsi",""), "Dinding": r.get("dinding",""), "Tinggi_m": r.get("tinggi",3.4), "Lantai": r.get("lantai",""), "Elevasi": r.get("elevasi",""), "Dag": r.get("dag",""), "Sloof": r.get("sloof",""), "Isi": r.get("items",""), "Pintu": pc})
     df = pd.DataFrame(rows)
     st.dataframe(df, use_container_width=True)
-    st.download_button("Download CSV Denah V10 FIX KOORDINAT", df.to_csv(index=False), "denah-20x100-v10-fix.csv", "text/csv")
-    st.download_button("Download JSON V10 FIX KOORDINAT", json.dumps({"rooms": rooms, "doors": st.session_state.doors, "instalasis": st.session_state.instalasis}, indent=2), "denah-20x100-v10-fix.json", "application/json")
+    st.download_button("Download CSV Denah V12 STRUKTUR + MEP - 25 RUANGAN + MEP", df.to_csv(index=False), "denah-20x100-v10-fix.csv", "text/csv")
+    st.download_button("Download JSON V12 STRUKTUR + MEP - 25 RUANGAN + MEP", json.dumps({"rooms": rooms, "doors": st.session_state.doors, "instalasis": st.session_state.instalasis}, indent=2), "denah-20x100-v10-fix.json", "application/json")
     st.markdown("**Catatan:** Halaman Depan tanaman: 5 berbuah (Mangga, Rambutan, Jambu Air, Belimbing, Jeruk) + 3 berbunga (Bougenville, Melati, Kamboja) + Pucuk Merah. Total 9 jenis, honey. Parkir Motor: Tanah + Coneblock / Paving Block.")
