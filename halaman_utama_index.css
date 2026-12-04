@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{
+  --ink:#101418; --muted:#66707a; --line:#dfe4e8; --surface:#f6f7f5; --card:#ffffff;
+  --accent:#0f766e; --accent2:#06b6d4; --yellow:#facc15; --paper:#fffdf6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--surface);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif}
+.font-display{font-family:'Space Grotesk','Plus Jakarta Sans',system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+.label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;display:block}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-teal{background:var(--accent);border-color:var(--accent)}
+.btn-yellow{background:var(--yellow);color:#111;border-color:#111}
+.btn-danger{background:#fff;color:#b91c1c;border-color:#fecaca}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+canvas{display:block;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{ text-align:left;padding:8px;border-bottom:2px solid var(--line);background:#f8fafc;white-space:nowrap}
+td{padding:6px;border-bottom:1px solid #eef1f3;vertical-align:top}
+td input,td select{padding:5px 6px;font-size:12px}
+.scroll-thin::-webkit-scrollbar{height:8px;width:8px}
+.scroll-thin::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:99px}

@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#0a0e14;
+  --surface:#111824;
+  --surface2:#182233;
+  --line:#2a3a52;
+  --text:#eef3f8;
+  --muted:#9fb0c3;
+  --yellow:#ffcc00;
+  --cyan:#38e1ff;
+  --green:#5fe39a;
+  --orange:#ff9a3d;
+  --pink:#ff7ab8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif}
+.font-display{font-family:'Fraunces',Georgia,serif}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+@media (prefers-color-scheme: light){
+  :root{--bg:#eef2f6;--surface:#ffffff;--surface2:#e7edf4;--line:#c7d2df;--text:#101826;--muted:#5b6a7d}
+}
