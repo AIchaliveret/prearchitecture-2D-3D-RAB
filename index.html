@@ -292,6 +292,35 @@ var modePintu = false;
     dalam: 'Hebel 7cm + Plester 1,5+1,5 = 10cm - Partisi Dalam - Kamar / Kantor / Lab',
     gudang: 'Hebel 10cm + Plester = 14cm - Gudang / Produksi'
   };
+  // MEP_BY_ROOM - isi kolom ???? : Kolom, Sloof/Balok, DC, PLN, Kettel, Mikro/CCTV, IPAL
+  var MEP_BY_ROOM = {
+    'Halaman Depan (Carpark+Taman)': {kolom:'30x30 - Kolom Pagar', sloof_balok:'-', dc:'Lampu DC + CCTV', pln:'-', kettel:'-', mikro_cctv:'CCTV 1 - Gerbang', ipal:'Got Hujan 60x35cm'},
+    'Parkir Motor': {kolom:'30x30 tiap 4m', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'-', kettel:'-', mikro_cctv:'CCTV 1', ipal:'Got Hujan 60x35cm'},
+    'Koridor, Storage & Pelangian': {kolom:'30x30 tiap 4m - As Tengah', sloof_balok:'Sloof 20x30 - K225', dc:'Jalur DC 24V - Koridor X=6 - Lampu DC', pln:'Tray PLN - Stopkontak', kettel:'Pipa Uap lewat - ke Produksi', mikro_cctv:'ESP32-S3 + CCTV', ipal:'-'},
+    'Ruang Kantor': {kolom:'30x30', sloof_balok:'Sloof 20x30 - Balok 20x30', dc:'Lampu DC + Stopkontak DC', pln:'Stopkontak PLN + AC', kettel:'-', mikro_cctv:'ESP32-S3 + CCTV', ipal:'-'},
+    'Ruang Kamar': {kolom:'30x30', sloof_balok:'Sloof 20x30 - Balok 20x30', dc:'Lampu DC', pln:'Stopkontak PLN + AC/Kipas', kettel:'-', mikro_cctv:'ESP32-S3', ipal:'-'},
+    'Gudang Serba Guna': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Stopkontak PLN', kettel:'-', mikro_cctv:'ESP32-S3 + CCTV', ipal:'-'},
+    'Garasi & Access Loading': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Rolling Door PLN + Stopkontak', kettel:'-', mikro_cctv:'CCTV 1', ipal:'Got Hujan 60x35cm'},
+    'Gudang Utama': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Stopkontak PLN', kettel:'-', mikro_cctv:'ESP32-S3 + CCTV', ipal:'-'},
+    'Ruang Bebas - Generator tinggi lantai 2 meter dari 0 (dasar)': {kolom:'30x30 - K225 - Tower', sloof_balok:'Sloof 20x30 - K225 + Dag 15cm K225', dc:'Panel DC + ATS - 24V 2400-3000W', pln:'ATS PLN - Panel', kettel:'Tabung 2x250L - Turbo 2800rpm - Alternator Truk', mikro_cctv:'ESP32-S3 + Sensor Suhu/Tekanan + CCTV', ipal:'-'},
+    'Ruang Proses Canting': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Kipas + Kompor', kettel:'Pipa Uap ke Wajan Canting', mikro_cctv:'ESP32-S3', ipal:'Wax Trap - jangan ke IPAL'},
+    'Produksi Batik': {kolom:'30x30 tiap 4m', sloof_balok:'Sloof 20x30 - Balok 20x30', dc:'Lampu DC', pln:'Pompa + Stopkontak', kettel:'Kuali Raksasa 120cm - Pipa Uap', mikro_cctv:'ESP32-S3 + CCTV', ipal:'Pipa 8 inci - ke IPAL'},
+    'Medium Utilitas': {kolom:'13x13 - Kolom Kecil', sloof_balok:'-', dc:'-', pln:'-', kettel:'Manifold Uap - Valve', mikro_cctv:'Sensor Valve ESP32-S3', ipal:'-'},
+    'Produksi Pewarnaan & Cuci': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Pompa Air', kettel:'Pipa Uap ke Bak Pewarna', mikro_cctv:'ESP32-S3', ipal:'Pipa 8 inci - ke IPAL'},
+    'Medium Furnace': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'-', pln:'-', kettel:'Tungku + Kuali Sedang - Cerobong', mikro_cctv:'Sensor Suhu ESP32-S3', ipal:'-'},
+    'Ruang Umum': {kolom:'30x30 - Tepian', sloof_balok:'-', dc:'Lampu DC', pln:'Dispenser + Stopkontak', kettel:'-', mikro_cctv:'CCTV 1', ipal:'-'},
+    'Ruang Jemur Terbuka': {kolom:'30x30 - Tepian', sloof_balok:'-', dc:'-', pln:'-', kettel:'-', mikro_cctv:'CCTV 1', ipal:'Got Hujan 60x35cm'},
+    'Ruang Jemur Tertutup': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC + Blower DC', pln:'Blower PLN', kettel:'-', mikro_cctv:'ESP32-S3', ipal:'-'},
+    'Lab QC': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Stopkontak + Mikroskop', kettel:'-', mikro_cctv:'ESP32-S3 + CCTV', ipal:'-'},
+    'Ruang Sarian Bersih': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Pompa Air', kettel:'-', mikro_cctv:'Sensor Level Air ESP32-S3', ipal:'-'},
+    'Lab pewarnaan': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Stopkontak + Mikroskop', kettel:'-', mikro_cctv:'ESP32-S3 + CCTV', ipal:'Bak Ekualisasi Kimia - jangan campur IPAL'},
+    'dag 2m tower kettel & generator': {kolom:'30x30 - K225 - Tower', sloof_balok:'Sloof 20x30 - K225 + Dag 15cm K225', dc:'Panel DC', pln:'ATS PLN', kettel:'Tabung Atas - Pipa Uap', mikro_cctv:'ESP32-S3 + Sensor', ipal:'-'},
+    'Produksi Pewarnaan waterglose': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Pompa Air', kettel:'Pipa Uap ke Bak', mikro_cctv:'ESP32-S3', ipal:'Pipa 8 inci - Waterglass -> Netralisasi dulu'},
+    'wc Umum 1 & 2': {kolom:'13x13 - Kolom Kecil', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Exhaust Fan', kettel:'-', mikro_cctv:'-', ipal:'Pipa PUP -> Septic - Terpisah dari IPAL Kimia'},
+    'ruang empu canting': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Kipas', kettel:'Pipa Uap ke Canting', mikro_cctv:'ESP32-S3', ipal:'Wax Trap'},
+    'Produksi Pewarnaan kimia': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Exhaust Tahan Asam', kettel:'Pipa Uap ke Bak Kimia', mikro_cctv:'Sensor pH ESP32-S3', ipal:'Bak Ekualisasi Kimia + Parit Tahan Asam'}
+  };
+
   function getDoorVariantByName(n){ for(var i=0;i<DOOR_CATALOG.length;i++){ if(DOOR_CATALOG[i].nama===n) return DOOR_CATALOG[i]; } return DOOR_CATALOG[0]; }
   function getGateVariantByName(n){ for(var i=0;i<GATE_CATALOG.length;i++){ if(GATE_CATALOG[i].nama===n) return GATE_CATALOG[i]; } return GATE_CATALOG[0]; }
   function toggleModeGerbang(){ modeGerbang=!modeGerbang; if(modeGerbang){ modePintu=false; var b=document.getElementById('btnModePintu'); if(b){ b.textContent='MODE PINTU: OFF'; b.className='btn small'; } } var btn=document.getElementById('btnModeGerbang'); if(btn){ btn.textContent = modeGerbang ? 'MODE GERBANG: ON - Klik dinding depan Y=0' : 'MODE GERBANG: OFF'; btn.className = modeGerbang ? 'btn on small' : 'btn small'; } }
@@ -1939,6 +1968,7 @@ function init(){
     doors=JSON.parse(JSON.stringify(DEFAULT_DOORS));
   }
   if(!koloms || !koloms.length){ koloms=JSON.parse(JSON.stringify(DEFAULT_KOLOMS_V8)); }
+  if(!doors || !doors.length){ doors=JSON.parse(JSON.stringify(DEFAULT_DOORS)); }
   if(!rooms || !rooms.length){
     rooms=JSON.parse(JSON.stringify(DEFAULTS));
     doors=JSON.parse(JSON.stringify(DEFAULT_DOORS));
