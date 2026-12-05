@@ -41,6 +41,33 @@ MEP_BY_ROOM = {
     "Produksi Pewarnaan kimia": {"kolom": "30x30", "sloof_balok": "Sloof 20x30", "dc": "Lampu DC", "pln": "Exhaust Tahan Asam", "kettel": "Pipa Uap ke Bak Kimia", "mikro_cctv": "Sensor pH ESP32-S3", "ipal": "Bak Ekualisasi Kimia + Parit Tahan Asam"},
 }
 
+
+# TITLE BLOCK + PERHITUNGAN BAKU - PROTOTYPE PABRIK 20x100 V14
+TITLE_BLOCK = {
+    'proyek': 'PROTOTYPE PABRIK BATIK - BAKU V14',
+    'lokasi': 'Lahan 20 x 100 = 2000 m2',
+    'skala': '1:100 - 1cm = 1m - MM Blok 40x30cm',
+    'gambar': 'DENAH 20x100 - 25 RUANGAN - STRUKTUR + MEP',
+    'digambar': 'Digambar: Tuan Cin / AI Kaliferet',
+    'diperiksa': 'Diperiksa: ....................',
+    'disetujui': 'Disetujui / Pemilik: ....................',
+    'catatan': 'Title block ini bukan stempel arsitek / signature. Untuk tender, lampirkan perhitungan struktur + gambar kerja terpisah.',
+}
+def hitung_kolom(L_cm, P_kg):
+    A = 900.0
+    I = 30*30**3/12
+    i = (I/A)**0.5
+    Lk = 0.7*L_cm
+    lam = Lk/i
+    sigma = P_kg/A
+    status = 'AMAN - Kolom pendek' if lam < 50 else 'CEK TEKUK - Sengkang rapat'
+    return {'A': A, 'I': I, 'i': round(i,2), 'Lk': round(Lk,1), 'lambda': round(lam,1), 'sigma_kg_cm2': round(sigma,1), 'sigma_MPa': round(sigma*0.0980665,2), 'izin_kg_cm2': 75, 'status': status}
+KOLOM_HITUNG = {
+    'Kolom 30x30 - 390cm depan': hitung_kolom(390, 14800),
+    'Kolom 30x30 - 300cm belakang': hitung_kolom(300, 14800),
+    'Kolom 30x30 - Tower 680cm': hitung_kolom(680, 22000),
+}
+
 DEFAULTS = [
     {"nama": 'Halaman Depan (Carpark+Taman)', "level": 'dasar', "x1": 0, "x2": 20, "y1": 0, "y2": 10, "warna": '#ffffff', "fungsi": 'Halaman / Taman / Carpark', "dinding": 'Dinding Tepian - Pagar Keliling Bata Merah 3m - Hanya Tepian, Bisa Insert Pintu', "tinggi": 0, "lantai": 'Tanah + Coneblock / Paving Block', "jmlLt": "1", "items": 'Mangga - berbuah; Rambutan - berbuah; Jambu Air - berbuah; Belimbing - berbuah; Jeruk - berbuah; Bougenville - berbunga; Melati - berbunga; Kamboja - berbunga; Pucuk Merah - penghijauan', "dag": '-', "sloof": '-', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
     {"nama": 'Parkir Motor', "level": 'dasar', "x1": 0, "x2": 6, "y1": 10, "y2": 22, "warna": '#2ecc71', "fungsi": 'Parkir Motor', "dinding": 'Dinding Tepian - Pagar Keliling Bata Merah 3m - Hanya Tepian, Bisa Insert Pintu', "tinggi": 2.5, "lantai": 'Tanah + Coneblock / Paving Block', "jmlLt": "1", "items": 'Coneblock / Paving Block; Marka parkir motor; Kanopi ringan; Lampu DC', "dag": '-', "sloof": '-', "elevasi": 'Lantai 1 - Dasar 0.00', "isParent": False},
@@ -226,4 +253,12 @@ with tab_daftar:
     st.dataframe(df, use_container_width=True)
     st.download_button("Download CSV Denah V12 STRUKTUR + MEP - 25 RUANGAN + MEP", df.to_csv(index=False), "denah-20x100-v10-fix.csv", "text/csv")
     st.download_button("Download JSON V12 STRUKTUR + MEP - 25 RUANGAN + MEP", json.dumps({"rooms": rooms, "doors": st.session_state.doors, "instalasis": st.session_state.instalasis}, indent=2), "denah-20x100-v10-fix.json", "application/json")
+    st.subheader('TITLE BLOCK - BAKU V14 - Prototype Pabrik')
+    st.write(f"**{TITLE_BLOCK['proyek']}** - {TITLE_BLOCK['lokasi']} - {TITLE_BLOCK['skala']}")
+    st.write(f"{TITLE_BLOCK['digambar']} | {TITLE_BLOCK['diperiksa']} | {TITLE_BLOCK['disetujui']}")
+    st.info(TITLE_BLOCK['catatan'])
+    st.subheader('PERHITUNGAN STRUKTUR - SIGMA & LAMBDA - Kolom K225')
+    st.write('Rumus: sigma = P / A, lambda = Lk / i, i = sqrt(I/A), I = b*h^3/12, Lk = 0.7 x L. Contoh beban: tributary 4x4m, q=800 kg/m2.')
+    st.dataframe(pd.DataFrame(KOLOM_HITUNG).T, use_container_width=True)
+    st.write('Artinya: sigma 16.4 kg/cm2 jauh di bawah izin 75 kg/cm2, kolom 30x30 aman. Lambda 31.5 < 50 = kolom pendek, tidak tekuk. Tower 680cm lambda 55 = sengkang rapat.')
     st.markdown("**Catatan:** Halaman Depan tanaman: 5 berbuah (Mangga, Rambutan, Jambu Air, Belimbing, Jeruk) + 3 berbunga (Bougenville, Melati, Kamboja) + Pucuk Merah. Total 9 jenis, honey. Parkir Motor: Tanah + Coneblock / Paving Block.")
