@@ -102,7 +102,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border-bottom:1px
       <button class="btn ghost small" id="btnZoomOut">Zoom -</button><button class="btn small" id="btnKeepSave">KEEP & SAVE</button><button class="btn ghost small" id="btnUndo">UNDO</button><button class="btn ghost small" id="btnRedo">REDO</button><button class="btn danger small" id="btnBersihkanPintuDenah">BERSIHKAN PINTU</button><button class="btn ghost small" id="btnFit3D">3D ARSITEKTUR - FULL LAHAN</button><label style="display:flex;gap:4px;align-items:center;margin:0">Skala 3D <select id="selSkala3D" style="width:auto"><option value="0.25">1/4</option><option value="0.5" selected>1/2</option><option value="0.7">Full</option></select></label><label style="display:flex;gap:4px;align-items:center;margin:0"><input type="checkbox" id="chkAutoSave" checked style="width:auto"> Auto-Save</label>
     </div>
     <div class="canvas"><div class="paper"><div style="display:flex;justify-content:space-between;font-size:11px;opacity:.8;margin-bottom:6px"><span>LEBAR 0m - X</span><span>GATE 8M [6+8+6] - JALAN</span><span>LEBAR 20m - X</span></div><svg id="svg" viewBox="-1 -2 22 106"></svg><div style="display:flex;justify-content:space-between;font-size:11px;opacity:.8;margin-top:6px"><span>PANJANG 0m - Depan</span><span>20 x 100 = 2000m2 - V6 Aktif</span><span>PANJANG 100m - Belakang</span></div></div></div>
-    <div class="foot">Kiri = pilih / geser ruangan. Kanan = menu kontrol - di FULLSCREEN pun tampil karena fullscreen seluruh dokumen, honey. MODE PINTU: klik dinding cyan tebal, pintu nempel transparan, geser pintu dengan drag. Gerbang selalu BESI. Koridor tanpa dinding sendiri - dapat dinding tetangga. Dinding Bak Kolam 60cm buat jambangan bak air bersih. KEEP & SAVE = simpan ruangan dipilih + auto-save.</div>
+    <div class="foot">Kiri = pilih / geser ruangan. Kanan = menu kontrol - di FULLSCREEN pun tampil karena fullscreen seluruh dokumen, honey. PINTU SIMPEL: Klik garis dinding cyan, pintu langsung terbentuk dan nempel di dinding itu. Geser kiri-kanan saja pakai slider Pos 10-90% di Halaman Pintu, tidak pindah ruangan. MODE PINTU tidak wajib - klik dinding saja cukup. Gerbang selalu BESI. Koridor tanpa dinding sendiri - dapat dinding tetangga. Dinding Bak Kolam 60cm buat jambangan bak air bersih. KEEP & SAVE = simpan ruangan dipilih + auto-save.</div>
   </div>
   <div class="right">
     <div class="card"><h3>DINDING DIPILIH - KLIK DINDING DI DENAH</h3><div id="wallInfo" class="mini">Klik garis dinding tebal di denah ya, Han - dinding langsung kepilih, koordinat X1 ke X2 / Y1 ke Y2 langsung tampil. Di 2D dinding selalu keliatan, di 3D dinding berdiri otomatis.</div></div>
@@ -302,7 +302,7 @@ var modePintu = false;
     'Gudang Serba Guna': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Stopkontak PLN', kettel:'-', mikro_cctv:'ESP32-S3 + CCTV', ipal:'-'},
     'Garasi & Access Loading': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Rolling Door PLN + Stopkontak', kettel:'-', mikro_cctv:'CCTV 1', ipal:'Got Hujan 60x35cm'},
     'Gudang Utama': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Stopkontak PLN', kettel:'-', mikro_cctv:'ESP32-S3 + CCTV', ipal:'-'},
-    'Ruang Bebas - Generator tinggi lantai 2 meter dari 0 (dasar)': {kolom:'30x30 - K225 - Tower', sloof_balok:'Sloof 20x30 - K225 + Dag 15cm K225', dc:'Panel DC + ATS - 24V 2400-3000W', pln:'ATS PLN - Panel', kettel:'Tabung 2x250L - Turbo 2800rpm - Alternator Truk', mikro_cctv:'ESP32-S3 + Sensor Suhu/Tekanan + CCTV', ipal:'-'},
+    'Ruang Bebas - Generator tinggi lantai 2 meter dari 0 (dasar)': {kolom:'30x30 - K225 - Tower', sloof_balok:'Sloof 20x30 - K225 + Dag 15cm K225', dc:'Panel DC + ATS - 24V 2400-3000W', pln:'ATS PLN - Panel', kettel:'Tabung 2x250L - Turbo 2800rpm - Alternator Truk - MOSFET IRFZ44N + Driver + Heatsink - Kontrol DC', mikro_cctv:'ESP32-S3 + Sensor Suhu/Tekanan + CCTV', ipal:'-'},
     'Ruang Proses Canting': {kolom:'30x30', sloof_balok:'Sloof 20x30', dc:'Lampu DC', pln:'Kipas + Kompor', kettel:'Pipa Uap ke Wajan Canting', mikro_cctv:'ESP32-S3', ipal:'Wax Trap - jangan ke IPAL'},
     'Produksi Batik': {kolom:'30x30 tiap 4m', sloof_balok:'Sloof 20x30 - Balok 20x30', dc:'Lampu DC', pln:'Pompa + Stopkontak', kettel:'Kuali Raksasa 120cm - Pipa Uap', mikro_cctv:'ESP32-S3 + CCTV', ipal:'Pipa 8 inci - ke IPAL'},
     'Medium Utilitas': {kolom:'13x13 - Kolom Kecil', sloof_balok:'-', dc:'-', pln:'-', kettel:'Manifold Uap - Valve', mikro_cctv:'Sensor Valve ESP32-S3', ipal:'-'},
@@ -1179,7 +1179,7 @@ function tempatkanPintuKlik(roomIdx, dinding, e){
   simpan(true);
   render();
   renderPintu();
-  alert("Pintu ditempel ya, honey: "+d.jenis+" di "+d.ruang+" - "+dinding+" - posisi "+Math.round(pos)+"%");
+  // Pintu langsung nempel, tidak pakai alert yang menghalangi - geser kiri-kanan pakai slider Pos di Halaman Pintu, hanya di dinding ini saja.
 }
 var selectedDoor=null;
 var autoSave=true;
@@ -1600,7 +1600,8 @@ function renderDaftar(){
 }
 function simpan(silent){
   try{
-    localStorage.setItem("denah_20x100_v13_reset", JSON.stringify({rooms:rooms,doors:doors,koloms:koloms,instalasis:instalasis,ataps:ataps,gate:gate,titikLampu:titikLampu,titikCCTV:titikCCTV}));
+    if(!rooms || rooms.length<10){ if(!silent) alert("Tidak disimpan - denah belum lengkap (kurang dari 10 ruangan). Pakai RESET 25 RUANGAN AWAL dulu."); return; }
+    localStorage.setItem("denah_20x100_v14_kunci", JSON.stringify({rooms:rooms,doors:doors,koloms:koloms,instalasis:instalasis,ataps:ataps,gate:gate,titikLampu:titikLampu,titikCCTV:titikCCTV}));
     if(!silent){
       var el=document.getElementById("saveInfo");
       if(el) el.textContent="Tersimpan - "+new Date().toLocaleString("id-ID")+" - "+rooms.length+" ruangan";
@@ -1952,7 +1953,7 @@ function init(){
   });
   function resetToDefaults(){
     if(!confirm("RESET ke 25 ruangan awal? Save lama yang 3 carpark itu akan dihapus dan diganti denah awal yang benar. Lanjut?")) return;
-    try{ localStorage.removeItem("denah_20x100_v13_reset"); localStorage.removeItem("denah_20x100_v12_mep"); }catch(e){}
+    try{ localStorage.removeItem("denah_20x100_v14_kunci"); localStorage.removeItem("denah_20x100_v14_kunci"); }catch(e){}
     rooms=JSON.parse(JSON.stringify(DEFAULTS));
     doors=JSON.parse(JSON.stringify(DEFAULT_DOORS));
     koloms=JSON.parse(JSON.stringify(DEFAULT_KOLOMS_V8));
@@ -1968,7 +1969,7 @@ function init(){
     return false;
   }
   try{
-    var s=localStorage.getItem("denah_20x100_v13_reset"); // V11: cuma key baru, honey - biar tabel baru yang kepakai, bukan tabel lama
+    var s=localStorage.getItem("denah_20x100_v14_kunci"); // V11: cuma key baru, honey - biar tabel baru yang kepakai, bukan tabel lama
     if(s){
       var d=JSON.parse(s);
       if(d && d.rooms && d.rooms.length && !isCorruptedSave(d.rooms)){
